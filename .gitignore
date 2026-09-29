@@ -1,0 +1,23 @@
+node_modules/
+.next/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.blend1
+*.fbx.tmp
+.tripo/
+.cache/
+*.tsbuildinfo
+
+# Meshy downloads stay local until QA + rights approval
+tools/meshy/incoming/
+docs/qa/screenshots/m4/recordings/
+docs/qa/screenshots/ignition/recordings/
+.vercel
+.env*
