@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "data/fixtures/catalog.json": "c4ef68e942e3f194272e972724fe3ab1956f473bf1ccd23a1b8395b333097aeb",
+    "data/fixtures/b20-source-cells.json": "4774e1949e0f02743528d4247441a2414476785c09a422b98ac0f088e785a156",
+    "data/quarantine/legacy-ledger.json": "6c589d53561570b528382b92f93e30dc77f39fa2b64c6f462bbfac665ffbf28b",
+    "data/quarantine/b16-b19-source-review.json": "d4f2ab6f7502c7ad573b0c90a6af09a4186725c6958e423bb6ca2c320272121c"
+  }
+}
