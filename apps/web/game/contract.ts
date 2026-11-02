@@ -1,0 +1,46 @@
+// The single seam between the M2 gameplay UI and the frozen, Astra-approved contract (docs/m2 at 11ec4ca).
+// Every gameplay module imports contract types and equipment language from HERE and nowhere else.
+//
+// Integration with Sol's Stage A (see docs/M2_FRONTEND_INTEGRATION.md):
+//   1. Re-point the type export below to '@astraflame/shared' (same names).
+//   2. Re-point ./contract/parts.ts to '@astraflame/shared' (partDefinitions now carries label/anchorLabel) and delete
+//      ./contract/equipment-copy.ts (a byte-identical, drift-tested mirror of docs/m2/fixtures/equipment-copy.ts).
+//   3. Set `contractRuntime` to Sol's response schemas, `requestIdentity` and `noteIssue`.
+// Nothing else in apps/web/game changes.
+export type {
+  ActionRequest, ActionResponse, AuthorizeRequest, AuthorizeResponse, CapabilityResponse, CheckpointBudget, CorePreviewAction,
+  CurrentDiagnostic, DiagnosticFinding, DiagnosticResult, DisplayFault, DomainResult, FaultCode, HttpCode, HttpFailure, LearningCheck,
+  LocalSaveResult, LocalSlot, NoteIssue, PassportPresentation, PreviewId, Progress, ResumeRequest, ResumeResponse, RevokeResponse,
+  SaveConflictCode, Snapshot, StartRequest, StartResponse, Step, Training, TrainingAction, TrainingCode, TrainingCorrection
+} from '@astraflame/shared';
+import type { PartId } from '@astraflame/shared';
+import { ActionResponseSchema, AuthorizeResponseSchema, CapabilityResponseSchema, HttpFailureSchema, RevokeResponseSchema, StartResponseSchema, noteIssue, requestIdentity } from '@astraflame/shared';
+import type {
+  ActionResponse, AuthorizeResponse, CapabilityResponse, HttpFailure, NoteIssue, RevokeResponse, StartResponse
+} from '@astraflame/shared';
+
+/** Plain, serialisable part data that server components hand to the client game (see ./contract/parts.ts). */
+export type PartSpec = { id: PartId; label: string; anchorId: string; anchorLabel: string; requires: PartId[]; sourceNote: string;
+  /** Frozen repair copy for a reversed orientation, or null when orientation has no training consequence. */
+  reversedRepair: string | null };
+
+/** Throws when the value does not match the frozen schema. */
+export type { PartId };
+export type Parse<T> = (value: unknown) => T;
+export type ContractRuntime = {
+  parse: { capability: Parse<CapabilityResponse>; authorize: Parse<AuthorizeResponse>; revoke: Parse<RevokeResponse>;
+    snapshot: Parse<StartResponse>; action: Parse<ActionResponse>; failure: Parse<HttpFailure> };
+  /** Sol's shared requestIdentity: SHA-256 of the one canonical JSON implementation. Never reimplemented here. */
+  identify: (endpoint: 'start' | 'action' | 'resume', request: object) => Promise<string>;
+  /** Sol's shared learner-note preflight. */
+  noteIssue: (text: string) => NoteIssue | null;
+};
+/** Sol's Stage A runtime: shared response schemas, canonical request identity and note validation from @astraflame/shared.
+ *  The server stays authoritative; this only validates wire shapes and builds idempotency identities. */
+export const contractRuntime: ContractRuntime = {
+  parse: {
+    capability: (v) => CapabilityResponseSchema.parse(v), authorize: (v) => AuthorizeResponseSchema.parse(v), revoke: (v) => RevokeResponseSchema.parse(v),
+    snapshot: (v) => StartResponseSchema.parse(v), action: (v) => ActionResponseSchema.parse(v), failure: (v) => HttpFailureSchema.parse(v)
+  },
+  identify: requestIdentity, noteIssue
+};
