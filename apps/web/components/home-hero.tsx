@@ -26,8 +26,8 @@ export function HomeHero({ record, testId, stations, trail, children }: { record
   const st = focus !== null ? stations[focus] : undefined;
   const say: { mood: PixMood; tone: string; text: string; node: React.ReactNode } = bay ? { mood: 'bay', tone: 'guide', text: BAY_LINE, node: BAY_LINE }
     : st ? { mood: st.mood === 'guide' ? 'bay' : st.mood, tone: st.mood, text: st.pix, node: <><b>{st.title}.</b> {st.pix}</> }
-      : !touched ? { mood: 'greet', tone: 'guide', text: 'Hi, I’m PIX! In space there is almost no buoyancy, so a still-air flame can turn round and blue. Try the gravity controls.',
-        node: <><b>Hi, I&apos;m PIX!</b> In space there is almost no buoyancy, so a still-air flame can turn round and blue. Try the gravity controls <span className="coach-arrow" aria-hidden="true">→</span></> }
+      : !touched ? { mood: 'greet', tone: 'guide', text: 'Hi, I’m AURA! In space there is almost no buoyancy, so a still-air flame can turn round and blue. Try the gravity controls.',
+        node: <><b>Hi, I&apos;m AURA!</b> In space there is almost no buoyancy, so a still-air flame can turn round and blue. Try the gravity controls <span className="coach-arrow" aria-hidden="true">→</span></> }
         : g >= 0.85 ? { mood: 'look', tone: 'guide', text: 'Gravity on! Buoyancy lifts hot gas, so this still-air flame stretches upward and turns yellow.', node: <><b>Gravity on!</b> Buoyancy lifts hot gas, so this still-air flame stretches upward and turns yellow.</> }
           : g <= 0.15 ? { mood: 'look', tone: 'guide', text: 'Still-air microgravity. With almost no buoyancy, this illustrated flame can turn rounder and bluer.', node: <><b>Still-air microgravity.</b> With almost no buoyancy, this illustrated flame can turn rounder and bluer.</> }
             : { mood: 'look', tone: 'guide', text: 'In between. This blend is for teaching, not a measurement.', node: <><b>In between.</b> This blend is for teaching, not a measurement.</> };

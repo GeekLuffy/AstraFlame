@@ -38,7 +38,7 @@ export function BHome({ stations, testId, admitted, quarantined }: { stations: P
   const say = step ? { mood: step.mood, text: step.pix }
     : g > 0.85 ? { mood: 'look' as const, text: 'Gravity on! Hot gas rises and pulls fresh air in from below, so the flame stretches up and turns yellow.' }
       : g > 0.15 ? { mood: 'look' as const, text: 'Halfway. This blend is for learning; it is not a measurement.' }
-        : { mood: 'greet' as const, text: 'Hi, I’m PIX! In space there is almost no buoyancy, so a still-air flame can turn round and blue. Want to try?' };
+        : { mood: 'greet' as const, text: 'Hi, I’m AURA! In space there is almost no buoyancy, so a still-air flame can turn round and blue. Want to try?' };
 
   return <div className="db db-home">
     <section className="db-hero">

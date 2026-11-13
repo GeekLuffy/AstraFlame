@@ -81,7 +81,7 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
         <div><strong>PIX</strong><p>Fixed-template catalog guide · no AI model</p>
           <p className="pix-status" aria-hidden="true">{pixStatus[pixState]}</p></div>
       </div>
-      <form ref={form} onSubmit={submit} aria-label="Ask PIX">
+      <form ref={form} onSubmit={submit} aria-label="Ask AURA">
         <div className="field">
           <label htmlFor="pix-q">Your research question</label>
           <textarea ref={input} id="pix-q" name="question" required maxLength={4000} placeholder="What does B20 establish about airflow?" />
@@ -94,7 +94,7 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
             <div className="field"><label htmlFor="pix-o2">Oxygen (vol%)</label><input id="pix-o2" name="oxygenPct" type="number" min={0} max={100} step="any" /></div>
           </div>
         </details>
-        <button className="btn btn-primary" type="submit">{state.status === 'loading' ? 'Ask again (replaces the pending question)' : 'Ask PIX'}</button>
+        <button className="btn btn-primary" type="submit">{state.status === 'loading' ? 'Ask again (replaces the pending question)' : 'Ask AURA'}</button>
       </form>
       <div className="examples">
         <p className="meta">Try a question <span>(uses any target conditions you added)</span></p>

@@ -1,5 +1,5 @@
 'use client';
-// Citation Checker: asks the backend verifier (POST /api/investigations/verify, Codex investigation-library-v1) whether
+// Citation Checker: asks the backend verifier (POST /api/investigations/verify, AstraFlame investigation-library-v1) whether
 // a locator matches what the investigation's source declares. The verdict and issues are the server's; the scope is
 // lineage only, never scientific truth. Editing a field lets a reader test a wrong page or section honestly.
 import { useState } from 'react';

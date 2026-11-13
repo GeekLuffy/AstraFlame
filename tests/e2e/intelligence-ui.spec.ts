@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 
-// Workstation + Ask PIX over Codex's scientific-intelligence-v1 (/api/intelligence, limit 4). Page tests fulfil
+// Workstation + Ask AURA over AstraFlame's scientific-intelligence-v1 (/api/intelligence, limit 4). Page tests fulfil
 // /api/intelligence with the REAL deterministic function in-process (tests/e2e/science-oracle.ts), so they do not
 // spend the shared 30-POST budget; one journey below goes over real HTTP.
 const science = (fn: string, input: unknown): unknown => JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', 'tests/e2e/science-oracle.ts', fn, JSON.stringify(input)], { encoding: 'utf8' }));
@@ -51,7 +51,7 @@ test('Workstation: a response that breaks the contract is refused, not rendered'
   await expect(page.getByText('Invented risk 3%')).toHaveCount(0);
 });
 
-test('Ask PIX: cites its source experiment and relevance; abstains on unsupported questions', async ({ page }) => {
+test('Ask AURA: cites its source experiment and relevance; abstains on unsupported questions', async ({ page }) => {
   await oracle(page);
   await page.goto('/ask');
   await page.getByRole('button', { name: 'What does B20 establish about airflow?' }).click();
@@ -65,7 +65,7 @@ test('Ask PIX: cites its source experiment and relevance; abstains on unsupporte
   expect(await noOverflow(page)).toBe(true);
 });
 
-test('Ask PIX: if the intelligence endpoint is unavailable it falls back to /api/ask and says so', async ({ page }) => {
+test('Ask AURA: if the intelligence endpoint is unavailable it falls back to /api/ask and says so', async ({ page }) => {
   await page.route('**/api/intelligence', (r) => r.fulfill({ status: 404, json: { apiVersion: '1', error: { code: 'NOT_FOUND', message: 'API route not found.', retryable: false } } }));
   await page.route('**/api/ask', (r) => r.fulfill(envelope(science('ask', r.request().postDataJSON()))));
   await page.goto('/ask');

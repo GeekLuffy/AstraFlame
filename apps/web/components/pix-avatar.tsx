@@ -1,5 +1,5 @@
 // PIX, AstraFlame's research companion, drawn in Design B: a large, expressive illustrated character. Server-safe SVG.
-// `state` is the interface state (Ask PIX, panels); `mood` is the gesture (wave, look, hold up a page tag, shrug, point).
+// `state` is the interface state (Ask AURA, panels); `mood` is the gesture (wave, look, hold up a page tag, shrug, point).
 // Both are presentation only.
 export type PixState = 'idle' | 'searching' | 'cited' | 'abstained' | 'error';
 export type PixMood = 'greet' | 'look' | 'cite' | 'gap' | 'bay';

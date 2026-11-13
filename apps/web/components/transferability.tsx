@@ -1,5 +1,5 @@
 'use client';
-// Evidence Transferability Analyzer: renders the verified POST /api/evidence/frontier result (Codex, ranking v3).
+// Evidence Transferability Analyzer: renders the verified POST /api/evidence/frontier result (AstraFlame, ranking v3).
 // The server classifies; this component only explains it. Relevance is retrieval relevance, never fire risk or safety.
 import Link from 'next/link';
 import { useState } from 'react';

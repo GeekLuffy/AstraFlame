@@ -84,14 +84,14 @@ export function PixIntro() {
       </div>
       <div>
         <p className="eyebrow">Your evidence companion</p>
-        <h2 id="pix-intro-title">Meet PIX. It shows its sources.</h2>
+        <h2 id="pix-intro-title">Meet AURA. It shows its sources.</h2>
         <p className="lede">PIX is a small, curious research robot. Ask it about fire in space and it answers only from admitted NASA records, with the exact page each fact came from. When the evidence runs out, PIX says so.</p>
         <ul className="pix-promises">
           <li><b>Cites every fact</b><span>Page-level NASA citations</span></li>
           <li><b>Admits gaps</b><span>“Not established” is a real answer</span></li>
           <li><b>Never guesses</b><span>No AI model invents the answer</span></li>
         </ul>
-        <div className="actions"><Link className="btn btn-primary" href="/ask">Ask PIX a question</Link></div>
+        <div className="actions"><Link className="btn btn-primary" href="/ask">Ask AURA a question</Link></div>
       </div>
     </div>
   </section>;

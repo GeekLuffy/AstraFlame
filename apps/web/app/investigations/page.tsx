@@ -5,7 +5,7 @@ import { PageHero, Sheet } from '../../components/page-kit';
 
 export const metadata = { title: 'NASA Investigation Library' };
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-// Server-rendered from the same investigation-library-v1 function GET /api/investigations serves (Codex, e45f35a).
+// Server-rendered from the same investigation-library-v1 function GET /api/investigations serves (AstraFlame, e45f35a).
 export default async function Page({ searchParams }: Props) {
   const raw = (await searchParams).q, q = typeof raw === 'string' ? raw.trim().slice(0, 200) : '';
   // Same construction as GET /api/investigations (apps/web/lib/api.ts).

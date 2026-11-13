@@ -37,7 +37,7 @@ export function Workstation({ sources, claims, coverage }: { sources: SourceRef[
   const begin = useLatestRequest();
   // Optional conditions are folded on phones (question first) and open beside the result on wider screens.
   useEffect(() => { if (conditions.current && matchMedia('(min-width: 901px)').matches) conditions.current.open = true; }, []);
-  // scientific-intelligence-v1 (Codex): ranking + source-linked summary + nullable transfer, limit 4 per contract.
+  // scientific-intelligence-v1 (AstraFlame): ranking + source-linked summary + nullable transfer, limit 4 per contract.
   const run = async (question: string, targetConditions: TargetConditions, environment: Environment = 'custom') => {
     const r = begin();
     const snapshot = Object.freeze({ question, targetConditions: Object.freeze({ ...targetConditions }), environment });

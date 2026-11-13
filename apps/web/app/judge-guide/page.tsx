@@ -90,7 +90,7 @@ export default function JudgeGuidePage() {
     <section className={styles.guidance} aria-labelledby="judge-science">
       <h2 id="judge-science">Scientific honesty is part of the product</h2>
       <p>NASA's BASS-II observation belongs to an orbital experiment. A hypothetical Moon habitat is not that experiment. Missing pressure, gravity and other conditions remain unknown where the primary record does not report them. The application must refuse to certify a fictional habitat as safe or unsafe.</p>
-      <div className={styles.actions}><Link className="btn" href="/atlas">Explore evidence status</Link><Link className="btn" href="/ask">Ask PIX with citations</Link><Link className="btn" href="/methodology">Read methodology</Link></div>
+      <div className={styles.actions}><Link className="btn" href="/atlas">Explore evidence status</Link><Link className="btn" href="/ask">Ask AURA with citations</Link><Link className="btn" href="/methodology">Read methodology</Link></div>
     </section>
   </div>;
 }

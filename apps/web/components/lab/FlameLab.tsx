@@ -234,7 +234,7 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
             <ul>{askEv?.items.slice(0, 5).map((it) => <li key={it.key}><Link className={styles.inlineLink} href={it.href}>{it.title}</Link></li>)}</ul>
             {askEv && askEv.outside.length > 0 && <p className={styles.small}>Not covered: {askEv.outside[0]}</p>}
             <p className={styles.small}>AI explanation: live synthesis is paused on the public site. Every AI claim is checked against this evidence before it is shown.</p>
-            <Link className={styles.inlineLink} href="/ask">Open Ask PIX</Link>
+            <Link className={styles.inlineLink} href="/ask">Open Ask AURA</Link>
           </div>
         )}
       </section>

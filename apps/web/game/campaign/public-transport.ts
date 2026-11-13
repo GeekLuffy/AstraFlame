@@ -1,4 +1,4 @@
-// Browser transport for Codex's public anonymous campaign protocol (public-campaign-v1). Every body is parsed with the
+// Browser transport for AstraFlame's public anonymous campaign protocol (public-campaign-v1). Every body is parsed with the
 // shared Zod contracts. The browser never sends an operator secret, never forges Origin/Fetch Metadata, keeps the CSRF
 // proof in memory only and never imports campaign rules: the server alone decides progression, grading and Passport.
 import {

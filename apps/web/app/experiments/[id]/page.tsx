@@ -202,7 +202,7 @@ export default async function Page({ params }: Props) {
             <p className="eyebrow" style={{ margin: 0 }}>Take it with you</p>
             <ExportButton id={e.id} />
             <p className="meta" style={{ margin: 0 }}>Includes the record, its sources, citation links and the catalog hash.</p>
-            <Link className="btn btn-quiet btn-sm" href="/ask">Ask PIX about {e.testId}</Link>
+            <Link className="btn btn-quiet btn-sm" href="/ask">Ask AURA about {e.testId}</Link>
           </div>
           {source.map((s) => <div className="panel" key={s.id}>
             <p className="eyebrow">NASA source</p>

@@ -76,7 +76,7 @@ export function ResearchIntelligence() {
         <div className="ri-col"><span className="ri-colh">NASA source</span><a className="ri-node" data-k="source" href={source.documentUrl} target="_blank" rel="noreferrer">{source.title}</a></div>
         <div className="ri-col"><span className="ri-colh">Exact locators</span>{locators.map((l) => <span key={l} className="ri-node" data-k="locator">{l}</span>)}</div>
         <div className="ri-col"><span className="ri-colh">Admitted statements ({research.length})</span>{research.map((c) => <span key={c.id} className="ri-node" data-k="claim"><span className="ri-tag" data-kind={c.kind}>{KIND[c.kind] ?? c.kind}</span> {c.text}</span>)}</div>
-        <div className="ri-col"><span className="ri-colh">Used by</span>{[['Ask PIX', '/ask'], ['Evidence Workstation', '/dashboard#workstation'], ['B20 dossier', `/experiments/${e.id}`], ['Citation Checker', '/investigations/bass-ii'], ['Five missions + Passport', '/missions/play']].map(([l, h]) => <Link key={l} className="ri-node" data-k="use" href={h!}>{l}</Link>)}</div>
+        <div className="ri-col"><span className="ri-colh">Used by</span>{[['Ask AURA', '/ask'], ['Evidence Workstation', '/dashboard#workstation'], ['B20 dossier', `/experiments/${e.id}`], ['Citation Checker', '/investigations/bass-ii'], ['Five missions + Passport', '/missions/play']].map(([l, h]) => <Link key={l} className="ri-node" data-k="use" href={h!}>{l}</Link>)}</div>
       </div>
       <figcaption>Statement types in the admitted record: {byKind.map(([k, n]) => `${n} ${(KIND[k] ?? k).toLowerCase()}`).join(', ')}. Derived values and interpretations are labelled and never presented as measurements.</figcaption>
     </figure>

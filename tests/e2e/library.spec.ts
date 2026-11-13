@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// NASA Investigation Library + Citation Checker over Codex's investigation-library-v1 (real backend; 2 verify POSTs).
+// NASA Investigation Library + Citation Checker over AstraFlame's investigation-library-v1 (real backend; 2 verify POSTs).
 test('the library lists four source descriptions but only one admitted run, and search narrows it', async ({ page }) => {
   await page.goto('/investigations');
   const cards = page.locator('.library-card');

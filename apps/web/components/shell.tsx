@@ -12,7 +12,7 @@ const sections = [
   { label: 'Missions', href: '/missions', match: ['/missions', '/passport'] }
 ] as const;
 const evidenceTools = [
-  ['/dashboard', 'Workstation'], ['/ask', 'Ask PIX'], ['/model-lab', 'Model Lab'], ['/gaps', 'Frontier'], ['/investigations', 'Library'], ['/compare', 'Compare'], ['/brief', 'Mission Brief'], ['/sources', 'Sources'], ['/methodology', 'Methodology']
+  ['/dashboard', 'Workstation'], ['/ask', 'Ask AURA'], ['/model-lab', 'Model Lab'], ['/gaps', 'Frontier'], ['/investigations', 'Library'], ['/compare', 'Compare'], ['/brief', 'Mission Brief'], ['/sources', 'Sources'], ['/methodology', 'Methodology']
 ] as const;
 const missionTools = [['/missions', 'Mission map'], ['/missions/bass-assembly/tour', 'Training bay'], ['/passport', 'Evidence Passport']] as const;
 /** Unfinished destinations say so before arrival (state straight from the shared registry). */

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Atlas investigation filters over the verified GET /api/experiments filters (Codex d9a3313): NASA source, documented
+// Atlas investigation filters over the verified GET /api/experiments filters (AstraFlame d9a3313): NASA source, documented
 // observation terms, gravity and exact recorded oxygen / pressure / airflow. Unknown values never match.
 const more = async (page: Page) => { const d = page.locator('details.atlas-more'); if (!(await d.getAttribute('open'))) await d.locator('summary').click(); };
 const search = (page: Page) => page.getByRole('search', { name: 'Search experiments' }).getByRole('button', { name: 'Search' }).click();

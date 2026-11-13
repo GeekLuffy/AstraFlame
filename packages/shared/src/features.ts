@@ -30,7 +30,7 @@ const definitions = [
   ['compare', '/compare', 'Controlled Comparison', 'coming_soon', 'Requires multiple independently verified records.'],
   ['lab', '/lab', 'Flame Lab', 'preview', 'Interactive authored toy model with accessible controls and a cited B20 comparison; an illustration, not a simulation.'],
   ['gaps', '/gaps', 'Research Frontier', 'coming_soon', 'Gap-classification API exists over one validated record; the frontier UI is pending.'],
-  ['ask', '/ask', 'Ask PIX', 'coming_soon', 'Deterministic, catalog-grounded answers with citation-lineage checks and abstention exist as an API (no AI model); the PIX UI is pending.'],
+  ['ask', '/ask', 'Ask AURA', 'coming_soon', 'Deterministic, catalog-grounded answers with citation-lineage checks and abstention exist as an API (no AI model); the PIX UI is pending.'],
   ['missions', '/missions', 'Mission Map', 'preview', 'Mission descriptions only; none is playable yet.'],
   ['station-arrival', '/missions/station-arrival', 'Station Arrival', 'coming_soon', 'Source-inspection gameplay is pending.'],
   ['bass-assembly', '/missions/bass-assembly', 'BASS-II Assembly', 'coming_soon', 'Assembly, fault detection and repair gameplay are pending.'],

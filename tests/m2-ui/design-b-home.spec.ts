@@ -25,7 +25,7 @@ test('Design B hero: the flame is an illustration in the module porthole; the on
 test('PIX guides: greeting, then a station-specific line with the right tone for evidence and for gaps', async ({ page }) => {
   await page.goto('/');
   const pix = page.locator(balloon);
-  await expect(pix).toContainText("Hi, I'm PIX!");
+  await expect(pix).toContainText("Hi, I'm AURA!");
   const stations = page.getByRole('navigation', { name: 'Research stations' }).getByRole('link');
   await stations.nth(1).focus();
   await expect(pix).toHaveAttribute('data-mood', 'cite');

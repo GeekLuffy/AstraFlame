@@ -8,7 +8,7 @@ export function ABar({ current }: { current: 'home' | 'lab' | 'b20' }) {
   return <header className="da-bar">
     <Link className="da-mark" href="/design/a" aria-label="AstraFlame observatory, home"><span>AstraFlame</span><small>Living Science Observatory</small></Link>
     <nav aria-label="Main">{links.map(([k, href, label]) => <Link key={k} href={href} aria-current={k === current ? 'page' : undefined}>{label}</Link>)}
-      <Link href="/ask">Ask PIX</Link></nav>
+      <Link href="/ask">Ask AURA</Link></nav>
   </header>;
 }
 

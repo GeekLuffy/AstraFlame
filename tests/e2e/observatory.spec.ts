@@ -18,7 +18,7 @@ async function scienceBackedPosts(page: Page) {
 }
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-test('research journey: home → atlas search → B20 dossier → source → export → Ask PIX (REAL) → methodology', async ({ page }, info) => {
+test('research journey: home → atlas search → B20 dossier → source → export → Ask AURA (REAL) → methodology', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
@@ -60,7 +60,7 @@ test('research journey: home → atlas search → B20 dossier → source → exp
 
   await page.goto('/ask');
   await page.getByLabel('Your research question').fill('What does B20 establish about airflow?');
-  await page.getByRole('button', { name: 'Ask PIX', exact: true }).click(); // REAL HTTP
+  await page.getByRole('button', { name: 'Ask AURA', exact: true }).click(); // REAL HTTP
   const answer = page.getByTestId('pix-answer');
   await expect(answer).toBeVisible();
   await expect(answer.getByText('Direct observation').first()).toBeVisible();
@@ -140,7 +140,7 @@ test('reduced motion and missing WebGL keep a meaningful static lens', async ({ 
   await noGl.close();
 });
 
-test('Ask PIX: abstentions, quarantined references and failures are never shown as answers', async ({ page }, info) => {
+test('Ask AURA: abstentions, quarantined references and failures are never shown as answers', async ({ page }, info) => {
   await scienceBackedPosts(page);
   await page.goto('/ask');
   await page.getByRole('button', { name: 'What happened in B19?' }).click();
@@ -157,7 +157,7 @@ test('Ask PIX: abstentions, quarantined references and failures are never shown 
 
   const repeated = 'B16 '.repeat(999).trim();
   await page.getByLabel('Your research question').fill(repeated);
-  await page.getByRole('button', { name: 'Ask PIX', exact: true }).click();
+  await page.getByRole('button', { name: 'Ask AURA', exact: true }).click();
   await expect(abstention.getByRole('heading', { name: 'That record is quarantined' })).toBeVisible();
   await expect(page.getByText(/\(3995 characters\)/)).toBeVisible();
   expect(await noOverflow(page)).toBe(true);

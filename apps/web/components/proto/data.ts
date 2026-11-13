@@ -17,7 +17,7 @@ export function protoStations(): ProtoStation[] {
     { title: 'Experiment Atlas', href: '/atlas', what: 'Browse real flame experiments', tone: 'guide', pix: `Only checked records count here: ${cov.validatedExperiments} admitted, ${cov.quarantinedCandidates} still in quarantine.` },
     { title: `${e.testId} dossier`, href: `/experiments/${e.id}`, what: 'Every value with its NASA page', tone: 'cite', pix: `${e.testId} is a real NASA test. Every value in its dossier links to the page it came from.` },
     { title: 'Evidence Workstation', href: '/dashboard', what: 'Trace a question to where confidence ends', tone: 'guide', pix: 'Bring me a question and we will trace it, step by step, to where the evidence ends.' },
-    { title: 'Ask PIX', href: '/ask', what: 'Cited answers, or an honest “not known”', tone: 'cite', pix: 'I answer only from admitted records, with the page, or I say it is not known.' },
+    { title: 'Ask AURA', href: '/ask', what: 'Cited answers, or an honest “not known”', tone: 'cite', pix: 'I answer only from admitted records, with the page, or I say it is not known.' },
     { title: 'Research Frontier', href: '/gaps', what: 'What this catalog does not document', tone: 'gap', pix: 'This is where the records stop. I mark the gaps instead of guessing.' },
     { title: 'Missions', href: '/missions', what: 'Five missions, none playable yet', tone: 'guide', pix: 'Five missions are on the map. None is playable yet; the training bay is open for a tour.' }
   ];

@@ -171,7 +171,7 @@ export function RoadmapPage() {
   return <>
     <PageHero eyebrow="Product progress" title="What works today, and what does not." lede="Every route's real release status, straight from the feature registry. No dates are promised." status={{ feature: feature('/roadmap')! }} />
     <Sheet>
-      <div className="notice" data-tone="info" style={{ marginBottom: 24 }}><p>Interfaces built for review (Evidence Workstation, Ask PIX, Research Frontier) keep their registry status until an independent review changes it.</p></div>
+      <div className="notice" data-tone="info" style={{ marginBottom: 24 }}><p>Interfaces built for review (Evidence Workstation, Ask AURA, Research Frontier) keep their registry status until an independent review changes it.</p></div>
       <div className="status-groups">{order.map((state) => {
         const group = features.filter((f) => f.state === state);
         if (!group.length) return null;

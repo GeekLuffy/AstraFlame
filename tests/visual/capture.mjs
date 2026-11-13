@@ -25,7 +25,7 @@ for (const [tag, opts] of Object.entries(viewports)) {
   await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(700); await shot('01-home-load');
   await page.waitForTimeout(6500); await shot('02-home-cinematic');
-  // PIX interaction: focus the Ask PIX station (keyboard path works on every viewport).
+  // PIX interaction: focus the Ask AURA station (keyboard path works on every viewport).
   await page.getByRole('navigation', { name: 'Observatory stations' }).getByRole('link').nth(3).focus();
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(1500); await shot('03-pix-interaction');

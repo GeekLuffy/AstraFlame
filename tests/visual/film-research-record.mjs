@@ -96,7 +96,7 @@ try {
   await segment('r5-pix', async (mark) => {
     await page.goto(`${base}/ask`); await wait(1200);
     await type(page.getByLabel('Your research question'), 'Did the flame in B20 burn the sample?'); await wait(300);
-    await click(page.getByRole('button', { name: 'Ask PIX', exact: true }));
+    await click(page.getByRole('button', { name: 'Ask AURA', exact: true }));
     await page.getByTestId('pix-answer').waitFor({ timeout: 20000 }).catch(() => {}); await wait(700); mark('answer');
     await glideTo(page.getByTestId('pix-answer'), -110, 1300); await wait(2800);
     await glideTo(page.getByTestId('pix-source'), -160, 1100).catch(() => {}); await wait(2200); mark('source');

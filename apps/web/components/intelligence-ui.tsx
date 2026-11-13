@@ -1,4 +1,4 @@
-// Renders Codex's scientific-intelligence-v1 output (IntelligenceResponseSchema / TransferResponseSchema) as text.
+// Renders AstraFlame's scientific-intelligence-v1 output (IntelligenceResponseSchema / TransferResponseSchema) as text.
 // Nothing here computes science: statuses, conclusions, reasons and citations all come from the server. A null
 // transfer is shown with the server's own note, never filled in.
 import Link from 'next/link';

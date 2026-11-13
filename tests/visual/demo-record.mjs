@@ -78,17 +78,17 @@ await segment('04-b20-dossier', async () => {
   for (const i of [0, 3, 6]) { await parts.nth(i).click({ timeout: 2500 }).catch(() => {}); await pause(1300); }
   await glideTo('#cond', -100); await pause(2200);
 });
-// 5. Ask PIX: a cited answer, then an honest abstention on a lunar-habitat question.
+// 5. Ask AURA: a cited answer, then an honest abstention on a lunar-habitat question.
 await segment('05-ask-pix', async () => {
   await page.goto(`${base}/ask`); await pause(1200);
   const q = page.getByLabel('Your research question');
   await q.click(); await q.pressSequentially('What does B20 establish about airflow?', { delay: 35 });
-  await page.getByRole('button', { name: 'Ask PIX', exact: true }).click();
+  await page.getByRole('button', { name: 'Ask AURA', exact: true }).click();
   await page.getByTestId('pix-answer').waitFor({ timeout: 15000 }).catch(() => {}); await pause(800);
   await glideTo('[data-testid="pix-answer"]', -120); await pause(3000);
   await glide(-4000, 900);
   await q.fill(''); await q.pressSequentially('Can this certify a lunar habitat as fire safe?', { delay: 35 });
-  await page.getByRole('button', { name: 'Ask PIX', exact: true }).click();
+  await page.getByRole('button', { name: 'Ask AURA', exact: true }).click();
   await page.getByTestId('pix-abstention').waitFor({ timeout: 15000 }).catch(() => {}); await pause(600);
   await glideTo('[data-testid="pix-abstention"]', -120); await pause(3200);
 });
@@ -131,7 +131,7 @@ await segment('10-intel-transfer', async () => {
   await glideTo('[data-testid="transfer-analysis"]', -100, 1600); await pause(3600);
   await glide(420, 1400); await pause(2400);
 });
-// 11. Ask PIX on the intelligence API: cited answer with its source experiment, then an explicit abstention.
+// 11. Ask AURA on the intelligence API: cited answer with its source experiment, then an explicit abstention.
 await segment('11-intel-pix', async () => {
   await page.goto(`${base}/ask`); await pause(1000);
   await page.getByRole('button', { name: 'What does B20 establish about airflow?' }).click();

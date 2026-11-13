@@ -6,7 +6,7 @@ export function BBar({ current }: { current: 'home' | 'lab' | 'b20' }) {
   const links = [['home', '/design/b', 'Home'], ['lab', '/design/b/lab', 'Training bay'], ['b20', '/design/b/b20', 'B20 record']] as const;
   return <header className="db-bar">
     <Link className="db-mark" href="/design/b" aria-label="AstraFlame, home"><FlameMark />AstraFlame</Link>
-    <nav aria-label="Main">{links.map(([k, href, label]) => <Link key={k} href={href} aria-current={k === current ? 'page' : undefined}>{label}</Link>)}<Link href="/ask">Ask PIX</Link></nav>
+    <nav aria-label="Main">{links.map(([k, href, label]) => <Link key={k} href={href} aria-current={k === current ? 'page' : undefined}>{label}</Link>)}<Link href="/ask">Ask AURA</Link></nav>
   </header>;
 }
 const FlameMark = () => <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c7 7 10 12 10 17a10 10 0 0 1-20 0c0-5 3-10 10-17z" fill="#ffb020" stroke="#15153d" strokeWidth="2.5" /><path d="M16 14c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7z" fill="#ff5a5f" /></svg>;

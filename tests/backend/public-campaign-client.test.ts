@@ -1,4 +1,4 @@
-// Consumer's visitor client (transport + controller) against Codex's real public handler and a disposable PostgreSQL.
+// Consumer's visitor client (transport + controller) against AstraFlame's real public handler and a disposable PostgreSQL.
 // Requests go in-process to the handler with the headers a same-origin browser sends; nothing is mounted in Next.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

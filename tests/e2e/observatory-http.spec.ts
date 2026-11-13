@@ -44,7 +44,7 @@ test.describe('real HTTP: Ask, research tools and Passport trust', () => {
       ['B999 '.repeat(799).trim(), true], ['B20 '.repeat(999).trim(), false], ['What happened to cotton?', true]] as const) {
       await page.getByLabel('Your research question').fill(question);
       const response = page.waitForResponse((r) => r.url().endsWith('/api/intelligence'));
-      await page.getByRole('button', { name: 'Ask PIX', exact: true }).click();
+      await page.getByRole('button', { name: 'Ask AURA', exact: true }).click();
       expect((await response).status()).toBe(200);
       await expect(page.getByTestId(abstained ? 'pix-abstention' : 'pix-answer')).toBeVisible();
       await expect(page.getByTestId(abstained ? 'pix-answer' : 'pix-abstention')).toHaveCount(0);
@@ -62,7 +62,7 @@ test.describe('real HTTP: Ask, research tools and Passport trust', () => {
     await page.getByText('Add target conditions (optional)').click();
     await page.getByLabel('Material', { exact: true }).fill('cotton');
     await page.getByLabel('Oxygen (vol%)').fill('21');
-    await page.getByRole('button', { name: 'Ask PIX', exact: true }).click();
+    await page.getByRole('button', { name: 'Ask AURA', exact: true }).click();
     await expect(page.locator('.notice[role="alert"]')).toContainText('could not be reached');
     // Editing the draft after a failure must not leak into the retry of the failed request.
     await page.getByLabel('Material', { exact: true }).fill('PMMA');
@@ -110,9 +110,9 @@ test.describe('real HTTP: Ask, research tools and Passport trust', () => {
     await page.unroute('**/api/intelligence');
     await page.route('**/api/{ask,intelligence}', async (r) => { if (r.request().postDataJSON().question === 'stale question') { await errorGate; await r.abort().catch(() => undefined); } else await r.fulfill({ status: 503, json: { apiVersion: '1', error: { code: 'PROVIDER_UNAVAILABLE', message: 'Newer request failed safely.', retryable: true } } }); });
     await page.getByLabel('Your research question').fill('stale question');
-    await page.getByRole('button', { name: 'Ask PIX', exact: true }).click();
+    await page.getByRole('button', { name: 'Ask AURA', exact: true }).click();
     await page.getByLabel('Your research question').fill('newer question');
-    await page.getByRole('button', { name: /Ask again|Ask PIX/ }).click();
+    await page.getByRole('button', { name: /Ask again|Ask AURA/ }).click();
     await expect(page.locator('.notice[role="alert"]')).toContainText('Newer request failed safely.');
     releaseError();
     await page.waitForTimeout(300);
