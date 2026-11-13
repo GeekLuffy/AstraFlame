@@ -56,12 +56,12 @@ export default function Page() {
                   </tr>
                 </thead>
                 <tbody>
-                  {ATMOSPHERES.slice(0, 3).map((a) => (
+                  {ATMOSPHERES.filter((a) => a.o2 != null && a.kpa != null).map((a) => (
                     <tr key={a.id}>
                       <th scope="row">{a.name}</th>
                       <td>{a.o2}%</td>
                       <td>{a.kpa} kPa</td>
-                      <td>{a.o2 != null && a.o2 > 22 ? 'Research Gap (above ISS flight O₂ range)' : 'Covered by ISS orbital tests'}</td>
+                      <td>{a.o2! > 22 ? 'Research Gap (above ISS flight O₂ range)' : 'Covered by ISS orbital tests'}</td>
                     </tr>
                   ))}
                 </tbody>

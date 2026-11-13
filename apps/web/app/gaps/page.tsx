@@ -29,12 +29,12 @@ export default function Page() {
         <table className="conditions">
           <thead><tr><th>Profile</th><th>O₂ (vol%)</th><th>Pressure (kPa)</th><th>Flight Coverage</th></tr></thead>
           <tbody>
-            {ATMOSPHERES.map((a) => (
+            {ATMOSPHERES.filter((a) => a.o2 != null && a.kpa != null).map((a) => (
               <tr key={a.id}>
                 <th scope="row">{a.name}</th>
                 <td>{a.o2}%</td>
                 <td>{a.kpa} kPa</td>
-                <td>{a.o2 != null && a.o2 > 22 ? 'Research Gap (0 orbital tests in corpus)' : 'Within ISS orbital envelope'}</td>
+                <td>{a.o2! > 22 ? 'Research Gap (0 orbital tests in corpus)' : 'Within ISS orbital envelope'}</td>
               </tr>
             ))}
           </tbody>
