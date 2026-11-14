@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   transpilePackages: ['@astraflame/shared', '@astraflame/science', '@astraflame/game-core'],
   poweredByHeader: false,
-  experimental: { cpus: 2 },
+  experimental: { cpus: 1 },
   async headers() {
     const common = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

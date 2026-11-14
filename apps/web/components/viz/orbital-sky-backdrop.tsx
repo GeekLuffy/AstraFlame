@@ -1,100 +1,122 @@
 'use client';
 
 /**
- * Stylized Kurzgesagt-inspired orbital sky & curved Earth horizon backdrop
- * with twinkling geometric stars, dashed ISS orbit arc, and drifting spacecraft.
+ * Concept C Editorial Orbital Sky & Earth Horizon:
+ * Deep midnight-indigo space, geometric 4-point stars, dashed ISS Orbit arc,
+ * and vibrant emerald-cyan rimmed Earth with swirling clouds.
  */
 export function OrbitalSkyBackdrop() {
   return (
     <div className="orbital-sky" aria-hidden="true">
       <svg
-        viewBox="0 0 1440 600"
+        viewBox="0 0 1440 620"
         preserveAspectRatio="xMidYMax slice"
         className="orbital-sky-svg"
       >
         <defs>
           <linearGradient id="osky-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#060a17" />
-            <stop offset="60%" stopColor="#0b1530" />
-            <stop offset="100%" stopColor="#0f2347" />
+            <stop offset="0%" stopColor="#070d1f" />
+            <stop offset="65%" stopColor="#0b1530" />
+            <stop offset="100%" stopColor="#0e1e42" />
           </linearGradient>
-          <radialGradient id="osky-atmo" cx="50%" cy="100%" r="70%">
-            <stop offset="66%" stopColor="#38bdf8" stopOpacity="0" />
-            <stop offset="86%" stopColor="#38bdf8" stopOpacity="0.24" />
-            <stop offset="96%" stopColor="#34d399" stopOpacity="0.34" />
+          <radialGradient id="osky-atmo" cx="50%" cy="100%" r="65%">
+            <stop offset="68%" stopColor="#34d399" stopOpacity="0" />
+            <stop offset="88%" stopColor="#34d399" stopOpacity="0.28" />
+            <stop offset="96%" stopColor="#38bdf8" stopOpacity="0.38" />
             <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="osky-earth" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#0c4a6e" />
-            <stop offset="50%" stopColor="#0284c7" />
-            <stop offset="100%" stopColor="#0f766e" />
+            <stop offset="0%" stopColor="#065f46" />
+            <stop offset="35%" stopColor="#0284c7" />
+            <stop offset="70%" stopColor="#0ea5e9" />
+            <stop offset="100%" stopColor="#0d9488" />
           </linearGradient>
         </defs>
 
-        <rect width="1440" height="600" fill="url(#osky-bg)" />
+        <rect width="1440" height="620" fill="url(#osky-bg)" />
 
         {/* Geometric 4-point editorial stars */}
         <g className="osky-stars" fill="#e0f2fe">
-          <path d="M120 74 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.85" />
-          <path d="M360 44 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" opacity="0.6" />
-          <path d="M720 56 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4z" opacity="0.75" fill="#fde68a" />
-          <path d="M1080 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" opacity="0.7" />
-          <path d="M1310 92 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.85" fill="#bae6fd" />
-          <circle cx="210" cy="128" r="2" opacity="0.5" />
-          <circle cx="510" cy="98" r="2.5" opacity="0.65" />
-          <circle cx="890" cy="114" r="2" opacity="0.45" />
-          <circle cx="1190" cy="156" r="2.5" opacity="0.6" />
-          <circle cx="640" cy="180" r="1.8" opacity="0.4" />
+          <path d="M96 64 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4z" opacity="0.9" />
+          <path d="M380 42 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" opacity="0.65" />
+          <path d="M720 48 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.8" fill="#fde68a" />
+          <path d="M1110 38 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.85" />
+          <path d="M1345 108 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" opacity="0.85" fill="#bae6fd" />
+          <path d="M560 365 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.75" />
+          <path d="M1260 390 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.8" />
+          <circle cx="195" cy="140" r="2.2" opacity="0.55" />
+          <circle cx="525" cy="95" r="2.5" opacity="0.6" />
+          <circle cx="885" cy="112" r="2" opacity="0.5" />
+          <circle cx="1210" cy="164" r="2.5" opacity="0.65" />
+          <circle cx="290" cy="405" r="2.2" opacity="0.55" />
         </g>
 
-        {/* Dashed ISS orbit arc */}
+        {/* Dashed ISS orbit arc + centered label */}
         <path
-          d="M -60 520 Q 720 330 1500 520"
+          d="M 110 610 Q 720 355 1330 610"
           fill="none"
           stroke="rgba(186, 230, 253, 0.36)"
-          strokeWidth="2.2"
+          strokeWidth="2.5"
           strokeDasharray="10 10"
         />
-
-        {/* Stylized ISS silhouette gliding along the upper arc */}
-        <g className="osky-iss" transform="translate(720, 412)">
-          <rect x="-26" y="-2.5" width="52" height="5" rx="2.5" fill="#e2e8f0" />
-          <rect x="-22" y="-14" width="6" height="28" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
-          <rect x="-12" y="-14" width="6" height="28" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
-          <rect x="6" y="-14" width="6" height="28" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
-          <rect x="16" y="-14" width="6" height="28" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
-          <circle cx="0" cy="0" r="4.5" fill="#ffb020" stroke="#0f172a" strokeWidth="1.2" />
-        </g>
+        <rect x="676" y="458" width="88" height="22" rx="11" fill="#0b1530" />
+        <text
+          x="720"
+          y="473"
+          textAnchor="middle"
+          fill="#bae6fd"
+          fontSize="12"
+          fontWeight="700"
+          fontFamily="sans-serif"
+          letterSpacing="0.04em"
+        >
+          ISS Orbit
+        </text>
 
         {/* Atmospheric glow halo */}
-        <ellipse cx="720" cy="705" rx="1080" ry="300" fill="url(#osky-atmo)" />
+        <ellipse cx="720" cy="765" rx="760" ry="300" fill="url(#osky-atmo)" />
 
         {/* Stylized curved Earth horizon */}
         <ellipse
           cx="720"
-          cy="725"
-          rx="1040"
+          cy="785"
+          rx="730"
           ry="275"
           fill="url(#osky-earth)"
-          stroke="#7dd3fc"
-          strokeWidth="3"
+          stroke="#34d399"
+          strokeWidth="3.5"
         />
 
-        {/* Stylized vector clouds & landmass accents */}
-        <g opacity="0.88">
+        {/* Landmass & stylized swirling clouds */}
+        <g>
           <path
-            d="M 280 510 Q 340 486 420 498 Q 480 480 550 504 Q 490 524 390 522 Z"
+            d="M 380 568 Q 470 532 580 554 Q 650 536 720 562 Q 630 598 460 596 Z"
             fill="#34d399"
-            opacity="0.5"
+            opacity="0.58"
           />
           <path
-            d="M 880 504 Q 960 482 1040 500 Q 1110 490 1170 514 Q 1080 528 960 524 Z"
+            d="M 830 558 Q 920 526 1020 554 Q 1085 568 1120 598 Q 970 612 860 592 Z"
             fill="#34d399"
-            opacity="0.45"
+            opacity="0.52"
           />
-          <rect x="210" y="520" width="130" height="16" rx="8" fill="#e0f2fe" opacity="0.72" />
-          <rect x="610" y="484" width="170" height="18" rx="9" fill="#f0f9ff" opacity="0.78" />
-          <rect x="980" y="510" width="140" height="15" rx="7.5" fill="#e0f2fe" opacity="0.68" />
+          <path
+            d="M 430 572 Q 490 544 550 562 Q 590 548 625 574 Q 560 594 460 590 Z"
+            fill="#e0f2fe"
+            opacity="0.88"
+          />
+          <path
+            d="M 810 582 Q 870 552 935 570 Q 985 558 1025 588 Q 945 604 835 598 Z"
+            fill="#f0f9ff"
+            opacity="0.85"
+          />
+          <path
+            d="M 650 604 Q 682 582 715 596 Q 730 612 702 618 Q 674 614 686 600"
+            fill="none"
+            stroke="#e0f2fe"
+            strokeWidth="7"
+            strokeLinecap="round"
+            opacity="0.85"
+          />
         </g>
       </svg>
     </div>
