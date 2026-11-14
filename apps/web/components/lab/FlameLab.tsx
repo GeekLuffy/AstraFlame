@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Chamber, type Phase, type Shown } from "./Chamber";
 import { Chamber3D } from "./Chamber3D";
+import { TelemetryStrip } from "./TelemetryStrip";
 import { EvidenceSpace } from "@/components/EvidenceSpace";
 import { buildEvidence } from "@/lib/ask-core";
 import { evidenceRecords, experiments, findings, getSource, luciRuns, pdfLink, saffireRuns } from "@/lib/data";
@@ -396,6 +397,7 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
           )}
           {phase === "idle" && <button type="button" className={styles.runFloat} onClick={run}>Run experiment</button>}
         </div>
+        <TelemetryStrip cfg={cfg} phase={phase} shown={shown} />
         {phase === "result" && resultIsCurrent && (
           <p className={styles.verdict} data-cls={a.cls} key={pulse}>
             {a.observed ? <>NASA recorded: <b>{a.observed.label}</b></>
