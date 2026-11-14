@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Chamber, type Phase, type Shown } from "./Chamber";
 import { Chamber3D } from "./Chamber3D";
 import { TelemetryStrip } from "./TelemetryStrip";
+import { TelemetryGauge } from "@/components/viz/telemetry-gauges";
 import { EvidenceSpace } from "@/components/EvidenceSpace";
 import { buildEvidence } from "@/lib/ask-core";
 import { evidenceRecords, experiments, findings, getSource, luciRuns, pdfLink, saffireRuns } from "@/lib/data";
@@ -262,7 +263,31 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
           ))}
         </ol>
       )}
-      {runs.length > 0 && <button type="button" className={styles.ghostBtn} onClick={() => { setRuns([]); setPins([]); }}>Clear notebook</button>}
+      {runs.length > 0 && (
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+          <button
+            type="button"
+            className={styles.ghostBtn}
+            onClick={() => {
+              const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+              const head = "run,gravity,o2_pct,pressure_kpa,flow_cm_s,material,evidence_class,abstained,result,nasa_reference";
+              const rows = runs.map((r) =>
+                [r.n, GRAVITY_LABEL[r.cfg.gravity], r.cfg.o2, r.cfg.kpa, r.cfg.flow, r.cfg.material, CLASS_LABEL[r.cls], r.abstained, r.result, r.ref ?? "none"].map(esc).join(",")
+              );
+              const blob = new Blob([[head, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+              const url = URL.createObjectURL(blob);
+              const aEl = document.createElement("a");
+              aEl.href = url;
+              aEl.download = `astraflame-lab-notebook-${runs.length}-runs.csv`;
+              aEl.click();
+              URL.revokeObjectURL(url);
+            }}
+          >
+            Export CSV Notebook ({runs.length})
+          </button>
+          <button type="button" className={styles.ghostBtn} onClick={() => { setRuns([]); setPins([]); }}>Clear notebook</button>
+        </div>
+      )}
     </div>
   );
 
@@ -402,6 +427,24 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
             </div>
           )}
           {phase === "idle" && <button type="button" className={styles.runFloat} onClick={run}>Run experiment</button>}
+        </div>
+        <ol className="lab-protocol-rail" aria-label="BASS-II Protocol Sequence">
+          {SEQ.map((step, i) => {
+            const idx = phase === "idle" ? -1 : SEQ.indexOf(phase);
+            const state = phase === "result" || i < idx ? "done" : i === idx ? "now" : "next";
+            return (
+              <li key={step} data-state={state}>
+                <span>0{i + 1}</span>
+                {step}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="lab-gauges-row" aria-label="Live SVG telemetry dials">
+          <TelemetryGauge label="Oxygen" value={cfg.o2} unit="%" min={14} max={36} accent="cyan" />
+          <TelemetryGauge label="Airflow" value={cfg.flow} unit="cm/s" min={0} max={20} accent="mint" />
+          <TelemetryGauge label="Pressure" value={cfg.kpa} unit="kPa" min={50} max={105} accent="amber" />
+          <TelemetryGauge label="O₂ Partial" value={Number(((cfg.o2 / 100) * cfg.kpa).toFixed(1))} unit="kPa" min={10} max={30} accent="cyan" />
         </div>
         <TelemetryStrip cfg={cfg} phase={phase} shown={shown} />
         {phase === "result" && resultIsCurrent && (

@@ -2174,3 +2174,45 @@ body:has([data-flame-lab]) .site-footer {
   .cs-inputs { grid-template-columns: minmax(0, 1fr); }
   .cs-o2-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- 3D Flame Lab Protocol Rail & SVG Gauges ---------- */
+.lab-protocol-rail {
+  list-style: none;
+  margin: 8px 0 6px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.lab-protocol-rail li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(11, 18, 38, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  font: 600 0.7rem/1 var(--mono);
+  text-transform: capitalize;
+  color: #94a3b8;
+}
+.lab-protocol-rail li span { color: #64748b; }
+.lab-protocol-rail li[data-state="now"] {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.18);
+  color: #f8fafc;
+}
+.lab-protocol-rail li[data-state="done"] {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.lab-gauges-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 6px;
+}
+@media (max-width: 720px) {
+  .lab-protocol-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-gauges-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
