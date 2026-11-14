@@ -9,6 +9,7 @@ import {
   normalizeFullCorpus,
 } from '@astraflame/science';
 import { TrustStrip } from '../components/home-sections';
+import { HomeWorkbench } from '../components/home-workbench';
 import { LabSwitcher, type LabDomain } from '../components/lab-switcher';
 import {
   MissionControlHero,
@@ -241,6 +242,7 @@ export default function Home() {
   return (
     <>
       <MissionControlHero summary={CORPUS_SUMMARY} corpus={corpus} matrix={matrix} />
+      <HomeWorkbench />
       <LabSwitcher domains={domains} />
       <TrustStrip
         admitted={cov.validatedExperiments}
