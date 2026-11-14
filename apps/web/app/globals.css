@@ -2693,3 +2693,29 @@ html, body { overflow-x: clip; }
   color: #060a17;
 }
 .menu-group { color: #38bdf8; }
+
+/* ============================================================================
+ * Above-the-Fold Hero Spacing & Discover Showcase Band
+ * ========================================================================== */
+.mc-hero {
+  padding-block: 26px 88px;
+}
+@keyframes osky-drift {
+  0%, 100% { transform: translate(705px, 412px) rotate(-2deg); }
+  50% { transform: translate(740px, 406px) rotate(2deg); }
+}
+.discover-showcase {
+  padding-block: 24px 12px;
+}
+.discover-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.discover-showcase-grid .chamber3d-card {
+  margin-top: 0;
+}
+@media (max-width: 960px) {
+  .discover-showcase-grid { grid-template-columns: 1fr; }
+}

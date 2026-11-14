@@ -89,9 +89,10 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
   };
 
   return (
-    <section className="mc-hero" data-testid="home-hero" aria-labelledby="home-title">
-      <OrbitalSkyBackdrop />
-      <div className="wrap mc-grid">
+    <>
+      <section className="mc-hero" data-testid="home-hero" aria-labelledby="home-title">
+        <OrbitalSkyBackdrop />
+        <div className="wrap mc-grid">
         {/* LEFT COLUMN: Mission Control Telemetry, Instant Corpus Search & CTAs */}
         <div className="mc-left">
           <div className="mc-topline">
@@ -188,7 +189,7 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
             </div>
 
             <ul className="mc-results" aria-label="Matching NASA flight records">
-              {filtered.slice(0, 4).map((r) => (
+              {filtered.slice(0, 2).map((r) => (
                 <li key={r.id}>
                   <Link href={experimentHref(r)} className="mc-result-link">
                     <span className="mc-result-id">
@@ -217,7 +218,7 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
 
             <div className="mc-results-foot">
               <span>
-                Showing {Math.min(4, filtered.length)} of {filtered.length} matching records
+                Showing {Math.min(2, filtered.length)} of {filtered.length} matching records
               </span>
               <Link href={query.trim() ? `/atlas?q=${encodeURIComponent(query.trim())}` : '/atlas'}>
                 Open full Flight Atlas →
@@ -239,8 +240,6 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
               9-Stage SI Engine
             </Link>
           </nav>
-
-          <AuraMissionDeck />
         </div>
 
         {/* RIGHT COLUMN: Interactive Exploration Atmosphere Risk Matrix */}
@@ -350,36 +349,36 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
             </div>
 
             <ul className="mc-checks" aria-label="Physics Domain Safety Gate checks">
-              {activeCell.checks.slice(0, 4).map((c) => (
+              {activeCell.checks.slice(0, 2).map((c) => (
                 <li key={c.dim} className={`mc-check-${c.status}`}>
                   <b>{c.dim}:</b> <span>{c.text}</span>
                 </li>
               ))}
             </ul>
 
-            {activeCell.findingQuote && (
-              <blockquote className="mc-finding-quote">
-                <span>NASA Evidence Rung {activeCell.ladderRung.rung}:</span> “{activeCell.findingQuote}”
-              </blockquote>
-            )}
-
             <div className="mc-inspector-actions">
               <Link href="/model-lab">Run Custom Condition in Safety Gate →</Link>
               <Link href="/gaps">Inspect Evidence Gaps →</Link>
             </div>
           </div>
-
-          <OrbitalChamber3DSvg
-            envName={activeCell.envName}
-            o2Pct={activeCell.o2}
-            kpa={activeCell.kpa}
-            flowCmS={activeCell.flow}
-            gravity={activeCell.gravity}
-            gateStatus={activeCell.gateStatus}
-            material={activeCell.material}
-          />
         </aside>
       </div>
     </section>
+
+    <section className="discover-showcase" aria-label="AURA Guided Tour and 3D Glovebox Telemetry">
+      <div className="wrap discover-showcase-grid">
+        <AuraMissionDeck />
+        <OrbitalChamber3DSvg
+          envName={activeCell.envName}
+          o2Pct={activeCell.o2}
+          kpa={activeCell.kpa}
+          flowCmS={activeCell.flow}
+          gravity={activeCell.gravity}
+          gateStatus={activeCell.gateStatus}
+          material={activeCell.material}
+        />
+      </div>
+    </section>
+    </>
   );
 }
