@@ -2658,3 +2658,38 @@ body:has([data-flame-lab]) .site-footer {
 @media (prefers-reduced-motion: reduce) {
   .osky-iss, .osky-stars, .cut-flame-pulse, .cut-airflow path { animation: none; }
 }
+
+/* ============================================================================
+ * Browser Audit Fixes: Overflow, Header Fit, Mobile Menu Contrast & WCAG AA Muted
+ * ========================================================================== */
+html, body { overflow-x: clip; }
+.surface { --muted: #a8b8d0; }
+.site-header .wrap { gap: 12px; }
+@media (max-width: 1340px) {
+  .primary-nav { gap: 2px; }
+  .site-header .nav-link { padding: 8px 10px; font-size: 0.9rem; }
+  .header-cta.btn { padding: 0 14px; font-size: 0.86rem; white-space: nowrap; }
+}
+.mobile-nav summary {
+  background: rgba(15, 24, 50, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.mobile-nav[open] summary {
+  background: #ffb020;
+  color: #060a17;
+}
+.mobile-nav nav {
+  background: #0b132b;
+  color: #f8fafc;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+.mobile-nav .nav-link:hover {
+  background: rgba(56, 189, 248, 0.16);
+}
+.mobile-nav .nav-link[aria-current="page"] {
+  background: #ffb020;
+  color: #060a17;
+}
+.menu-group { color: #38bdf8; }
