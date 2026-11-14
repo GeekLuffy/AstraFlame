@@ -6,6 +6,7 @@ import type { CORPUS_SUMMARY, NormalizedCorpusRecord } from '@astraflame/science
 import type { Check, GravityChoice, ModelMaterial, Status } from '../lib/model-lab';
 import { AuraMissionDeck } from './aura-mission-deck';
 import { OrbitalChamber3DSvg } from './viz/orbital-chamber-3d-svg';
+import { OrbitalSkyBackdrop } from './viz/orbital-sky-backdrop';
 
 export type CorpusSummary = typeof CORPUS_SUMMARY;
 
@@ -89,6 +90,7 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
 
   return (
     <section className="mc-hero" data-testid="home-hero" aria-labelledby="home-title">
+      <OrbitalSkyBackdrop />
       <div className="wrap mc-grid">
         {/* LEFT COLUMN: Mission Control Telemetry, Instant Corpus Search & CTAs */}
         <div className="mc-left">

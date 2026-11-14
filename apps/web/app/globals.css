@@ -2579,3 +2579,82 @@ body:has([data-flame-lab]) .site-footer {
   display: block;
   border-radius: 10px;
 }
+
+/* ============================================================================
+ * C + D Hybrid: Editorial Orbital Sky, Motion Loops & AURA Citation Speech Balloon
+ * ========================================================================== */
+.mc-hero { position: relative; overflow: hidden; }
+.mc-grid { position: relative; z-index: 2; }
+.orbital-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+.orbital-sky-svg { width: 100%; height: 100%; display: block; }
+
+@keyframes osky-drift {
+  0%, 100% { transform: translate(705px, 522px) rotate(-2deg); }
+  50% { transform: translate(740px, 516px) rotate(2deg); }
+}
+@keyframes osky-twinkle {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+@keyframes cut-pulse {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
+}
+@keyframes cut-flow {
+  0% { stroke-dashoffset: 18; }
+  100% { stroke-dashoffset: 0; }
+}
+.osky-iss { animation: osky-drift 9s ease-in-out infinite; }
+.osky-stars { animation: osky-twinkle 4.5s ease-in-out infinite; }
+.cut-flame-pulse { animation: cut-pulse 3.2s ease-in-out infinite; }
+.cut-airflow path { stroke-dasharray: 9 9; animation: cut-flow 1.8s linear infinite; }
+
+.aura-deck-head {
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: start;
+}
+.aura-deck-avatar-wrap {
+  width: 104px;
+  height: auto;
+  padding: 8px 6px;
+  gap: 6px;
+}
+.aura-cite-pill {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 176, 32, 0.16);
+  border: 1px solid rgba(255, 176, 32, 0.45);
+  font: 700 0.65rem/1.1 var(--mono);
+  color: #fde68a;
+  text-align: center;
+}
+.aura-speech-balloon {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid rgba(125, 211, 252, 0.34);
+}
+.aura-zigzag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(125, 211, 252, 0.14);
+}
+.aura-zigzag-svg { width: 230px; height: 38px; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .osky-iss, .osky-stars, .cut-flame-pulse, .cut-airflow path { animation: none; }
+}
