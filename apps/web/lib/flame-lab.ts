@@ -197,3 +197,100 @@ export const PATCHES: Patch[] = [
 export function detectiveAnswer(records: EvidenceRecord[], findings: Finding[]): DimRow["dim"] | null {
   return assess(PRESETS.find((p) => p.id === "moon")!.cfg, records, findings).largest;
 }
+
+export type CombustionRegimeId =
+  | "steady-diffusion"
+  | "oscillatory-flicker"
+  | "soot-forming"
+  | "radiative-extinction"
+  | "convective-blowoff"
+  | "below-limit";
+
+export type CombustionRegime = {
+  id: CombustionRegimeId;
+  label: string;
+  mechanism: string;
+  buoyancyRatio: number; // 0 = diffusion-dominated, 1 = buoyancy-driven
+  peakTempK: number;
+  radiativeFluxKwM2: number;
+  o2DropPct: number;
+};
+
+/**
+ * Qualitative physics-informed regime classifier for the 3D simulator & telemetry HUD.
+ * Maps gravity, oxygen, airflow, and recorded outcome to an illustrative combustion regime;
+ * never alters or invents NASA catalog records.
+ */
+export function classifyRegime(
+  cfg: LabConfig,
+  outcomeGroup?: OutcomeGroup | "mixed" | null,
+  blowoff?: boolean
+): CombustionRegime {
+  const g = GRAVITY_G[cfg.gravity];
+  const buoyancyRatio = Math.min(1, Math.max(0, g * 0.85 + (cfg.flow > 12 ? 0.15 : 0)));
+
+  if (outcomeGroup === "not_ignited" || cfg.o2 < 14.5) {
+    return {
+      id: "below-limit",
+      label: "Below Flammability Limit",
+      mechanism: "Insufficient oxidizer or ignition energy to sustain a reaction front.",
+      buoyancyRatio,
+      peakTempK: 340,
+      radiativeFluxKwM2: 0.4,
+      o2DropPct: 0.1,
+    };
+  }
+  if (outcomeGroup === "extinguished" && blowoff) {
+    return {
+      id: "convective-blowoff",
+      label: "Convective Blow-Off",
+      mechanism: "High opposed flow outpaces flame chemistry, detaching the reaction zone.",
+      buoyancyRatio,
+      peakTempK: 1120,
+      radiativeFluxKwM2: 4.8,
+      o2DropPct: 1.1,
+    };
+  }
+  if (outcomeGroup === "extinguished" || (cfg.gravity === "orbit" && cfg.flow <= 1.5 && cfg.o2 < 18)) {
+    return {
+      id: "radiative-extinction",
+      label: "Radiative Extinction",
+      mechanism: "Without buoyancy, CO₂/H₂O radiation losses cool the still-air flame until quench.",
+      buoyancyRatio,
+      peakTempK: 980,
+      radiativeFluxKwM2: 3.1,
+      o2DropPct: 1.8,
+    };
+  }
+  if (cfg.gravity === "orbit" && cfg.flow >= 2 && cfg.flow <= 6 && cfg.o2 < 19.5) {
+    return {
+      id: "oscillatory-flicker",
+      label: "Oscillatory / Low-Flow",
+      mechanism: "Near-limit microgravity flame breathing between diffusive O₂ supply and radiative loss.",
+      buoyancyRatio,
+      peakTempK: 1310,
+      radiativeFluxKwM2: 6.4,
+      o2DropPct: 2.3,
+    };
+  }
+  if (cfg.gravity === "earth" || cfg.o2 >= 26) {
+    return {
+      id: "soot-forming",
+      label: cfg.gravity === "earth" ? "Buoyant Soot-Forming" : "Oxygen-Enhanced Soot",
+      mechanism: "High temperature and residence time drive incandescent soot formation and luminous plume.",
+      buoyancyRatio,
+      peakTempK: Math.round(1680 + (cfg.o2 - 21) * 28),
+      radiativeFluxKwM2: Number((14.2 + (cfg.o2 - 21) * 0.9).toFixed(1)),
+      o2DropPct: Number((3.4 + (cfg.o2 - 21) * 0.15).toFixed(1)),
+    };
+  }
+  return {
+    id: "steady-diffusion",
+    label: "Steady Diffusion",
+    mechanism: "Balanced forced-flow oxidizer transport sustains a clean, low-soot blue-amber front.",
+    buoyancyRatio,
+    peakTempK: Math.round(1420 + (cfg.o2 - 18) * 24),
+    radiativeFluxKwM2: Number((8.6 + (cfg.o2 - 18) * 0.6).toFixed(1)),
+    o2DropPct: 2.6,
+  };
+}

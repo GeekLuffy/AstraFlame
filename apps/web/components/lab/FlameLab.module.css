@@ -1,6 +1,5 @@
 /* AstraFlame Flame Lab: a full-height instrument. Dark optics, metal, one warm accent: the flame. */
-/* The lab is a full-height instrument: hide the site footer while it is open. */
-:global(body:has([data-flame-lab]) .site-footer) { display: none !important; }
+/* Note: footer hiding for [data-flame-lab] lives in app/globals.css to keep CSS Modules pure. */
 
 .lab {
   --void: #070b16; --panel: #0d1424; --rule: #1e2940; --rule-strong: #2c3a58; --ink: #e6eaf2; --muted: #a6b0c6; --faint: #8a96b0;

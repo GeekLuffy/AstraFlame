@@ -1266,3 +1266,8 @@ input::placeholder, textarea::placeholder {
   color: #060a17;
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
+
+/* The 3D Flame Lab is a full-height instrument: hide the site footer while it is open. */
+body:has([data-flame-lab]) .site-footer {
+  display: none !important;
+}

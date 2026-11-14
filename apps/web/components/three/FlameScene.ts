@@ -47,6 +47,8 @@ export type SceneState = {
   focus?: boolean;
   /** Tighter framing on the flame front only (Flame Lab close-up). */
   zoom?: "flame";
+  /** IR False-Color thermal overlay on the 3D flame particles and glow. */
+  thermal?: boolean;
 };
 
 /** BASS-II hardware the player can install (positions are illustrative, layout follows NASA's description). */
@@ -923,7 +925,11 @@ export class FlameScene {
       n -= 1;
     }
     // integrate + colour
-    const hot = new THREE.Color(0xfff1c4), mid = new THREE.Color(0xf0a044), red = new THREE.Color(0x8a2a12), blue = new THREE.Color(0x5b8cff), core = new THREE.Color(0xbfd2ff);
+    const hot = new THREE.Color(s.thermal ? 0xffffff : 0xfff1c4);
+    const mid = new THREE.Color(s.thermal ? 0xff3b5c : 0xf0a044);
+    const red = new THREE.Color(s.thermal ? 0x9333ea : 0x8a2a12);
+    const blue = new THREE.Color(s.thermal ? 0x0ea5e9 : 0x5b8cff);
+    const core = new THREE.Color(s.thermal ? 0xfef08a : 0xbfd2ff);
     const c = new THREE.Color();
     for (let i = 0; i < N; i++) {
       if (this.age[i]! >= this.life[i]!) {
@@ -953,7 +959,7 @@ export class FlameScene {
 
     const fx = this.sample.position.x - 1.2 + p.lift * 3.5;
     this.glow.position.set(fx, -0.1 + p.grav * 0.5, 0.55);
-    (this.glow.material as THREE.SpriteMaterial).color.set(0xf0a044).lerp(new THREE.Color(0x5b8cff), p.blue);
+    (this.glow.material as THREE.SpriteMaterial).color.set(s.thermal ? 0xff3b5c : 0xf0a044).lerp(new THREE.Color(s.thermal ? 0x0ea5e9 : 0x5b8cff), p.blue);
     (this.glow.material as THREE.SpriteMaterial).opacity = ((0.2 + 0.08 * p.grav) * p.life * (1 + p.gust) + p.flash * 0.7) * p.seek;
     this.glow.scale.setScalar(1.6 + p.flash * 3);
     this.light.position.copy(this.glow.position);

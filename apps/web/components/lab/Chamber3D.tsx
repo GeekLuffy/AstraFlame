@@ -22,6 +22,7 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
   const scene = useRef<FlameScene | null>(null);
   const [gl, setGl] = useState<boolean | null>(null);
   const [focus, setFocus] = useState(true);
+  const [thermal, setThermal] = useState(false);
   const [late, setLate] = useState(false);
   // Reduced motion: follows the visitor's system setting (the original used the Ember guide's "gentle motion" flag).
   const [gentle, setGentle] = useState(false);
@@ -37,6 +38,7 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
     outcome: outcomeFor(cfg, phase, shown, late), unknown: phase === "result" && shown?.visual === "unknown",
     igniter: phase === "ignition" || phase === "analyzing" || (phase === "result" && shown?.group === "not_ignited" && !late) ? 1 : 0,
     focus: true,
+    thermal,
     ...(focus ? { zoom: "flame" as const } : {}),
   };
 
@@ -73,9 +75,10 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
   return (
     <div className={styles.three} data-env={cfg.gravity}>
       <canvas ref={canvas} className={styles.canvas} role="img" aria-label={`3D illustration of a BASS-style flow duct in a glovebox: ${cfg.material} sample, ${cfg.o2} % oxygen, ${cfg.flow} cm/s airflow, ${cfg.gravity}. ${state.unknown ? "No flame drawn: insufficient experimental evidence." : state.outcome === "none" ? "Sample not lit." : "Flame shown."}`} />
-      <div className={styles.view} role="group" aria-label="Camera">
+      <div className={styles.view} role="group" aria-label="Camera and optics">
         <button type="button" aria-pressed={focus} onClick={() => setFocus(true)}>Close-up</button>
         <button type="button" aria-pressed={!focus} onClick={() => setFocus(false)}>Full rig</button>
+        <button type="button" aria-pressed={thermal} onClick={() => setThermal((v) => !v)}>IR Thermal</button>
         <span>Drag to orbit</span>
       </div>
     </div>
