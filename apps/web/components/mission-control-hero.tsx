@@ -296,7 +296,7 @@ export function MissionControlHero({ summary, matrix }: Props) {
 
             <div className="c-card c-gate-card">
               <h2>Atmosphere Safety Gate</h2>
-              <div className="c-gate-badge" style={{ background: gateColor, color: '#060a17' }}>
+              <div className="c-gate-badge" style={{ background: gateColor, color: '#15153d', border: '2px solid #15153d' }}>
                 {activeCell.gateLabel}
               </div>
 
@@ -319,7 +319,7 @@ export function MissionControlHero({ summary, matrix }: Props) {
                 <path
                   d="M 22 86 A 68 68 0 0 1 158 86"
                   fill="none"
-                  stroke="rgba(56, 189, 248, 0.2)"
+                  stroke="#dfe3ff"
                   strokeWidth="16"
                   strokeLinecap="round"
                 />
@@ -331,10 +331,10 @@ export function MissionControlHero({ summary, matrix }: Props) {
                   strokeDasharray={activeCell.gateStatus === 'in' ? '185 220' : activeCell.gateStatus === 'near' ? '120 220' : '65 220'}
                   strokeLinecap="round"
                 />
-                <text x="90" y="68" textAnchor="middle" fill="#f8fafc" fontSize="15" fontWeight="800" fontFamily="monospace">
+                <text x="90" y="68" textAnchor="middle" fill="#15153d" fontSize="16" fontWeight="800" fontFamily="monospace">
                   {activeCell.prediction ? `${activeCell.prediction.pPct}%` : 'ABSTAIN'}
                 </text>
-                <text x="90" y="86" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="700" fontFamily="monospace">
+                <text x="90" y="86" textAnchor="middle" fill="#4a4a7a" fontSize="10" fontWeight="700" fontFamily="monospace">
                   {activeCell.o2}% O₂ · {activeCell.kpa} kPa
                 </text>
               </svg>

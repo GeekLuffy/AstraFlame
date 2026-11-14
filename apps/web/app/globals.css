@@ -2760,3 +2760,127 @@ html, body { overflow-x: clip; }
   border: 3px solid var(--ink);
   border-radius: 12px;
 }
+
+
+/* ============================================================================
+ * Element-by-Element Polish: Header Fit, Above-the-Fold Hero, Contrast & Subpages
+ * ========================================================================== */
+/* 1. Header: Zero clipping at 1080px-1360px */
+@media (max-width: 1360px) {
+  .site-header .wrap { gap: 10px; min-height: 70px; }
+  .brand b { font-size: 1.35rem; }
+  .brand small { font-size: 0.68rem; }
+  .site-header .nav-link { padding: 0 11px; font-size: 0.88rem; white-space: nowrap; }
+  .header-cta.btn { padding: 0 14px; font-size: 0.85rem; white-space: nowrap; }
+}
+@media (max-width: 1080px) {
+  .primary-nav, .site-header .header-cta { display: none; }
+  .mobile-nav { display: block; }
+}
+
+/* 2. Hero: Balanced 50/50 cards & crisp fit above the 800px fold */
+.mc-hero.c-hero {
+  min-height: 540px;
+  padding-block: 24px 124px;
+  align-items: start;
+}
+.c-hero-right {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .mc-hero.c-hero { min-height: auto; padding-block: 22px 110px; }
+  .c-hero-right { grid-template-columns: 1fr; }
+}
+
+/* 3. Section 2 & 3 (Workbench, Controls, Media, Compare, Matrix, Scatter, Vision) */
+.hw-section { border-bottom: 2px solid rgb(21 21 61 / 0.12); }
+.hw-head h2,
+.hw-subhead,
+.cs-head h2,
+.cs-col-head h3,
+.env-matrix-head h2,
+.env-row-top h3 a,
+.scatter-head h2,
+.vs-kpi-value,
+.aura-deck-title {
+  color: var(--ink);
+}
+
+.hw-card,
+.hw-media-fig,
+.af-gravity-cell,
+.env-row,
+.aura-deck {
+  background: #ffffff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: var(--pop);
+}
+
+.af-gravity-cell {
+  background: var(--cloud);
+  border: 2px solid var(--ink);
+  box-shadow: none;
+}
+.af-gravity-cell.is-active {
+  background: #ffffff;
+  border: 2.5px solid var(--ultra);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.hw-controls { gap: 14px; margin-bottom: 16px; }
+.hw-controls label,
+.cs-inputs label,
+.cs-head p,
+.cs-why,
+.env-reasons,
+.scatter-legend,
+.vs-kpi-sub,
+.mc-wb-desc {
+  color: var(--ink-2);
+}
+
+.hw-controls label b { color: var(--ultra); }
+.hw-controls input[type="range"] { accent-color: var(--ultra); }
+
+.hw-media-fig figcaption,
+.cs-metrics-line,
+.env-score-pill span,
+.env-meta,
+.vs-split-counts,
+.aura-deck-detail {
+  color: var(--ink-3);
+}
+.hw-media-fig figcaption b { color: var(--ink); }
+.aura-deck-quote { color: var(--ultra); }
+
+.af-qual-badge {
+  background: var(--sun-soft);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.af-viz-cutaway,
+.af-sweep-chart {
+  background: var(--cloud);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+.af-viz-cutaway figcaption,
+.af-sweep-chart figcaption { color: var(--ink-2); }
+.af-viz-cutaway figcaption strong { color: var(--ink); }
+.af-viz-cutaway svg,
+.af-sweep-chart svg {
+  background: #15153d;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+/* 4. Subnav: Clean horizontal fit without clipping */
+.subnav .wrap {
+  padding-right: var(--gutter);
+  -webkit-mask-image: none;
+  mask-image: none;
+  flex-wrap: wrap;
+}
