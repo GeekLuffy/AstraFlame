@@ -15,9 +15,9 @@ export function OrbitalSkyBackdrop() {
       >
         <defs>
           <linearGradient id="osky-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#070e24" />
-            <stop offset="70%" stopColor="#0b1636" />
-            <stop offset="100%" stopColor="#0e2048" />
+            <stop offset="0%" stopColor="#1b1c9e" />
+            <stop offset="65%" stopColor="#2a2bd6" />
+            <stop offset="100%" stopColor="#1e40af" />
           </linearGradient>
           <radialGradient id="osky-atmo" cx="50%" cy="100%" r="62%">
             <stop offset="62%" stopColor="#34d399" stopOpacity="0" />
