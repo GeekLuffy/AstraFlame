@@ -2216,3 +2216,63 @@ body:has([data-flame-lab]) .site-footer {
   .lab-protocol-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lab-gauges-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Crew-Environment Investigation Matrix (/investigations) ---------- */
+.env-matrix-card {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(11, 18, 38, 0.88);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  display: grid;
+  gap: 14px;
+}
+.env-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.env-matrix-head h2 { margin: 4px 0 0; font: 800 1.35rem/1.2 var(--display); color: #f8fafc; }
+.env-banner {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 0.88rem;
+  color: #e2e8f0;
+}
+.env-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.env-row-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(15, 24, 50, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  display: grid;
+  gap: 8px;
+}
+.env-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.env-row-top h3 { margin: 6px 0 0; font: 700 1rem/1.25 var(--display); }
+.env-row-top h3 a { color: #f8fafc; text-decoration: none; }
+.env-row-top h3 a:hover { color: #38bdf8; }
+.env-score-pill {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  text-align: center;
+}
+.env-score-pill b { display: block; font: 800 1.15rem/1 var(--display); color: #38bdf8; }
+.env-score-pill span { font: 700 0.65rem/1 var(--mono); color: #94a3b8; text-transform: uppercase; }
+.env-meta { margin: 0; font-size: 0.8rem; color: #94a3b8; }
+.env-reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.8rem; color: #cbd5e1; }
+.env-reasons li b { font-family: var(--mono); color: #34d399; margin-right: 4px; }
+@media (max-width: 780px) {
+  .env-grid { grid-template-columns: minmax(0, 1fr); }
+}

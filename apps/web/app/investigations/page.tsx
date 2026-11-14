@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { coverage, INVESTIGATION_LIBRARY_VERSION, investigationLibrary } from '@astraflame/science';
+import { CrewEnvMatrix } from '../../components/crew-env-matrix';
 import { CoverageNote } from '../../components/evidence-ui';
 import { PageHero, Sheet } from '../../components/page-kit';
 
@@ -30,6 +31,7 @@ export default async function Page({ searchParams }: Props) {
         </Link>
       </li>)}</ul>
       {lib.items.length === 0 && <div className="notice" data-tone="info"><p>No investigation description matches. The library is deliberately small; absence here is not evidence a topic was never studied.</p></div>}
+      <CrewEnvMatrix items={lib.items} />
       <div style={{ marginTop: 24 }}><CoverageNote coverage={lib.coverage} /></div>
     </Sheet>
   </>;
