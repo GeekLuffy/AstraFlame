@@ -2882,3 +2882,8 @@ html, body { overflow-x: clip; }
   .c-hero { min-height: auto; padding-block: 24px 140px; }
   .c-aura-stage { grid-template-columns: 1fr; }
 }
+
+@keyframes osky-drift {
+  0%, 100% { transform: translate(945px, 550px) rotate(10deg); }
+  50% { transform: translate(985px, 562px) rotate(14deg); }
+}

@@ -72,6 +72,16 @@ export function OrbitalSkyBackdrop() {
           ISS Orbit
         </text>
 
+        {/* Stylized ISS Satellite gliding along the dashed orbit arc */}
+        <g className="osky-iss" transform="translate(955, 554) rotate(12)">
+          <rect x="-30" y="-3" width="60" height="6" rx="3" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1" />
+          <rect x="-25" y="-16" width="7" height="32" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.2" />
+          <rect x="-13" y="-16" width="7" height="32" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.2" />
+          <rect x="6" y="-16" width="7" height="32" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.2" />
+          <rect x="18" y="-16" width="7" height="32" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.2" />
+          <circle cx="0" cy="0" r="5.5" fill="#ffb020" stroke="#0f172a" strokeWidth="1.4" />
+        </g>
+
         {/* Atmospheric glow halo */}
         <ellipse cx="720" cy="835" rx="680" ry="300" fill="url(#osky-atmo)" />
 
