@@ -1,6 +1,7 @@
-import { catalog } from '@astraflame/science';
+import { catalog, CORPUS_SUMMARY } from '@astraflame/science';
 import { feature, PageHero, Sheet, sources } from '../../components/page-kit';
 import { PassportPreview } from '../../components/passport-preview';
+import { PassportReadiness } from '../../components/passport-readiness';
 
 export const metadata = { title: 'Evidence Passport' };
 // Canonical text comes only from the catalog, never from a saved passport.
@@ -14,6 +15,7 @@ export default function Page() {
       lede="An educational record of what you established, never a certificate." />
     <Sheet>
       <PassportPreview datasetVersion={catalog.datasetVersion} sources={sources} trusted={trustedCatalog} />
+      <PassportReadiness datasetVersion={catalog.datasetVersion} corpusCounts={CORPUS_SUMMARY} />
       <details className="disclose" style={{ marginTop: 24 }}>
         <summary>Who wrote what in an entry</summary>
         <div className="boundaries" style={{ marginTop: 12 }}>
