@@ -92,5 +92,16 @@ export default function JudgeGuidePage() {
       <p>NASA's BASS-II observation belongs to an orbital experiment. A hypothetical Moon habitat is not that experiment. Missing pressure, gravity and other conditions remain unknown where the primary record does not report them. The application must refuse to certify a fictional habitat as safe or unsafe.</p>
       <div className={styles.actions}><Link className="btn" href="/atlas">Explore evidence status</Link><Link className="btn" href="/ask">Ask AURA with citations</Link><Link className="btn" href="/methodology">Read methodology</Link></div>
     </section>
+    <section className={styles.guidance} aria-labelledby="judge-map">
+      <h2 id="judge-map">Brief-to-Feature Engineering Map</h2>
+      <div className={styles.rules}>
+        <div><h3>78-Test Flight Corpus &amp; Exploration Matrix</h3><p>Live Mission Control Cockpit with BASS-II (56), Saffire (20), and LUCI (2) search plus ISS vs EA-Alt vs EA-A Safety Gate checks.</p><Link className="btn" href="/">Open Mission Control</Link></div>
+        <div><h3>3D Glovebox + Protocol &amp; SVG Dials</h3><p>Interactive 3D BASS-II chamber with IR Thermal mode, radial telemetry gauges, protocol sequence rail, and CSV notebook export.</p><Link className="btn" href="/lab">Open 3D Flame Lab</Link></div>
+        <div><h3>Fair-Test Comparator &amp; Ladders</h3><p>Controlled vs confounded variable detector, 0 g to 1 g sweep chart, 15–34% O₂ ladder, and real NASA flight media.</p><Link className="btn" href="/compare">Open Comparator</Link></div>
+        <div><h3>ML Safety Gate &amp; XAI</h3><p>Logistic regression with N=1,000 bootstrap CIs, log-odds attribution, and strict domain abstention outside ISS conditions.</p><Link className="btn" href="/model-lab">Open Model Lab</Link></div>
+        <div><h3>Crew-Habitat Relevance Matrix</h3><p>Transparent relevance scoring of NASA investigations across ISS, Lunar Gateway, Lunar Surface (0.17 g), and Mars (0.38 g).</p><Link className="btn" href="/investigations">Open Investigations</Link></div>
+        <div><h3>Earth Transferability &amp; Impact</h3><p>Wildfire propagation, clean lean-burn propulsion, and industrial gas sensor diagnostics grounded in microgravity findings.</p><Link className="btn" href="/impact">Open Impact</Link></div>
+      </div>
+    </section>
   </div>;
 }
