@@ -222,7 +222,7 @@ export function VisionStudio({ datasets }: Props) {
                 <span>
                   Frame {safeIndex + 1} / {dataset.frames.length} · t = {frame.t.toFixed(1)}s ({dataset.sample_fps} fps)
                 </span>
-                <span>Peak flame area: {peakArea.toLocaleString()} px</span>
+                <span>Peak flame area: {peakArea.toLocaleString('en-US')} px</span>
               </div>
               <svg viewBox="0 0 420 84" className="vs-sparkline" role="img" aria-label="Flame pixel area over time">
                 <polyline fill="none" stroke="#38bdf8" strokeWidth="2" points={sparkPoints} />
@@ -253,7 +253,7 @@ export function VisionStudio({ datasets }: Props) {
           <div className="vs-kpi-grid">
             <div className="vs-kpi">
               <span className="vs-kpi-label">Flame Area</span>
-              <strong className="vs-kpi-value">{frame.area_px.toLocaleString()} px</strong>
+              <strong className="vs-kpi-value">{frame.area_px.toLocaleString('en-US')} px</strong>
               <span className="vs-kpi-sub">{(frame.area_frac * 100).toFixed(2)}% of frame</span>
             </div>
             <div className="vs-kpi">
@@ -289,8 +289,8 @@ export function VisionStudio({ datasets }: Props) {
               <div className="vs-split-blue" style={{ width: `${blueShare}%` }} />
             </div>
             <div className="vs-split-counts">
-              <span>Luminous: {frame.luminous_px.toLocaleString()} px</span>
-              <span>Blue: {frame.blue_px.toLocaleString()} px</span>
+              <span>Luminous: {frame.luminous_px.toLocaleString('en-US')} px</span>
+              <span>Blue: {frame.blue_px.toLocaleString('en-US')} px</span>
             </div>
           </div>
 
