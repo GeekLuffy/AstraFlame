@@ -1,8 +1,7 @@
 'use client';
 
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type { CORPUS_SUMMARY, NormalizedCorpusRecord } from '@astraflame/science';
 import type { Check, GravityChoice, ModelMaterial, Status } from '../lib/model-lab';
 import { AuraAvatar, type AuraState } from './aura-avatar';
@@ -41,7 +40,6 @@ type Props = {
 };
 
 const ENV_ORDER: readonly AtmospherePresetId[] = ['b20', 'iss', 'ea-alt', 'ea-a'];
-const QUICK_QUERIES = ['B20', 'SIBAL', 'PMMA', 'Saffire', 'LUCI', '34%'] as const;
 
 const TOUR_STOPS: ReadonlyArray<{
   step: number;
@@ -107,33 +105,13 @@ const ZIGZAG_POINTS: ReadonlyArray<[number, number]> = [
   [264, 22],
 ];
 
-const experimentHref = (r: NormalizedCorpusRecord) =>
-  `/experiments/${r.id === 'bass2-B20' ? 'bass2-b20' : r.id}`;
-
-const formatEnvTag = (family: NormalizedCorpusRecord['family']) =>
-  family === 'bass2' ? 'BASS-II' : family === 'saffire' ? 'Saffire' : 'LUCI';
-
-export function MissionControlHero({ summary, corpus, matrix }: Props) {
-  const router = useRouter();
+export function MissionControlHero({ summary, matrix }: Props) {
   const [tourIdx, setTourIdx] = useState(0);
-  const [query, setQuery] = useState('');
-  const [family, setFamily] = useState<'all' | 'bass2' | 'saffire' | 'luci'>('all');
   const [material, setMaterial] = useState<ModelMaterial>('SIBAL fabric');
   const [gravity, setGravity] = useState<'microgravity' | 'lunar'>('microgravity');
   const [selectedEnv, setSelectedEnv] = useState<AtmospherePresetId>('b20');
 
   const stop = TOUR_STOPS[tourIdx] ?? TOUR_STOPS[0]!;
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return corpus.filter((r) => {
-      if (family !== 'all' && r.family !== family) return false;
-      if (!q) return true;
-      const o2Str = r.oxygenPct != null ? `${r.oxygenPct}%` : '';
-      const hay = `${r.id} ${r.label} ${r.material} ${r.gravity} ${o2Str} ${r.outcome} ${r.sourceId}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [corpus, family, query]);
 
   const visibleRows = useMemo(() => {
     const activeCells = matrix.filter((c) => c.material === material && c.gravity === gravity);
@@ -144,17 +122,6 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
     visibleRows.find((c) => c.envId === selectedEnv) ??
     visibleRows[0] ??
     matrix[0]!;
-
-  const handleSearchSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const trimmed = query.trim();
-    if (trimmed && filtered.length === 1 && filtered[0]) {
-      router.push(experimentHref(filtered[0]));
-      return;
-    }
-    const qs = trimmed ? `?q=${encodeURIComponent(trimmed)}` : '';
-    router.push(`/atlas${qs}`);
-  };
 
   const gateColor =
     activeCell.gateStatus === 'in'
@@ -382,139 +349,74 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
         </div>
       </section>
 
-      {/* BELOW-THE-FOLD: Organized Corpus Search, Cutaway 3D Glovebox & Full Risk Inspector */}
-      <section className="discover-workbench-band" aria-label="Corpus Search and 3D Glovebox Telemetry">
+      {/* BELOW-THE-FOLD: Clean 2-Column 3D Glovebox + Quick Workbench Links (Search lives on /atlas) */}
+      <section className="discover-workbench-band" aria-label="3D Glovebox Telemetry and Workbenches">
         <div className="wrap discover-workbench-grid">
-          <div className="mc-search-panel" role="search" aria-label="Instant NASA corpus search">
+          <div className="c-card" style={{ padding: 20, gap: 14 }}>
             <div className="mc-matrix-head">
               <div>
-                <span className="mc-matrix-eyebrow">78-Test NASA Corpus Explorer</span>
-                <h2>Search BASS-II, Saffire &amp; LUCI Records</h2>
+                <span className="mc-matrix-eyebrow">Verified NASA Corpus</span>
+                <h2>{summary.totalFlightTests} Flight Tests · {summary.sources} NTRS Reports</h2>
               </div>
-              <Link href="/atlas" className="btn btn-quiet btn-sm">
-                Full Atlas →
+              <Link href="/atlas" className="btn btn-primary btn-sm">
+                Open 78-Test Atlas →
               </Link>
             </div>
-
-            <form className="mc-search-form" onSubmit={handleSearchSubmit}>
-              <label htmlFor="mc-corpus-search" className="sr-only">
-                Search 78 NASA combustion records
-              </label>
-              <input
-                id="mc-corpus-search"
-                className="mc-search-input"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter 78 tests by ID, material, % O₂, or NTRS report (e.g. B20, Saffire, PMMA)…"
-              />
-              <button className="mc-search-btn" type="submit">
-                Atlas ({filtered.length})
-              </button>
-            </form>
-
-            <div className="mc-filter-bar">
-              <div className="mc-family-pills" role="group" aria-label="Filter corpus by program">
-                {(
-                  [
-                    ['all', `All (${summary.totalFlightTests})`],
-                    ['bass2', `BASS-II (${summary.bassTests})`],
-                    ['saffire', `Saffire (${summary.saffireRuns})`],
-                    ['luci', `LUCI (${summary.luciRuns})`],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={family === key}
-                    className={`mc-pill ${family === key ? 'is-active' : ''}`}
-                    onClick={() => setFamily(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <div className="mc-quick-chips" aria-label="Quick query presets">
-                {QUICK_QUERIES.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    className="mc-chip"
-                    onClick={() => setQuery(chip)}
-                  >
-                    {chip}
-                  </button>
-                ))}
-              </div>
+            <p className="mc-lede" style={{ margin: 0 }}>
+              Every BASS-II orbital glovebox run ({summary.bassTests}), Saffire spacecraft burn ({summary.saffireRuns}), and LUCI lunar-g run ({summary.luciRuns}) lives in its own dedicated workbench—keeping Discover fast and focused.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <Link href="/vision" className="btn btn-quiet btn-sm">Flame Vision CV</Link>
+              <Link href="/model-lab" className="btn btn-quiet btn-sm">Physics Safety Gate</Link>
+              <Link href="/challenge" className="btn btn-quiet btn-sm">9-Stage SI Engine</Link>
+              <Link href="/ask" className="btn btn-quiet btn-sm">Ask AURA Live</Link>
             </div>
-
-            <ul className="mc-results" aria-label="Matching NASA flight records">
-              {filtered.slice(0, 4).map((r) => (
-                <li key={r.id}>
-                  <Link href={experimentHref(r)} className="mc-result-link">
-                    <span className="mc-result-id">
-                      <em className={`mc-fam mc-fam-${r.family}`}>{formatEnvTag(r.family)}</em>
-                      <strong>{r.label}</strong>
-                    </span>
-                    <span className="mc-result-meta">
-                      {r.material} · {r.oxygenPct != null ? `${r.oxygenPct}% O₂` : 'O₂ n/s'} ·{' '}
-                      {r.pressureKpa != null ? `${r.pressureKpa} kPa` : 'pressure n/s'}
-                    </span>
-                    <span className="mc-result-go" aria-hidden="true">
-                      Inspect →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="stack" style={{ gap: 16 }}>
-            <div className="mc-matrix-card" style={{ padding: 16 }}>
-              <div className="mc-matrix-controls" style={{ marginBottom: 12 }}>
-                <div className="mc-toggle-group" role="group" aria-label="Select fuel material">
-                  {(['SIBAL fabric', 'PMMA'] as const).map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      aria-pressed={material === m}
-                      className={`mc-toggle ${material === m ? 'is-active' : ''}`}
-                      onClick={() => setMaterial(m)}
-                    >
-                      {m}
-                    </button>
-                  ))}
-                </div>
-                <div className="mc-toggle-group" role="group" aria-label="Select gravity regime">
+          <div className="mc-matrix-card" style={{ padding: 16 }}>
+            <div className="mc-matrix-controls" style={{ marginBottom: 12 }}>
+              <div className="mc-toggle-group" role="group" aria-label="Select fuel material">
+                {(['SIBAL fabric', 'PMMA'] as const).map((m) => (
                   <button
+                    key={m}
                     type="button"
-                    aria-pressed={gravity === 'microgravity'}
-                    className={`mc-toggle ${gravity === 'microgravity' ? 'is-active' : ''}`}
-                    onClick={() => setGravity('microgravity')}
+                    aria-pressed={material === m}
+                    className={`mc-toggle ${material === m ? 'is-active' : ''}`}
+                    onClick={() => setMaterial(m)}
                   >
-                    Orbital (~0 g)
+                    {m}
                   </button>
-                  <button
-                    type="button"
-                    aria-pressed={gravity === 'lunar'}
-                    className={`mc-toggle ${gravity === 'lunar' ? 'is-active' : ''}`}
-                    onClick={() => setGravity('lunar')}
-                  >
-                    Lunar (0.17 g)
-                  </button>
-                </div>
+                ))}
               </div>
-
-              <OrbitalChamber3DSvg
-                envName={activeCell.envName}
-                o2Pct={activeCell.o2}
-                kpa={activeCell.kpa}
-                flowCmS={activeCell.flow}
-                gravity={activeCell.gravity}
-                gateStatus={activeCell.gateStatus}
-                material={activeCell.material}
-              />
+              <div className="mc-toggle-group" role="group" aria-label="Select gravity regime">
+                <button
+                  type="button"
+                  aria-pressed={gravity === 'microgravity'}
+                  className={`mc-toggle ${gravity === 'microgravity' ? 'is-active' : ''}`}
+                  onClick={() => setGravity('microgravity')}
+                >
+                  Orbital (~0 g)
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={gravity === 'lunar'}
+                  className={`mc-toggle ${gravity === 'lunar' ? 'is-active' : ''}`}
+                  onClick={() => setGravity('lunar')}
+                >
+                  Lunar (0.17 g)
+                </button>
+              </div>
             </div>
+
+            <OrbitalChamber3DSvg
+              envName={activeCell.envName}
+              o2Pct={activeCell.o2}
+              kpa={activeCell.kpa}
+              flowCmS={activeCell.flow}
+              gravity={activeCell.gravity}
+              gateStatus={activeCell.gateStatus}
+              material={activeCell.material}
+            />
           </div>
         </div>
       </section>

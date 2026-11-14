@@ -2863,3 +2863,22 @@ html, body { overflow-x: clip; }
   .c-hero-right { grid-template-columns: 1fr; }
   .discover-workbench-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================================
+ * PC Hero Spacing & Vibrant Earth Horizon Polish
+ * ========================================================================== */
+.orbital-sky { opacity: 1; }
+.c-hero {
+  min-height: 640px;
+  padding-block: 34px 215px;
+  align-items: start;
+}
+.c-aura-stage {
+  grid-template-columns: 148px minmax(0, 1fr);
+}
+.c-aura-svg { width: 140px; height: 158px; }
+.aura-cite-pill { white-space: nowrap; }
+@media (max-width: 720px) {
+  .c-hero { min-height: auto; padding-block: 24px 140px; }
+  .c-aura-stage { grid-template-columns: 1fr; }
+}
