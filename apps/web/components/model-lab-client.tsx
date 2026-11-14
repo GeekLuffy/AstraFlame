@@ -158,13 +158,46 @@ export function ModelLabClient({
               <p className="meta">
                 Predicts probability of flame establishment after ignition within the ISS BASS-II training domain ({snapshot.rows.length} tests).
               </p>
-              <ul style={{ paddingLeft: 18 }}>
-                {pred.contributions.map((ct) => (
-                  <li key={ct.feature} className="meta">
-                    {ct.feature} ({ct.value}): {ct.logOdds >= 0 ? '+' : ''}{ct.logOdds.toFixed(2)} log-odds
-                  </li>
-                ))}
-              </ul>
+              <div style={{ marginTop: 6 }}>
+                <p className="meta" style={{ marginBottom: 6, color: '#38bdf8', fontWeight: 700 }}>
+                  XAI Log-Odds Feature Waterfall
+                </p>
+                <svg
+                  viewBox={`0 0 420 ${Math.max(40, pred.contributions.length * 32 + 16)}`}
+                  style={{ width: '100%', height: 'auto', display: 'block', background: 'rgba(6, 10, 23, 0.85)', borderRadius: 12, border: '1px solid rgba(125, 211, 252, 0.18)' }}
+                  role="img"
+                  aria-label="XAI Log-Odds Feature Contributions"
+                >
+                  <line x1={210} y1={8} x2={210} y2={pred.contributions.length * 32 + 8} stroke="rgba(148, 163, 184, 0.4)" strokeDasharray="4 4" />
+                  {pred.contributions.map((ct, idx) => {
+                    const y = 12 + idx * 32;
+                    const maxAbs = Math.max(1.5, ...pred.contributions.map((c) => Math.abs(c.logOdds)));
+                    const barW = Math.min(125, (Math.abs(ct.logOdds) / maxAbs) * 125);
+                    const x = ct.logOdds >= 0 ? 210 : 210 - barW;
+                    const fill = ct.logOdds >= 0 ? '#ffb020' : '#34d399';
+                    return (
+                      <g key={ct.feature}>
+                        <text x={10} y={y + 15} fill="#e2e8f0" fontSize="11" fontFamily="monospace">
+                          {ct.feature} ({ct.value})
+                        </text>
+                        <rect x={x} y={y + 4} width={Math.max(3, barW)} height={14} rx={4} fill={fill} />
+                        <text
+                          x={ct.logOdds >= 0 ? 216 + barW : 204 - barW}
+                          y={y + 15}
+                          textAnchor={ct.logOdds >= 0 ? 'start' : 'end'}
+                          fill={fill}
+                          fontSize="11"
+                          fontWeight="700"
+                          fontFamily="monospace"
+                        >
+                          {ct.logOdds >= 0 ? '+' : ''}
+                          {ct.logOdds.toFixed(2)}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
             </div>
           ) : (
             <div className="stack" style={{ gap: 8 }}>
@@ -176,6 +209,57 @@ export function ModelLabClient({
           )}
         </section>
       </div>
+
+      <section className="panel">
+        <p className="eyebrow">Exploration Envelope Stress Matrix · Live Gate &amp; Predictor</p>
+        <p className="meta" style={{ marginBottom: 12 }}>
+          Click any spacecraft atmosphere preset to inspect how the L2 model &amp; Physics Safety Gate behave across NASA operating envelopes for <strong>{query.material}</strong>.
+        </p>
+        <div className="table-scroll">
+          <table className="conditions">
+            <thead>
+              <tr>
+                <th>Envelope</th>
+                <th>O₂ / Pressure</th>
+                <th>Gravity</th>
+                <th>Safety Gate</th>
+                <th>Est. Prob (90% CI)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  { id: 'b20', label: 'B20 Calibrated', q: { material: query.material, gravity: 'microgravity' as const, o2: 17.4, kpa: 99.3, flow: 5 } },
+                  { id: 'iss', label: 'ISS Nominal', q: { material: query.material, gravity: 'microgravity' as const, o2: 21.0, kpa: 101.3, flow: 5 } },
+                  { id: 'ea-alt', label: 'EA-Alt Gateway', q: { material: query.material, gravity: 'microgravity' as const, o2: 28.5, kpa: 66.2, flow: 5 } },
+                  { id: 'ea-a', label: 'EA-A Lunar Transit', q: { material: query.material, gravity: 'microgravity' as const, o2: 34.0, kpa: 56.5, flow: 5 } },
+                  { id: 'lunar', label: 'Lunar Surface (0.17 g)', q: { material: query.material, gravity: 'lunar' as const, o2: 34.0, kpa: 56.5, flow: 5 } }
+                ] as const
+              ).map((row) => {
+                const rg = gate(snapshot, row.q);
+                const rp = predict(snapshot, row.q);
+                return (
+                  <tr key={row.id}>
+                    <td><strong>{row.label}</strong></td>
+                    <td>{row.q.o2}% O₂ · {row.q.kpa} kPa</td>
+                    <td>{row.q.gravity}</td>
+                    <td>{STATUS_LABEL[rg.status]}</td>
+                    <td>
+                      {rp ? `${(rp.p * 100).toFixed(1)}% (${(rp.lo * 100).toFixed(0)}–${(rp.hi * 100).toFixed(0)}%)` : 'Abstained (Out of Envelope)'}
+                    </td>
+                    <td>
+                      <button type="button" className="btn btn-sm btn-quiet" onClick={() => applyPreset(row.q)}>
+                        Load
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="panel">
         <p className="eyebrow">Nearest NASA Training Records</p>
