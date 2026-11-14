@@ -13,9 +13,9 @@ const sections = [
   { label: 'Missions', href: '/missions', match: ['/missions', '/passport'] }
 ] as const;
 const evidenceTools = [
-  ['/dashboard', 'Workstation'], ['/ask', 'Ask AURA'], ['/vision', 'Flame Vision'], ['/model-lab', 'Model Lab'], ['/gaps', 'Frontier'], ['/investigations', 'Library'], ['/compare', 'Compare'], ['/brief', 'Mission Brief'], ['/sources', 'Sources'], ['/methodology', 'Methodology']
+  ['/dashboard', 'Workstation'], ['/ask', 'Ask AURA'], ['/vision', 'Flame Vision'], ['/model-lab', 'Model Lab'], ['/fire-safety', 'Fire Atlas'], ['/proof', '60s Proof'], ['/gaps', 'Frontier'], ['/investigations', 'Library'], ['/compare', 'Compare'], ['/brief', 'Mission Brief'], ['/sources', 'Sources'], ['/methodology', 'Methodology']
 ] as const;
-const missionTools = [['/missions', 'Mission map'], ['/missions/bass-assembly/tour', 'Training bay'], ['/passport', 'Evidence Passport']] as const;
+const missionTools = [['/missions', 'Mission map'], ['/adventure', '3D ISS Adventure'], ['/missions/bass-assembly/tour', 'Training bay'], ['/passport', 'Evidence Passport']] as const;
 /** Unfinished destinations say so before arrival (state straight from the shared registry). */
 
 
@@ -100,7 +100,7 @@ export function Shell({ children, tags = {} }: { children: React.ReactNode; tags
       <div className="wrap">
         <p>NASA Space Apps Challenge 2026 · Team Ocean · Flame in Freefall: SI-Powered Fire Safety Insights</p>
         <nav aria-label="Project">
-          <Link href="/brief">Mission Brief</Link><Link href="/sources">Sources &amp; rights</Link><Link href="/methodology">Methodology</Link><Link href="/roadmap">Progress</Link>
+          <Link href="/adventure">3D Adventure</Link><Link href="/fire-safety">Fire Atlas</Link><Link href="/proof">Proof</Link><Link href="/brief">Mission Brief</Link><Link href="/sources">Sources &amp; rights</Link><Link href="/methodology">Methodology</Link><Link href="/roadmap">Progress</Link>
         </nav>
       </div>
     </footer>
