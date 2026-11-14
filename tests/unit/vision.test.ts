@@ -19,7 +19,7 @@ describe('loadFlameVisionDatasets', () => {
       expect(ds.frame_size).toHaveLength(2);
       expect(ds.frames.length).toBeGreaterThanOrEqual(1);
       expect(ds.units).toContain('no spatial calibration');
-      const first = ds.frames[0];
+      const first = ds.frames[0]!;
       expect(first.area_px).toBeGreaterThanOrEqual(0);
       expect(first.bbox).toHaveLength(4);
       expect(first.centroid).toHaveLength(2);
