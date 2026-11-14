@@ -2276,3 +2276,47 @@ body:has([data-flame-lab]) .site-footer {
 @media (max-width: 780px) {
   .env-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Atlas O2-vs-Airflow Scatter Plot ---------- */
+.scatter-card {
+  margin: 26px 0 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(11, 18, 38, 0.88);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  display: grid;
+  gap: 12px;
+}
+.scatter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+.scatter-head h2 { margin: 4px 0 0; font: 800 1.25rem/1.2 var(--display); color: #f8fafc; }
+.scatter-legend { display: flex; flex-wrap: wrap; gap: 12px; font: 600 0.78rem/1 var(--mono); color: #cbd5e1; }
+.scatter-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.scatter-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: rgba(6, 10, 23, 0.9);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+}
+.scatter-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(15, 24, 50, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+.scatter-detail a { color: #38bdf8; font: 700 0.82rem/1 var(--mono); text-decoration: none; }
+.scatter-detail a:hover { text-decoration: underline; }

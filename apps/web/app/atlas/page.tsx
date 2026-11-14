@@ -3,6 +3,7 @@ import { catalog, coverage, quarantineLedger, searchExperiments } from '@astrafl
 import { Atlas, type AtlasQuery } from '../../components/atlas';
 import { CorpusStrip } from '../../components/exhibits';
 import { FullCorpusExplorer } from '../../components/full-corpus-explorer';
+import { CorpusScatterSvg } from '../../components/viz/corpus-scatter-svg';
 import { feature, PageHero, Sheet, sources, value } from '../../components/page-kit';
 import { evidenceRecords } from '../../lib/data';
 
@@ -34,6 +35,7 @@ export default async function Page({ searchParams }: Props) {
           </details>
         </aside>
       </div>
+      <CorpusScatterSvg records={evidenceRecords} />
       <FullCorpusExplorer records={evidenceRecords} />
     </Sheet>
   </>;
