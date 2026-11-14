@@ -78,10 +78,12 @@ export function TelemetryStrip({
       style={{
         display: "grid",
         gridTemplateColumns: "minmax(220px, 1.3fr) repeat(3, minmax(120px, 1fr))",
-        gap: 10,
-        padding: "10px 14px",
-        borderTop: "1px solid var(--lab-line)",
-        background: "linear-gradient(180deg, rgba(13,20,36,0.94), rgba(6,10,20,0.98))",
+        gap: 12,
+        padding: "12px 16px",
+        borderTop: "1px solid rgba(56, 189, 248, 0.25)",
+        background:
+          "radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 55%), radial-gradient(circle at 88% 100%, rgba(255, 176, 32, 0.12), transparent 50%), linear-gradient(180deg, rgba(13,20,36,0.95), rgba(6,10,20,0.99))",
+        boxShadow: "inset 0 1px 0 rgba(224, 242, 254, 0.08)",
         alignItems: "center",
       }}
     >

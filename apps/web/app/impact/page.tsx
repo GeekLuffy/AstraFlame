@@ -62,7 +62,17 @@ export default function ImpactPage() {
 
       <div className="grid-3" style={{ marginTop: 24 }}>
         {PILLARS.map((p) => (
-          <article key={p.id} className="panel stack" style={{ justifyContent: 'space-between', gap: 16 }}>
+          <article
+            key={p.id}
+            className="panel stack"
+            style={{
+              justifyContent: 'space-between',
+              gap: 16,
+              background:
+                'radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.12), transparent 55%), radial-gradient(circle at 10% 95%, rgba(255, 176, 32, 0.1), transparent 50%), rgba(13, 20, 38, 0.78)',
+              borderColor: 'rgba(125, 211, 252, 0.24)',
+            }}
+          >
             <div className="stack" style={{ gap: 10 }}>
               <p className="eyebrow" style={{ margin: 0 }}>{p.eyebrow}</p>
               <h2 style={{ fontSize: 'var(--step-1)', margin: 0 }}>{p.title}</h2>

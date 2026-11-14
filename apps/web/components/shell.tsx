@@ -4,11 +4,12 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 const sections = [
-  { label: 'Discover', href: '/', match: ['/', '/judge-guide', '/roadmap', '/challenge', '/impact', '/assets'] },
+  { label: 'Discover', href: '/', match: ['/', '/judge-guide', '/roadmap', '/assets'] },
   { label: 'Challenge', href: '/challenge', match: ['/challenge'] },
   { label: 'Evidence', href: '/dashboard', match: ['/dashboard', '/ask', '/model-lab', '/gaps', '/investigations', '/compare', '/brief', '/sources', '/methodology'] },
   { label: 'Experiments', href: '/atlas', match: ['/atlas', '/experiments'] },
   { label: 'Flame Lab', href: '/lab', match: ['/lab'] },
+  { label: 'Impact', href: '/impact', match: ['/impact'] },
   { label: 'Missions', href: '/missions', match: ['/missions', '/passport'] }
 ] as const;
 const evidenceTools = [
