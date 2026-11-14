@@ -6,7 +6,7 @@ type Props = {
   kpa: number;
   flowCmS: number;
   gravity: 'microgravity' | 'lunar';
-  gateStatus: 'in' | 'near' | 'out';
+  gateStatus: 'in' | 'near' | 'out' | 'insufficient';
   material: string;
 };
 
@@ -24,7 +24,13 @@ export function OrbitalChamber3DSvg({
   material,
 }: Props) {
   const accent =
-    gateStatus === 'in' ? '#34d399' : gateStatus === 'near' ? '#ffb020' : '#fb7185';
+    gateStatus === 'in'
+      ? '#34d399'
+      : gateStatus === 'near'
+        ? '#ffb020'
+        : gateStatus === 'insufficient'
+          ? '#94a3b8'
+          : '#fb7185';
   const isMicro = gravity === 'microgravity';
   const flameScale = Math.min(1.32, Math.max(0.75, o2Pct / 24));
 

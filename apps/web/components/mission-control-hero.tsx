@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { CORPUS_SUMMARY, NormalizedCorpusRecord } from '@astraflame/science';
 import type { Check, GravityChoice, ModelMaterial, Status } from '../lib/model-lab';
+import { AuraMissionDeck } from './aura-mission-deck';
+import { OrbitalChamber3DSvg } from './viz/orbital-chamber-3d-svg';
 
 export type CorpusSummary = typeof CORPUS_SUMMARY;
 
@@ -235,6 +237,8 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
               9-Stage SI Engine
             </Link>
           </nav>
+
+          <AuraMissionDeck />
         </div>
 
         {/* RIGHT COLUMN: Interactive Exploration Atmosphere Risk Matrix */}
@@ -362,6 +366,16 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
               <Link href="/gaps">Inspect Evidence Gaps →</Link>
             </div>
           </div>
+
+          <OrbitalChamber3DSvg
+            envName={activeCell.envName}
+            o2Pct={activeCell.o2}
+            kpa={activeCell.kpa}
+            flowCmS={activeCell.flow}
+            gravity={activeCell.gravity}
+            gateStatus={activeCell.gateStatus}
+            material={activeCell.material}
+          />
         </aside>
       </div>
     </section>

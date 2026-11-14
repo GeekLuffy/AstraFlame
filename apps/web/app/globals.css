@@ -2486,3 +2486,96 @@ body:has([data-flame-lab]) .site-footer {
   color: #e2e8f0;
 }
 .vs-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ============================================================================
+ * Hero AURA Mission Tour Deck & 3D Isometric Chamber Telemetry
+ * ========================================================================== */
+.aura-deck {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(14, 24, 52, 0.88), rgba(8, 13, 29, 0.92));
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45);
+}
+.aura-deck-head {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .aura-deck-head { grid-template-columns: 1fr; }
+}
+.aura-deck-avatar-wrap {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 98px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.2), rgba(6, 10, 23, 0.9));
+  border: 1px solid rgba(125, 211, 252, 0.22);
+}
+.aura-deck-avatar { width: 76px; height: 88px; }
+.aura-deck-copy { display: grid; gap: 5px; }
+.aura-deck-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.aura-deck-title { margin: 0; font: 800 1.05rem/1.25 var(--display); color: #f8fafc; }
+.aura-deck-quote { margin: 0; font-size: 0.88rem; line-height: 1.45; color: #bae6fd; font-weight: 500; }
+.aura-deck-detail { margin: 0; font-size: 0.82rem; line-height: 1.4; color: #94a3b8; }
+.aura-deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(125, 211, 252, 0.14);
+}
+.aura-deck-steps { display: flex; gap: 6px; }
+.aura-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.26);
+  background: rgba(15, 24, 50, 0.78);
+  color: #cbd5e1;
+  font: 700 0.76rem/1 var(--mono);
+  cursor: pointer;
+}
+.aura-step-dot.is-active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #060a17;
+}
+.aura-deck-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chamber3d-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(6, 10, 23, 0.86);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+.chamber3d-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.chamber3d-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font: 700 0.72rem/1 var(--mono);
+  background: rgba(15, 23, 42, 0.75);
+}
+.chamber3d-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
