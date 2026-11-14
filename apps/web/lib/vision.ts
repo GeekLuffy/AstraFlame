@@ -105,7 +105,7 @@ function resolveMediaDir(): string {
   for (const dir of candidates) {
     if (fs.existsSync(dir)) return dir;
   }
-  return candidates[0];
+  return candidates[0] ?? path.resolve(process.cwd(), 'apps', 'web', 'public', 'media');
 }
 
 function decimatePolygon(poly: [number, number][], maxPoints = 48): [number, number][] {
@@ -113,7 +113,8 @@ function decimatePolygon(poly: [number, number][], maxPoints = 48): [number, num
   const step = Math.ceil(poly.length / maxPoints);
   const out: [number, number][] = [];
   for (let i = 0; i < poly.length; i += step) {
-    out.push(poly[i]);
+    const pt = poly[i];
+    if (pt) out.push(pt);
   }
   return out;
 }

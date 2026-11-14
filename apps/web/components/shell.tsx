@@ -6,14 +6,14 @@ import { useEffect, useRef } from 'react';
 const sections = [
   { label: 'Discover', href: '/', match: ['/', '/judge-guide', '/roadmap', '/assets'] },
   { label: 'Challenge', href: '/challenge', match: ['/challenge'] },
-  { label: 'Evidence', href: '/dashboard', match: ['/dashboard', '/ask', '/model-lab', '/gaps', '/investigations', '/compare', '/brief', '/sources', '/methodology'] },
+  { label: 'Evidence', href: '/dashboard', match: ['/dashboard', '/ask', '/vision', '/model-lab', '/gaps', '/investigations', '/compare', '/brief', '/sources', '/methodology'] },
   { label: 'Experiments', href: '/atlas', match: ['/atlas', '/experiments'] },
   { label: 'Flame Lab', href: '/lab', match: ['/lab'] },
   { label: 'Impact', href: '/impact', match: ['/impact'] },
   { label: 'Missions', href: '/missions', match: ['/missions', '/passport'] }
 ] as const;
 const evidenceTools = [
-  ['/dashboard', 'Workstation'], ['/ask', 'Ask AURA'], ['/model-lab', 'Model Lab'], ['/gaps', 'Frontier'], ['/investigations', 'Library'], ['/compare', 'Compare'], ['/brief', 'Mission Brief'], ['/sources', 'Sources'], ['/methodology', 'Methodology']
+  ['/dashboard', 'Workstation'], ['/ask', 'Ask AURA'], ['/vision', 'Flame Vision'], ['/model-lab', 'Model Lab'], ['/gaps', 'Frontier'], ['/investigations', 'Library'], ['/compare', 'Compare'], ['/brief', 'Mission Brief'], ['/sources', 'Sources'], ['/methodology', 'Methodology']
 ] as const;
 const missionTools = [['/missions', 'Mission map'], ['/missions/bass-assembly/tour', 'Training bay'], ['/passport', 'Evidence Passport']] as const;
 /** Unfinished destinations say so before arrival (state straight from the shared registry). */

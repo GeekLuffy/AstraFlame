@@ -25,23 +25,37 @@ export function VisionStudio({ datasets }: Props) {
     [datasets, selectedSlug]
   );
 
-  if (!dataset) {
+  const safeIndex = dataset ? Math.min(frameIndex, Math.max(0, dataset.frames.length - 1)) : 0;
+  const frame = dataset?.frames[safeIndex];
+
+  const peakArea = useMemo(
+    () => (dataset ? Math.max(1, ...dataset.frames.map((f) => f.area_px)) : 1),
+    [dataset]
+  );
+
+  const sparkPoints = useMemo(() => {
+    if (!dataset || dataset.frames.length <= 1) return '';
+    return dataset.frames
+      .map((f, idx) => {
+        const x = (idx / Math.max(1, dataset.frames.length - 1)) * 420;
+        const y = 78 - (f.area_px / peakArea) * 68;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(' ');
+  }, [dataset, peakArea]);
+
+  if (!dataset || !frame) {
     return <div className="surface-card">No flame-vision datasets found.</div>;
   }
 
-  const safeIndex = Math.min(frameIndex, Math.max(0, dataset.frames.length - 1));
-  const frame = dataset.frames[safeIndex];
-  const [fw, fh] = dataset.frame_size;
-  const [rx0, ry0, rx1, ry1] = dataset.roi;
+  const activeDataset = dataset;
+  const [fw, fh] = activeDataset.frame_size;
+  const [rx0, ry0, rx1, ry1] = activeDataset.roi;
   const [bx0, by0, bx1, by1] = frame.bbox;
   const [cx, cy] = frame.centroid;
 
   const luminousShare = frame.area_px > 0 ? Math.round((frame.luminous_px / frame.area_px) * 100) : 0;
   const blueShare = frame.area_px > 0 ? Math.max(0, 100 - luminousShare) : 0;
-  const peakArea = useMemo(
-    () => Math.max(1, ...dataset.frames.map((f) => f.area_px)),
-    [dataset]
-  );
 
   function selectDataset(slug: string) {
     setSelectedSlug(slug);
@@ -50,22 +64,11 @@ export function VisionStudio({ datasets }: Props) {
 
   function scrubFrame(nextIndex: number) {
     setFrameIndex(nextIndex);
-    if (dataset.kind === 'video' && videoRef.current) {
-      const targetTime = dataset.frames[nextIndex]?.t ?? 0;
+    if (activeDataset.kind === 'video' && videoRef.current) {
+      const targetTime = activeDataset.frames[nextIndex]?.t ?? 0;
       videoRef.current.currentTime = targetTime;
     }
   }
-
-  const sparkPoints = useMemo(() => {
-    if (dataset.frames.length <= 1) return '';
-    return dataset.frames
-      .map((f, idx) => {
-        const x = (idx / Math.max(1, dataset.frames.length - 1)) * 420;
-        const y = 78 - (f.area_px / peakArea) * 68;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      })
-      .join(' ');
-  }, [dataset.frames, peakArea]);
 
   return (
     <div className="vs-shell">

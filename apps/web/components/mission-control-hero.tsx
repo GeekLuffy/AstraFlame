@@ -225,14 +225,14 @@ export function MissionControlHero({ summary, corpus, matrix }: Props) {
             <Link className="btn btn-primary" href="/lab">
               Open 3D Flame Lab
             </Link>
+            <Link className="btn mc-btn-secondary" href="/vision">
+              Flame Vision
+            </Link>
             <Link className="btn mc-btn-secondary" href="/model-lab">
               Physics Safety Gate
             </Link>
             <Link className="btn mc-btn-secondary" href="/challenge">
               9-Stage SI Engine
-            </Link>
-            <Link className="btn mc-btn-secondary" href="/impact">
-              Space-to-Earth Impact
             </Link>
           </nav>
         </div>
