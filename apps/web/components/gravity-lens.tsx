@@ -101,8 +101,22 @@ export function GravityLens({ record, onGravityChange, onMotionChange, decor }: 
       <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
         <legend className="sr-only">Gravity setting for the illustration</legend>
         <div className="segmented">
-          {([['micro', 'Microgravity, still air', 0], ['earth', 'Earth 1 g', 1]] as const).map(([value, label, target]) => (
-            <label key={value}><input type="radio" name={`${id}-g`} value={value} checked={mode === value} onChange={() => setG(target)} /><span>{label}</span></label>
+          {([
+            ['micro', '0 g Orbit', 0],
+            ['moon', '0.17 g Moon', 0.17],
+            ['mars', '0.38 g Mars', 0.38],
+            ['earth', '1 g Earth', 1],
+          ] as const).map(([value, label, target]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name={`${id}-g`}
+                value={value}
+                checked={Math.abs(g - target) < 0.03}
+                onChange={() => setG(target)}
+              />
+              <span>{label}</span>
+            </label>
           ))}
         </div>
       </fieldset>
@@ -111,6 +125,16 @@ export function GravityLens({ record, onGravityChange, onMotionChange, decor }: 
         <input id={`${id}-range`} type="range" min={0} max={100} step={1} value={Math.round(g * 100)} onChange={(e) => setG(Number(e.target.value) / 100)}
           aria-label="Illustrative gravity, percent of Earth gravity" aria-valuetext={`${Math.round(g * 100)} percent of Earth gravity, illustrative`} />
         <span aria-hidden="true">1 g</span>
+      </div>
+      <div style={{ display: 'grid', gap: 4, marginTop: 6 }} aria-label="Buoyancy versus diffusion balance">
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--muted)' }}>
+          <span>Diffusion: <b>{Math.round((1 - g) * 100)}%</b></span>
+          <span>Regime: <b>{g <= 0.15 ? 'Diffusion-Dominated' : g >= 0.85 ? 'Buoyancy-Driven' : 'Transitional'}</b></span>
+          <span>Buoyancy: <b>{Math.round(g * 100)}%</b></span>
+        </div>
+        <div style={{ height: 6, borderRadius: 999, background: 'rgba(148, 163, 184, 0.22)', overflow: 'hidden' }}>
+          <div style={{ width: `${Math.round(g * 100)}%`, height: '100%', background: 'linear-gradient(90deg, #38bdf8, #ffb020)' }} />
+        </div>
       </div>
       <p className="lens-hint">Drag the slider or pick a gravity setting to change the flame.</p>
       <div className="lens-explain" aria-live="polite">

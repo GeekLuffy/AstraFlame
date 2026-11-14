@@ -35,7 +35,8 @@ export default function Home() {
     { title: 'Discover', what: 'See gravity reshape a flame', href: '#gravity-lens' },
     { title: 'Explore the evidence', what: 'The Experiment Atlas', href: '/atlas' },
     { title: 'Check a real test', what: `${e.testId}, from NASA's BASS-II report`, href },
-    { title: 'Enter the laboratory', what: 'Tour the BASS-II training bay', href: BAY_TOUR },
+    { title: 'Enter the laboratory', what: '3D Glovebox & Telemetry Workbench', href: '/lab' },
+    { title: 'Space-to-Earth impact', what: 'Wildfires, clean burn & sensor fusion', href: '/impact' },
     playable ? { title: 'Prepare for the mission', what: 'Play the five missions', href: '/missions/play' } : { title: 'Prepare for the mission', what: 'Five missions on the map', href: '/missions', locked: 'Not playable yet' }
   ];
   return <>

@@ -7,8 +7,8 @@ import './ignition.css';
 const CAPTIONS: Partial<Record<Beat, { who?: string; text: string; alert?: boolean }>> = {
   earth: { text: 'Somewhere between Earth and the Moon…' },
   alert: { text: 'Fire anomaly detected.', alert: true },
-  pix: { who: 'PIX', text: 'Fire anomaly detected.' },
-  explain: { who: 'PIX', text: 'Let’s understand what happens in microgravity.' },
+  pix: { who: 'AURA', text: 'Fire anomaly detected.' },
+  explain: { who: 'AURA', text: 'Let’s understand what happens in microgravity.' },
   holo: { text: 'In space, fire behaves differently. Understanding it changes everything.' }
 };
 

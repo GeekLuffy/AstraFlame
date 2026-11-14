@@ -9,6 +9,7 @@ import {
   rankCorpusExperiments,
 } from '@astraflame/science';
 import { BOOTSTRAPS, deployedSnapshot, gate, predict } from '../../apps/web/lib/model-lab';
+import { classifyRegime } from '../../apps/web/lib/flame-lab';
 import { experiments } from '../../apps/web/lib/data';
 
 describe('AstraFlame Corpus, Calibration & Safety Gate', () => {
@@ -61,5 +62,13 @@ describe('AstraFlame Corpus, Calibration & Safety Gate', () => {
     const lunarEaA = { material: 'PMMA', gravity: 'lunar' as const, o2: 34.0, kpa: 56.5, flow: 3 };
     expect(gate(snap, lunarEaA).status).toBe('out');
     expect(predict(snap, lunarEaA)).toBeNull();
+  });
+
+  it('classifies combustion regimes consistently across microgravity, blow-off, and Earth 1g', () => {
+    expect(classifyRegime({ gravity: 'orbit', o2: 16.5, kpa: 101.3, flow: 1, material: 'PMMA' }, 'extinguished', false).id).toBe('radiative-extinction');
+    expect(classifyRegime({ gravity: 'orbit', o2: 18.0, kpa: 101.3, flow: 20, material: 'PMMA' }, 'extinguished', true).id).toBe('convective-blowoff');
+    expect(classifyRegime({ gravity: 'orbit', o2: 18.5, kpa: 101.3, flow: 4, material: 'PMMA' }, 'sustained').id).toBe('oscillatory-flicker');
+    expect(classifyRegime({ gravity: 'earth', o2: 21, kpa: 101.3, flow: 0, material: 'PMMA' }, 'sustained').id).toBe('soot-forming');
+    expect(classifyRegime({ gravity: 'orbit', o2: 13.5, kpa: 101.3, flow: 5, material: 'PMMA' }, 'not_ignited').id).toBe('below-limit');
   });
 });
