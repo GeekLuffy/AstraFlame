@@ -2884,3 +2884,144 @@ html, body { overflow-x: clip; }
   mask-image: none;
   flex-wrap: wrap;
 }
+
+
+/* ============================================================================
+ * Warm Risograph Field Lab Identity (Unique Palette, Physics Animations, Concise Layout)
+ * ========================================================================== */
+:root {
+  --ultra: #2342c7;
+  --ultra-deep: #13216b;
+  --ultra-soft: #e2e8ff;
+  --sun: #f59e0b;
+  --sun-soft: #fef3c7;
+  --sun-ink: #8a5200;
+  --coral: #e63946;
+  --coral-ink: #b91c1c;
+  --mint: #10b981;
+  --mint-soft: #d1fae5;
+  --mint-ink: #047857;
+  --lav: #c7d2fe;
+  --violet-ink: #4f46e5;
+  --ink: #131942;
+  --ink-2: #333b66;
+  --ink-3: #4f5885;
+  --cloud: #faf7f0;
+  --paper: #ffffff;
+}
+
+/* Tactile Risograph Sticker Snap */
+.btn:active,
+.c-grav-row:active,
+.af-station-tile:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 var(--ink) !important;
+}
+
+/* Physics-Driven 3-Gravity Flame Animations */
+@keyframes af-breathe-0g {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes af-shimmer-lunar {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  50% { transform: scaleX(1.05) scaleY(0.96); }
+}
+@keyframes af-flicker-earth {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  35% { transform: scaleY(1.07) skewX(-2deg); }
+  70% { transform: scaleY(0.97) skewX(1.5deg); }
+}
+.c-flame-0g { transform-origin: center; animation: af-breathe-0g 3.4s ease-in-out infinite; }
+.c-flame-lunar { transform-origin: center bottom; animation: af-shimmer-lunar 2.8s ease-in-out infinite; }
+.c-flame-earth { transform-origin: center bottom; animation: af-flicker-earth 1.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-flame-0g, .c-flame-lunar, .c-flame-earth { animation: none; }
+}
+
+/* Section 2: Concise 2x2 Field Station Grid & Crisp Body Copy */
+.mc-lede {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.mc-matrix-eyebrow {
+  display: inline-block;
+  font: 800 0.74rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--coral);
+  margin-bottom: 4px;
+}
+.af-station-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .af-station-grid { grid-template-columns: 1fr; }
+}
+.af-station-tile {
+  display: grid;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--cloud);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+.af-station-tile:hover {
+  background: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.af-station-tile strong {
+  font: 800 0.92rem/1.2 var(--display);
+  color: var(--ultra);
+}
+.af-station-tile span {
+  font: 500 0.78rem/1.25 var(--body);
+  color: var(--ink-3);
+}
+
+/* Inner Page Hero Banners (/vision, etc.) */
+.page-hero.surface-card {
+  margin-top: 18px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: var(--outline);
+  border-left: 8px solid var(--coral);
+  box-shadow: var(--pop);
+}
+.page-hero.surface-card h1 {
+  color: var(--ink);
+  margin: 0 0 8px;
+  font-size: clamp(1.85rem, 1.2rem + 2vw, 2.75rem);
+  max-width: 24ch;
+}
+.page-hero.surface-card .lead {
+  margin: 0 0 16px;
+  max-width: 66ch;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-ghost {
+  background: var(--cloud);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn-ghost:hover {
+  background: #ffffff;
+}

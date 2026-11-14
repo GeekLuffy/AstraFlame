@@ -243,7 +243,7 @@ export function MissionControlHero({ summary, matrix }: Props) {
                   <strong>0 g</strong>
                   <span>Microgravity</span>
                 </div>
-                <svg viewBox="0 0 64 48" className="c-flame-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48" className="c-flame-icon c-flame-0g" aria-hidden="true">
                   <defs>
                     <radialGradient id="cg-0g" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#e0f2fe" />
@@ -264,7 +264,7 @@ export function MissionControlHero({ summary, matrix }: Props) {
                   <strong>0.17 g</strong>
                   <span>Moon</span>
                 </div>
-                <svg viewBox="0 0 64 48" className="c-flame-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48" className="c-flame-icon c-flame-lunar" aria-hidden="true">
                   <path
                     d="M 12 34 A 20 18 0 0 1 52 34 Z"
                     fill="#38bdf8"
@@ -281,7 +281,7 @@ export function MissionControlHero({ summary, matrix }: Props) {
                   <strong>1 g</strong>
                   <span>Earth</span>
                 </div>
-                <svg viewBox="0 0 64 48" className="c-flame-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 48" className="c-flame-icon c-flame-earth" aria-hidden="true">
                   <path
                     d="M32 5 C42 18 46 28 41 37 C37 43 27 43 23 37 C18 28 22 18 32 5 Z"
                     fill="#ffb020"
@@ -365,11 +365,23 @@ export function MissionControlHero({ summary, matrix }: Props) {
             <p className="mc-lede" style={{ margin: 0 }}>
               Every BASS-II orbital glovebox run ({summary.bassTests}), Saffire spacecraft burn ({summary.saffireRuns}), and LUCI lunar-g run ({summary.luciRuns}) lives in its own dedicated workbench—keeping Discover fast and focused.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <Link href="/vision" className="btn btn-quiet btn-sm">Flame Vision CV</Link>
-              <Link href="/model-lab" className="btn btn-quiet btn-sm">Physics Safety Gate</Link>
-              <Link href="/challenge" className="btn btn-quiet btn-sm">9-Stage SI Engine</Link>
-              <Link href="/ask" className="btn btn-quiet btn-sm">Ask AURA Live</Link>
+            <div className="af-station-grid">
+              <Link href="/vision" className="af-station-tile">
+                <strong>Flame Vision CV</strong>
+                <span>Pixel contour &amp; soot telemetry</span>
+              </Link>
+              <Link href="/model-lab" className="af-station-tile">
+                <strong>Physics Safety Gate</strong>
+                <span>L2 model + domain abstention</span>
+              </Link>
+              <Link href="/challenge" className="af-station-tile">
+                <strong>9-Stage SI Engine</strong>
+                <span>Live EA-A &amp; EA-Alt probe</span>
+              </Link>
+              <Link href="/ask" className="af-station-tile">
+                <strong>Ask AURA Live</strong>
+                <span>Citation-grounded Q&amp;A</span>
+              </Link>
             </div>
           </div>
 
