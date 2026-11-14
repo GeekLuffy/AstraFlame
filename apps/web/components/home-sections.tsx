@@ -61,7 +61,7 @@ export function BayTeaser({ compact = false }: { compact?: boolean }) {
       <div className="bay-teaser-copy">
         <p className="eyebrow">Mission 02 · BASS-II training bay</p>
         <h2 id="bay-teaser-title">Step inside the training bay.</h2>
-        <p className="lede">A cinematic 3D bay built around a schematic model of the BASS-II flow duct, with an open chamber gantry, a jointed inspection arm, an astronaut at the window and PIX as your guide. Tour it now. The mission&apos;s gameplay opens once its server integration is approved.</p>
+        <p className="lede">A cinematic 3D bay built around a schematic model of the BASS-II flow duct, with an open chamber gantry, a jointed inspection arm, an astronaut at the window and AURA as your guide. Tour it now. The mission&apos;s gameplay opens once its server integration is approved.</p>
         <ul className="bay-teaser-chips"><li>Real-time 3D</li><li>Full-screen inspection</li><li>Optional lab sound and narration</li></ul>
         <div className="actions">
           <Link className="btn btn-primary" href={BAY_TOUR} prefetch={false}>Tour the training bay</Link>
@@ -85,7 +85,7 @@ export function PixIntro() {
       <div>
         <p className="eyebrow">Your evidence companion</p>
         <h2 id="pix-intro-title">Meet AURA. It shows its sources.</h2>
-        <p className="lede">PIX is a small, curious research robot. Ask it about fire in space and it answers only from admitted NASA records, with the exact page each fact came from. When the evidence runs out, PIX says so.</p>
+        <p className="lede">AURA is an evidence-bounded research guide. Ask about fire in space and it answers only from admitted NASA records, with the exact page each fact came from. When the evidence runs out, AURA says so.</p>
         <ul className="pix-promises">
           <li><b>Cites every fact</b><span>Page-level NASA citations</span></li>
           <li><b>Admits gaps</b><span>“Not established” is a real answer</span></li>

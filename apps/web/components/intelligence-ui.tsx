@@ -109,7 +109,7 @@ export function AtAGlance({ data, sources }: { data: IntelligenceData; sources: 
       {groups.filter(([, f]) => f.length).map(([label, f, kind]) => <li key={label} data-kind={kind}><b>{label}:</b> {f.join(', ')}</li>)}</ul>}
     <div className="glance-foot">
       {citation && <div><p className="glance-k">Primary source</p><CitationList citations={[citation]} sources={sources} /></div>}
-      <div><p className="glance-k">{s.abstained ? 'Why PIX withheld an answer' : 'Key limitation'}</p><p>{s.abstained ? s.reason : limit}</p></div>
+      <div><p className="glance-k">{s.abstained ? 'Why AURA withheld an answer' : 'Key limitation'}</p><p>{s.abstained ? s.reason : limit}</p></div>
     </div>
   </section>;
 }

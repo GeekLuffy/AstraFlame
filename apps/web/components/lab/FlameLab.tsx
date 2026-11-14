@@ -355,6 +355,12 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
         <label className={styles.fast}><input type="checkbox" checked={fast} onChange={(e) => setFast(e.target.checked)} /> Fast runs</label>
         <button type="button" onClick={reset}>Reset</button>
         <button type="button" onClick={() => setHelp(true)}>Help</button>
+        <nav aria-label="Switch lab" style={{ display: "inline-flex", gap: 6, flexWrap: "wrap" }}>
+          <Link href="/challenge" className={styles.exit} style={{ marginLeft: 0 }}>Challenge</Link>
+          <Link href="/model-lab" className={styles.exit} style={{ marginLeft: 0 }}>Model Lab</Link>
+          <Link href="/atlas" className={styles.exit} style={{ marginLeft: 0 }}>Atlas</Link>
+          <Link href="/impact" className={styles.exit} style={{ marginLeft: 0 }}>Impact</Link>
+        </nav>
         <Link href="/" className={styles.exit}>Exit Lab</Link>
       </header>
 

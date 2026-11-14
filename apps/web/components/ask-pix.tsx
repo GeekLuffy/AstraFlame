@@ -28,7 +28,7 @@ const categoryOrder = ['direct-observation', 'supported-derivation', 'scientific
 const suggestions: [string, string[]][] = [
   ['What was observed?', ['What does B20 establish about airflow?']],
   ['What is not known?', ['What is the flame temperature in B20?']],
-  ['Where PIX stops', ['What happened in B19?', 'Can this certify a lunar habitat?']]
+  ['Where AURA stops', ['What happened in B19?', 'Can this certify a lunar habitat?']]
 ];
 const pixStatus: Record<PixState, string> = {
   idle: 'Ready', searching: 'Checking the admitted catalog…', cited: 'Found cited statements',
@@ -78,14 +78,14 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
     <div>
       <div className="pix-panel" data-testid="pix-panel">
         <PixStage state={pixState} />
-        <div><strong>PIX</strong><p>Fixed-template catalog guide · no AI model</p>
+        <div><strong>AURA</strong><p>Fixed-template catalog guide · no AI model</p>
           <p className="pix-status" aria-hidden="true">{pixStatus[pixState]}</p></div>
       </div>
       <form ref={form} onSubmit={submit} aria-label="Ask AURA">
         <div className="field">
           <label htmlFor="pix-q">Your research question</label>
           <textarea ref={input} id="pix-q" name="question" required maxLength={4000} placeholder="What does B20 establish about airflow?" />
-          <small>PIX answers only from cited catalog statements and withholds an answer when the evidence cannot support one.</small>
+          <small>AURA answers only from cited catalog statements and withholds an answer when the evidence cannot support one.</small>
         </div>
         <details className="disclose">
           <summary>Add target conditions (optional)</summary>
@@ -105,9 +105,9 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
       </div>
     </div>
     <section aria-labelledby="pix-answer-title" aria-live="polite" aria-busy={state.status === 'loading'}>
-      <h2 id="pix-answer-title" className="sr-only">PIX response</h2>
+      <h2 id="pix-answer-title" className="sr-only">AURA response</h2>
       {state.status === 'idle' && <div className="panel answer-placeholder"><p className="eyebrow">Your answer appears here</p>
-        <p>Each statement is labelled as a direct observation, supported derivation, interpretation, analogy or gap, and carries its source page. If the catalog cannot support an answer, PIX says so and explains why. That is a correct result, not a failure.</p></div>}
+        <p>Each statement is labelled as a direct observation, supported derivation, interpretation, analogy or gap, and carries its source page. If the catalog cannot support an answer, AURA says so and explains why. That is a correct result, not a failure.</p></div>}
       {state.status !== 'idle' && <dl className="facts request-echo" data-testid="pix-request">
         <div><dt>{state.status === 'loading' ? 'Checking' : 'You asked'}</dt><dd>“{echo(state.request.question)}”</dd></div>
         <div><dt>Target conditions</dt><dd data-testid="pix-request-conditions">{describeConditions(state.request.targetConditions)}</dd></div>
@@ -116,7 +116,7 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
       {state.status === 'failed' && <Failure failure={state.failure} onRetry={() => void ask(state.request)} />}
       {state.status === 'done' && (state.data.abstained
         ? <div className="panel answer" data-abstained="" data-testid="pix-abstention">
-          <p className="eyebrow" style={{ color: 'var(--k-gap)' }}>PIX withheld an answer · {state.data.code}</p>
+          <p className="eyebrow" style={{ color: 'var(--k-gap)' }}>AURA withheld an answer · {state.data.code}</p>
           <h3>{abstentionTitles[state.data.code]}</h3>
           <p style={{ overflowWrap: 'anywhere' }}>{state.data.reason}</p>
           {state.data.citations.length > 0 && <CitationList citations={state.data.citations} sources={sources} />}

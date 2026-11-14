@@ -109,7 +109,7 @@ function HeroSound() {
   }, []);
   return <div className="home-sound" role="group" aria-label="Sound">
     <button type="button" aria-pressed={p.sound} disabled={!audio} onClick={() => soundscape.set({ sound: !p.sound })}><SoundGlyph on={p.sound} />Lab sound</button>
-    <button type="button" aria-pressed={p.voice} disabled={!voice} onClick={() => soundscape.set({ voice: !p.voice })}>PIX voice</button>
+    <button type="button" aria-pressed={p.voice} disabled={!voice} onClick={() => soundscape.set({ voice: !p.voice })}>AURA voice</button>
   </div>;
 }
 function SoundGlyph({ on }: { on: boolean }) {
