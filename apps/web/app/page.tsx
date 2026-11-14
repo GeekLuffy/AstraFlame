@@ -1,53 +1,124 @@
-import Link from 'next/link';
 import {
   CORPUS_SUMMARY,
   EXPLORATION_ATMOSPHERES,
-  catalog,
+  assessCorpusEvidence,
   coverage,
   fullExperiments,
   fullLuciRuns,
   fullSaffireRuns,
+  normalizeFullCorpus,
 } from '@astraflame/science';
-import { HomeHero, type Station } from '../components/home-hero';
-import { GravityDuel, TrustStrip } from '../components/home-sections';
+import { TrustStrip } from '../components/home-sections';
 import { LabSwitcher, type LabDomain } from '../components/lab-switcher';
-import { Ignition } from '../components/ignition/ignition';
-import { locatorText, value } from '../components/page-kit';
-import { BAY_TOUR } from '../components/routes';
-import { campaignPlayable } from '../lib/campaign-flags';
+import {
+  MissionControlHero,
+  type AtmospherePresetId,
+  type MatrixCell,
+} from '../components/mission-control-hero';
+import { experiments as webExperiments } from '../lib/data';
+import {
+  MODEL_MATERIALS,
+  STATUS_LABEL,
+  deployedSnapshot,
+  gate,
+  predict,
+  type Query,
+} from '../lib/model-lab';
+
+const PRESET_ENVS: ReadonlyArray<{
+  id: AtmospherePresetId;
+  name: string;
+  subtitle: string;
+  o2: number;
+  kpa: number;
+  flow: number;
+}> = [
+  { id: 'b20', name: 'BASS-II B20', subtitle: 'Calibrated Orbital Limit', o2: 17.4, kpa: 99.3, flow: 14 },
+  { id: 'iss', name: 'ISS Cabin', subtitle: 'Standard Orbital Air', o2: 21.0, kpa: 101.3, flow: 14 },
+  { id: 'ea-alt', name: 'EA-Alt', subtitle: 'Intermediate Exploration', o2: 28.5, kpa: 66.2, flow: 14 },
+  { id: 'ea-a', name: 'EA-A Baseline', subtitle: 'Artemis / Transit Target', o2: 34.0, kpa: 56.5, flow: 14 },
+];
+
+const RUNG_NUM: Record<string, 1 | 2 | 3 | 4> = {
+  direct: 1,
+  analogous: 2,
+  mechanistic: 3,
+  gap: 4,
+};
+
+function buildRiskMatrix(): MatrixCell[] {
+  const snapshot = deployedSnapshot(webExperiments);
+  const cells: MatrixCell[] = [];
+
+  for (const env of PRESET_ENVS) {
+    for (const material of MODEL_MATERIALS) {
+      for (const gravity of ['microgravity', 'lunar'] as const) {
+        const q: Query = { material, gravity, o2: env.o2, kpa: env.kpa, flow: env.flow };
+        const g = gate(snapshot, q);
+        const pred = g.status === 'in' || g.status === 'near' ? predict(snapshot, q) : null;
+        const evidence = assessCorpusEvidence(
+          {
+            oxygenPct: env.o2,
+            flowCmS: env.flow,
+            pressureKpa: env.kpa,
+            material,
+            gravity,
+          },
+          3
+        );
+        const top = evidence.ranked[0] ?? null;
+
+        cells.push({
+          envId: env.id,
+          envName: env.name,
+          subtitle: env.subtitle,
+          o2: env.o2,
+          kpa: env.kpa,
+          ppO2Kpa: (env.o2 / 100) * env.kpa,
+          flow: env.flow,
+          material,
+          gravity,
+          gateStatus: g.status,
+          gateLabel: STATUS_LABEL[g.status],
+          supportCount: g.support,
+          checks: g.checks,
+          prediction: pred
+            ? {
+                pPct: Math.round(pred.p * 100),
+                loPct: Math.round(pred.lo * 100),
+                hiPct: Math.round(pred.hi * 100),
+              }
+            : null,
+          ladderRung: {
+            rung: RUNG_NUM[evidence.ladderRung.id] ?? 4,
+            id: evidence.ladderRung.id,
+            label: evidence.ladderRung.label,
+            summary: evidence.ladderRung.description,
+          },
+          topSimilarityPct: Math.round(evidence.topSimilarity * 100),
+          abstainRecommended: evidence.abstainRecommended,
+          topMatch: top
+            ? {
+                id: top.id,
+                testId: top.testId,
+                material: top.material,
+                oxygenPct: top.oxygenPct,
+                outcome: top.outcome,
+              }
+            : null,
+          findingQuote: evidence.findings[0]?.claim ?? null,
+        });
+      }
+    }
+  }
+  return cells;
+}
 
 export default function Home() {
-  const playable = campaignPlayable();
-  const e = catalog.experiments[0]!;
   const cov = coverage();
-  const href = `/experiments/${e.id}`;
-  // What PIX says at each station: guidance only, with counts straight from the catalog (no new science).
-  const stations: Station[] = [
-    { title: 'Experiment Atlas', href: '/atlas', description: 'Browse real flame experiments.', mood: 'guide',
-      pix: `These are the flame records in this catalog. Only checked ones count: ${cov.validatedExperiments} admitted, ${cov.quarantinedCandidates} still in quarantine.` },
-    { title: `${e.testId} evidence dossier`, href, description: 'Every value with its NASA page.', mood: 'cite',
-      pix: `${e.testId} is a real NASA test. Every value in its dossier links to the page it came from.` },
-    { title: 'Evidence Workstation', href: '/dashboard', description: 'Trace a question to where confidence ends.', mood: 'guide',
-      pix: 'Bring me a question and we will trace it, step by step, to where the evidence ends.' },
-    { title: 'Ask AURA', href: '/ask', description: 'Cited answers, or an honest “not known”.', mood: 'cite',
-      pix: 'Ask me about fire in space. I answer only from admitted records, with the page, or I say it is not known.' },
-    { title: 'Research Frontier', href: '/gaps', description: 'See what this catalog does and does not document.', mood: 'gap',
-      pix: 'This is where the records stop. I mark the gaps instead of guessing.' },
-    playable
-      ? { title: 'Play the missions', href: '/missions/play', description: 'Five server-checked missions and a Research Passport.', mood: 'guide',
-          pix: 'Five missions put the B20 evidence to work. Every step is checked on the server, and your Passport keeps the sources.' }
-      : { title: 'Mission map', href: '/missions', description: 'Mission previews and the 3D training bay · none playable yet.', mood: 'guide',
-          pix: 'Five missions are on the map. None is playable yet, but the training bay is open for a tour.' }
-  ];
-  const steps = [
-    { title: 'Start here', what: 'A judge-friendly guide through science, games and evidence', href: '/judge-guide' },
-    { title: 'Discover', what: 'See gravity reshape a flame', href: '#gravity-lens' },
-    { title: 'Explore the evidence', what: 'The Experiment Atlas', href: '/atlas' },
-    { title: 'Check a real test', what: `${e.testId}, from NASA's BASS-II report`, href },
-    { title: 'Enter the laboratory', what: '3D Glovebox & Telemetry Workbench', href: '/lab' },
-    { title: 'Space-to-Earth impact', what: 'Wildfires, clean burn & sensor fusion', href: '/impact' },
-    playable ? { title: 'Prepare for the mission', what: 'Play the five missions', href: '/missions/play' } : { title: 'Prepare for the mission', what: 'Five missions on the map', href: '/missions', locked: 'Not playable yet' }
-  ];
+  const corpus = normalizeFullCorpus();
+  const matrix = buildRiskMatrix();
+
   const domains: LabDomain[] = [
     {
       id: 'bass2',
@@ -129,15 +200,36 @@ export default function Home() {
       summary:
         'Evaluates NASA proposed Exploration Atmospheres against all 78 flight records, exposing exact domain gaps where no orbital or lunar test exists.',
       metrics: [
-        { label: 'EA-A Target', value: `${EXPLORATION_ATMOSPHERES[0]?.oxygenPct ?? 34}% O₂ @ ${EXPLORATION_ATMOSPHERES[0]?.pressureKpa ?? 56.5} kPa` },
-        { label: 'EA-Alt Target', value: `${EXPLORATION_ATMOSPHERES[1]?.oxygenPct ?? 28.5}% O₂ @ ${EXPLORATION_ATMOSPHERES[1]?.pressureKpa ?? 66.2} kPa` },
+        {
+          label: 'EA-A Target',
+          value: `${EXPLORATION_ATMOSPHERES[0]?.oxygenPct ?? 34}% O₂ @ ${EXPLORATION_ATMOSPHERES[0]?.pressureKpa ?? 56.5} kPa`,
+        },
+        {
+          label: 'EA-Alt Target',
+          value: `${EXPLORATION_ATMOSPHERES[1]?.oxygenPct ?? 28.5}% O₂ @ ${EXPLORATION_ATMOSPHERES[1]?.pressureKpa ?? 66.2} kPa`,
+        },
         { label: 'Bootstrap CIs', value: 'N = 1,000' },
         { label: 'SI Pipeline', value: '9 Stages' },
       ],
       records: [
-        { id: 'ea-a', label: 'EA-A Baseline (34% O₂ / 56.5 kPa)', detail: 'Elevated oxygen, reduced cabin pressure', href: '/challenge' },
-        { id: 'ea-alt', label: 'EA-Alt (28.5% O₂ / 66.2 kPa)', detail: 'Intermediate exploration envelope', href: '/gaps' },
-        { id: 'brief', label: 'Mission Evidence Brief', detail: 'Printable Team Ocean NASA evidence summary', href: '/brief' },
+        {
+          id: 'ea-a',
+          label: 'EA-A Baseline (34% O₂ / 56.5 kPa)',
+          detail: 'Elevated oxygen, reduced cabin pressure',
+          href: '/challenge',
+        },
+        {
+          id: 'ea-alt',
+          label: 'EA-Alt (28.5% O₂ / 66.2 kPa)',
+          detail: 'Intermediate exploration envelope',
+          href: '/gaps',
+        },
+        {
+          id: 'brief',
+          label: 'Mission Evidence Brief',
+          detail: 'Printable Team Ocean NASA evidence summary',
+          href: '/brief',
+        },
       ],
       primaryHref: '/challenge',
       primaryLabel: 'Launch 9-Stage SI Pipeline',
@@ -146,24 +238,15 @@ export default function Home() {
     },
   ];
 
-  return <>
-    <Ignition />
-    <HomeHero testId={e.testId} stations={stations}
-      record={{ href, title: e.title, flowDirection: value(e, 'flowDirection'), initialFlow: value(e, 'flowCmS'), locator: locatorText(e) }}
-      trail={<nav className="wrap home-trail" aria-label="Your route through AstraFlame">
-        <h2>Your route through AstraFlame</h2>
-        <ol>{steps.map((s, i) => <li key={s.title}>
-          <Link className="sticker" href={s.href} prefetch={s.href !== BAY_TOUR} data-locked={!!s.locked}>
-            <span className="sticker-num" aria-hidden="true">{i + 1}</span>
-            <b>{s.title}</b><span>{s.what}</span>{s.locked && <em>{s.locked}</em>}
-          </Link>
-        </li>)}</ol>
-      </nav>}>
-      <h1 id="home-title">Fire, without the weight of gravity.</h1>
-      <p className="lede">See how gravity can change a flame in still air. Then inspect a real NASA experiment with opposed airflow.</p>
-    </HomeHero>
-    <LabSwitcher domains={domains} />
-    <GravityDuel recordHref={href} />
-    <TrustStrip admitted={cov.validatedExperiments} sources={cov.validatedSources} quarantined={cov.quarantinedCandidates} />
-  </>;
+  return (
+    <>
+      <MissionControlHero summary={CORPUS_SUMMARY} corpus={corpus} matrix={matrix} />
+      <LabSwitcher domains={domains} />
+      <TrustStrip
+        admitted={cov.validatedExperiments}
+        sources={cov.validatedSources}
+        quarantined={cov.quarantinedCandidates}
+      />
+    </>
+  );
 }

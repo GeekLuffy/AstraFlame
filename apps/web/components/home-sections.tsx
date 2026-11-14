@@ -1,7 +1,7 @@
 // Home page story sections below the observatory. Server-rendered; all motion is CSS (and stops under reduced motion).
 import Link from 'next/link';
 import { flamePath } from './flame-shape';
-import { PixStage } from './pix-stage';
+import { AuraStage } from './aura-stage';
 import { BAY_TOUR } from './routes';
 
 export { BAY_TOUR };
@@ -80,7 +80,7 @@ export function PixIntro() {
     <div className="wrap pix-intro-grid">
       <div className="pix-orbit" aria-hidden="true">
         <i className="orbit o1" />
-        <PixStage className="pix-stage-hero" mood="cite" state="cited" />
+        <AuraStage className="pix-stage-hero" mood="cite" state="cited" />
       </div>
       <div>
         <p className="eyebrow">Your evidence companion</p>

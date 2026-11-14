@@ -1,12 +1,12 @@
 'use client';
-import { PixStage } from '../../components/pix-stage';
-import type { PixState } from '../../components/pix-avatar';
+import { AuraStage } from '../../components/aura-stage';
+import type { AuraState } from '../../components/aura-avatar';
 import type { Snapshot } from '../contract';
 import type { ControllerState } from '../controller';
 import { faultIntroduced, journeyStage } from '../view-model';
 import { SoundControls } from './sound';
 
-export type Reaction = { pose: 'welcome' | 'look' | 'nod' | 'concern' | 'alarm' | 'think' | 'cheer' | 'reveal'; pix: PixState; line: string };
+export type Reaction = { pose: 'welcome' | 'look' | 'nod' | 'concern' | 'alarm' | 'think' | 'cheer' | 'reveal'; pix: AuraState; line: string };
 
 /**
  * PIX reacts to confirmed server events and the current step. Presentation only: no scientific claims, never an
@@ -51,8 +51,8 @@ export function reaction(st: ControllerState, s: Snapshot, selectedLabel: string
 }
 
 export function PixGuide({ r }: { r: Reaction }) {
-  return <aside className="m2-pix" data-pose={r.pose} aria-label="PIX, your training guide">
-    <PixStage state={r.pix} className="m2-pix-stage" />
+  return <aside className="m2-pix" data-pose={r.pose} aria-label="AURA, your training guide">
+    <AuraStage state={r.pix} className="m2-pix-stage" />
     <p className="m2-pix-line" aria-live="polite">{r.line}</p>
     <SoundControls line={r.line} />
   </aside>;

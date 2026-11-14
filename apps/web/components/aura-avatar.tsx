@@ -1,11 +1,17 @@
-// PIX, AstraFlame's research companion, drawn in Design B: a large, expressive illustrated character. Server-safe SVG.
-// `state` is the interface state (Ask AURA, panels); `mood` is the gesture (wave, look, hold up a page tag, shrug, point).
-// Both are presentation only.
-export type PixState = 'idle' | 'searching' | 'cited' | 'abstained' | 'error';
-export type PixMood = 'greet' | 'look' | 'cite' | 'gap' | 'bay';
-const moodFor: Record<PixState, PixMood> = { idle: 'greet', searching: 'look', cited: 'cite', abstained: 'gap', error: 'gap' };
+// AURA, AstraFlame's research guide avatar (server-safe SVG).
+// `state` reflects interface state (Ask AURA, panels); `mood` maps to gesture cues. Presentation only.
+export type AuraState = 'idle' | 'searching' | 'cited' | 'abstained' | 'error';
+export type AuraMood = 'greet' | 'look' | 'cite' | 'gap' | 'bay';
 
-export function PixAvatar({ state = 'idle', mood, className = '' }: { state?: PixState; mood?: PixMood; className?: string }) {
+const moodFor: Record<AuraState, AuraMood> = {
+  idle: 'greet',
+  searching: 'look',
+  cited: 'cite',
+  abstained: 'gap',
+  error: 'gap',
+};
+
+export function AuraAvatar({ state = 'idle', mood, className = '' }: { state?: AuraState; mood?: AuraMood; className?: string }) {
   return <svg className={`pix-avatar ${className}`} data-state={state} data-mood={mood ?? moodFor[state]} viewBox="0 0 240 280" aria-hidden="true">
     <ellipse className="shadow" cx="120" cy="268" rx="54" ry="8" />
     <g className="pix-float">

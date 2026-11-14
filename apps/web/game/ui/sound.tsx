@@ -7,7 +7,7 @@ import { soundscape } from './soundscape';
 const OFF = { sound: false, voice: false };
 const never = () => () => {};
 
-/** Opt-in toggles. Turning the voice on reads the current PIX line straight away. */
+/** Opt-in toggles. Turning the voice on reads the current AURA line straight away. */
 export function SoundControls({ line }: { line: string }) {
   const p = useSyncExternalStore(soundscape.subscribe, soundscape.get, () => OFF);
   const audio = useSyncExternalStore(never, soundscape.available, () => false);
@@ -20,11 +20,11 @@ export function SoundControls({ line }: { line: string }) {
   }, []);
   return <div className="m2-sound" role="group" aria-label="Sound">
     <button type="button" aria-pressed={p.sound} disabled={!audio} onClick={() => soundscape.set({ sound: !p.sound })}>Lab sound</button>
-    <button type="button" aria-pressed={p.voice} disabled={!voice} onClick={() => { soundscape.set({ voice: !p.voice }); if (!p.voice) soundscape.say(line); }}>Read PIX aloud</button>
+    <button type="button" aria-pressed={p.voice} disabled={!voice} onClick={() => { soundscape.set({ voice: !p.voice }); if (!p.voice) soundscape.say(line); }}>Read AURA aloud</button>
   </div>;
 }
 
-/** Cues follow confirmed outcomes only; a refusal gets its own soft tone. PIX's new lines are read when the voice is on. */
+/** Cues follow confirmed outcomes only; a refusal gets its own soft tone. AURA's new lines are read when the voice is on. */
 export function useSoundCues(ev: GameEvent | null, line: string) {
   useEffect(() => {
     if (!ev) return;

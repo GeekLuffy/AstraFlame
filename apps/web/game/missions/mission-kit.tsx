@@ -3,7 +3,7 @@
 // schema-validated CampaignAction intents. No rule is evaluated in the browser: correctness, completion and evidence
 // all come from the campaign engine on the server (or, in the fixture gallery, from its recorded output).
 import { CampaignActionSchema, type CampaignAction, type Citation } from '@astraflame/shared';
-import { PixAvatar } from '../../components/pix-avatar';
+import { AuraAvatar } from '../../components/aura-avatar';
 
 export type Feedback = { correct: boolean; reasons: string[]; citations: Citation[]; scope: string } | null;
 export type Refusal = { code: string; message: string } | null;
@@ -31,8 +31,8 @@ export function Objectives({ items, title }: { items: Objective[]; title: string
 }
 
 export function PixLine({ text, mood = 'look' }: { text: string; mood?: 'greet' | 'look' | 'cite' | 'gap' }) {
-  return <div className="mf-pix"><div className="mf-pix-face" aria-hidden="true"><PixAvatar mood={mood} state={mood === 'gap' ? 'abstained' : 'idle'} /></div>
-    <p aria-live="polite"><b>PIX:</b> {text}</p></div>;
+  return <div className="mf-pix"><div className="mf-pix-face" aria-hidden="true"><AuraAvatar mood={mood} state={mood === 'gap' ? 'abstained' : 'idle'} /></div>
+    <p aria-live="polite"><b>AURA:</b> {text}</p></div>;
 }
 
 export function Verdict({ feedback, refusal, sourceTitle }: { feedback: Feedback; refusal: Refusal; sourceTitle: string }) {

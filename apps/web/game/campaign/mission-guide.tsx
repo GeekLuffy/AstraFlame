@@ -92,7 +92,7 @@ export function MissionGuide({ mission, completed, passportCount }: {
       <div className="mf-guide-steps">
         <h3>How to play</h3>
         <ol>{b.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-        <p className="mf-guide-control"><b>Control tip:</b> In a 3D room, choose the highlighted station label to open an interaction. On mobile or without WebGL, the same controls remain available. Follow PIX and the mission objective list.</p>
+        <p className="mf-guide-control"><b>Control tip:</b> In a 3D room, choose the highlighted station label to open an interaction. On mobile or without WebGL, the same controls remain available. Follow AURA and the mission objective list.</p>
       </div>
       <div className="mf-guide-context">
         <h3>Why it matters</h3>

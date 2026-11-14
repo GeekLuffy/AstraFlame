@@ -57,7 +57,7 @@ export default function JudgeGuidePage() {
         <Link className="btn btn-primary" href="/dashboard">Explore the science dashboard</Link>
         <Link className="btn" href={playable ? '/missions/play' : '/missions'}>{playable ? 'Play the five missions' : 'See the mission map'}</Link>
       </div>
-      <p className={styles.truth}><b>Evidence status:</b> 1 admitted B20 test; 55 quarantined legacy records. PIX is a deterministic citation guide, not a generative AI model. This project is not NASA-endorsed.</p>
+      <p className={styles.truth}><b>Evidence status:</b> 1 admitted B20 test; 55 quarantined legacy records. AURA is a deterministic citation guide, not a generative AI model. This project is not NASA-endorsed.</p>
     </header>
     <section className={styles.route} aria-labelledby="judge-path">
       <div className={styles.sectionHead}>
@@ -83,7 +83,7 @@ export default function JudgeGuidePage() {
       <h2 id="judge-how">How to play without getting lost</h2>
       <div className={styles.rules}>
         <div><h3>Follow the highlighted next task</h3><p>Each mission has a visible objective list. In 3D scenes, select the glowing station label to open its controls; a 2D fallback offers the same buttons.</p></div>
-        <div><h3>Read PIX's feedback</h3><p>Correct and incorrect actions receive server-checked feedback. The guide explains the task but does not give away the answers.</p></div>
+        <div><h3>Read AURA&apos;s feedback</h3><p>Correct and incorrect actions receive server-checked feedback. The guide explains the task but does not give away the answers.</p></div>
         <div><h3>Watch the Passport grow</h3><p>Every completed mission adds a source-linked entry. Reloading the same visitor case restores server-saved progress until the anonymous session expires.</p></div>
       </div>
     </section>

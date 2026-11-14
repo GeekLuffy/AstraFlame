@@ -5,8 +5,8 @@ import { AskResponseSchema, IntelligenceResponseSchema, type TargetConditions } 
 import { TransferAnalysis, type IntelligenceData } from './intelligence-ui';
 import { callApi, Failure, useLatestRequest, type ApiFailure } from './client-api';
 import { CitationList, Kind, Limitations, type SourceRef } from './evidence-ui';
-import type { PixState } from './pix-avatar';
-import { PixStage } from './pix-stage';
+import type { AuraState } from './aura-avatar';
+import { AuraStage } from './aura-stage';
 
 type AskData = ReturnType<typeof AskResponseSchema.parse>['data'];
 /** The submitted request is frozen: its echo, response, failure and retry all refer to this exact snapshot. */
@@ -24,13 +24,13 @@ const abstentionTitles: Record<string, string> = {
   'citation-verification-failed': 'Citations could not be verified'
 };
 const categoryOrder = ['direct-observation', 'supported-derivation', 'scientific-interpretation', 'analogous-or-mechanistic', 'unknown-or-gap'];
-// The exact prompts the deterministic guide supports today, grouped by what each one shows in plain words.
+// Deterministic prompts supported by the catalog guide, grouped by what each demonstrates.
 const suggestions: [string, string[]][] = [
   ['What was observed?', ['What does B20 establish about airflow?']],
   ['What is not known?', ['What is the flame temperature in B20?']],
   ['Where AURA stops', ['What happened in B19?', 'Can this certify a lunar habitat?']]
 ];
-const pixStatus: Record<PixState, string> = {
+const auraStatus: Record<AuraState, string> = {
   idle: 'Ready', searching: 'Checking the admitted catalog…', cited: 'Found cited statements',
   abstained: 'Withholding an answer', error: 'Could not reach the evidence service'
 };
@@ -40,7 +40,7 @@ const describeConditions = (t: TargetConditions) => {
   return parts.length ? parts.join(' · ') : 'none';
 };
 
-export function AskPix({ sources }: { sources: SourceRef[] }) {
+export function AuraConsole({ sources }: { sources: SourceRef[] }) {
   const [state, setState] = useState<State>({ status: 'idle' });
   const form = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -68,30 +68,30 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
       ...(material ? { material } : {}), ...(oxygen && Number.isFinite(Number(oxygen)) ? { oxygenPct: Number(oxygen) } : {})
     }) }));
   };
-  // Interface state only: what PIX is doing with the deterministic API, not a reasoning ability.
-  const pixState: PixState = state.status === 'loading' ? 'searching' : state.status === 'failed' ? 'error'
+  // Interface state only: what AURA is displaying for the deterministic API response.
+  const auraState: AuraState = state.status === 'loading' ? 'searching' : state.status === 'failed' ? 'error'
     : state.status === 'done' ? (state.data.abstained ? 'abstained' : 'cited') : 'idle';
-  // Suggestions submit through the form, so they carry the visible target conditions rather than silently dropping them.
+  // Suggestions submit through the form so target conditions are preserved.
   const suggest = (q: string) => { if (input.current) input.current.value = q; form.current?.requestSubmit(); };
 
   return <div className="pix-console">
     <div>
-      <div className="pix-panel" data-testid="pix-panel">
-        <PixStage state={pixState} />
+      <div className="pix-panel" data-testid="aura-panel">
+        <AuraStage state={auraState} />
         <div><strong>AURA</strong><p>Fixed-template catalog guide · no AI model</p>
-          <p className="pix-status" aria-hidden="true">{pixStatus[pixState]}</p></div>
+          <p className="pix-status" aria-hidden="true">{auraStatus[auraState]}</p></div>
       </div>
       <form ref={form} onSubmit={submit} aria-label="Ask AURA">
         <div className="field">
-          <label htmlFor="pix-q">Your research question</label>
-          <textarea ref={input} id="pix-q" name="question" required maxLength={4000} placeholder="What does B20 establish about airflow?" />
+          <label htmlFor="aura-q">Your research question</label>
+          <textarea ref={input} id="aura-q" name="question" required maxLength={4000} placeholder="What does B20 establish about airflow?" />
           <small>AURA answers only from cited catalog statements and withholds an answer when the evidence cannot support one.</small>
         </div>
         <details className="disclose">
           <summary>Add target conditions (optional)</summary>
           <div className="fieldset-grid">
-            <div className="field"><label htmlFor="pix-material">Material</label><input id="pix-material" name="material" maxLength={200} placeholder="e.g. PMMA" /></div>
-            <div className="field"><label htmlFor="pix-o2">Oxygen (vol%)</label><input id="pix-o2" name="oxygenPct" type="number" min={0} max={100} step="any" /></div>
+            <div className="field"><label htmlFor="aura-material">Material</label><input id="aura-material" name="material" maxLength={200} placeholder="e.g. PMMA" /></div>
+            <div className="field"><label htmlFor="aura-o2">Oxygen (vol%)</label><input id="aura-o2" name="oxygenPct" type="number" min={0} max={100} step="any" /></div>
           </div>
         </details>
         <button className="btn btn-primary" type="submit">{state.status === 'loading' ? 'Ask again (replaces the pending question)' : 'Ask AURA'}</button>
@@ -104,25 +104,25 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
         </li>)}</ul>
       </div>
     </div>
-    <section aria-labelledby="pix-answer-title" aria-live="polite" aria-busy={state.status === 'loading'}>
-      <h2 id="pix-answer-title" className="sr-only">AURA response</h2>
+    <section aria-labelledby="aura-answer-title" aria-live="polite" aria-busy={state.status === 'loading'}>
+      <h2 id="aura-answer-title" className="sr-only">AURA response</h2>
       {state.status === 'idle' && <div className="panel answer-placeholder"><p className="eyebrow">Your answer appears here</p>
         <p>Each statement is labelled as a direct observation, supported derivation, interpretation, analogy or gap, and carries its source page. If the catalog cannot support an answer, AURA says so and explains why. That is a correct result, not a failure.</p></div>}
-      {state.status !== 'idle' && <dl className="facts request-echo" data-testid="pix-request">
+      {state.status !== 'idle' && <dl className="facts request-echo" data-testid="aura-request">
         <div><dt>{state.status === 'loading' ? 'Checking' : 'You asked'}</dt><dd>“{echo(state.request.question)}”</dd></div>
-        <div><dt>Target conditions</dt><dd data-testid="pix-request-conditions">{describeConditions(state.request.targetConditions)}</dd></div>
+        <div><dt>Target conditions</dt><dd data-testid="aura-request-conditions">{describeConditions(state.request.targetConditions)}</dd></div>
       </dl>}
       {state.status === 'loading' && <div className="loading-bar" aria-hidden="true" />}
       {state.status === 'failed' && <Failure failure={state.failure} onRetry={() => void ask(state.request)} />}
       {state.status === 'done' && (state.data.abstained
-        ? <div className="panel answer" data-abstained="" data-testid="pix-abstention">
+        ? <div className="panel answer" data-abstained="" data-testid="aura-abstention">
           <p className="eyebrow" style={{ color: 'var(--k-gap)' }}>AURA withheld an answer · {state.data.code}</p>
           <h3>{abstentionTitles[state.data.code]}</h3>
           <p style={{ overflowWrap: 'anywhere' }}>{state.data.reason}</p>
           {state.data.citations.length > 0 && <CitationList citations={state.data.citations} sources={sources} />}
           <p className="meta">Withholding is the correct outcome when the admitted evidence cannot support an answer. Nothing was generated in its place.</p>
         </div>
-        : <div className="panel answer" data-testid="pix-answer">
+        : <div className="panel answer" data-testid="aura-answer">
           <p className="eyebrow">Grounded answer · {state.data.statements.length} statement{state.data.statements.length === 1 ? '' : 's'}</p>
           {[...state.data.statements].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)).map((s, i) => <div className="statement" key={`${s.category}-${i}`}>
             <Kind kind={s.category} />
@@ -132,7 +132,7 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
           <Limitations items={state.data.limitations} />
         </div>)}
       {state.status === 'done' && state.intel && <div className="stack" style={{ marginTop: 14 }}>
-        {state.intel.ranking.items[0] && (() => { const top = state.intel.ranking.items[0]; return <div className="panel pix-source" data-testid="pix-source">
+        {state.intel.ranking.items[0] && (() => { const top = state.intel.ranking.items[0]; return <div className="panel pix-source" data-testid="aura-source">
           <p className="eyebrow" style={{ margin: 0 }}>Source experiment</p>
           <p style={{ margin: '4px 0' }}><Link href={`/experiments/${top.experimentId}`}>{top.experimentId}</Link> · {top.support.kind === 'unsupported' ? 'related record; no cited observation supports this exact question' : `supported by a ${top.support.kind} statement (${top.evidenceLevel})`}</p>
           <details className="disclose"><summary>Why this record is relevant</summary><ul>{top.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -140,7 +140,7 @@ export function AskPix({ sources }: { sources: SourceRef[] }) {
         </div>; })()}
         <TransferAnalysis transfer={state.intel.transfer} note={state.intel.transferNote} sources={sources} />
       </div>}
-      {state.status === 'done' && <p className="meta" style={{ marginTop: 14 }} data-testid="pix-method">
+      {state.status === 'done' && <p className="meta" style={{ marginTop: 14 }} data-testid="aura-method">
         {state.intel ? <>Method: scientific intelligence API ({state.intel.intelligenceVersion}), deterministic source templates; no AI model was used.</> : <>Method: catalog-template fallback (/api/ask) because the intelligence service was unavailable. Deterministic; no AI model was used.</>}{' '}
         Retrieval {state.data.retrievalVersion} · dataset {state.data.datasetVersion}. Citation checks confirm source lineage, not scientific truth.
       </p>}
