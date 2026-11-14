@@ -46,6 +46,13 @@ export function FullCorpusExplorer({ records }: { records: EvidenceRecord[] }) {
               </option>
             ))}
           </select>
+          <a
+            className="btn btn-sm btn-quiet"
+            href={`/api/corpus?format=csv${family !== 'all' ? `&family=${encodeURIComponent(family)}` : ''}${query.trim() ? `&q=${encodeURIComponent(query.trim())}` : ''}`}
+            download="astraflame-nasa-corpus.csv"
+          >
+            Export CSV
+          </a>
         </div>
       </div>
 

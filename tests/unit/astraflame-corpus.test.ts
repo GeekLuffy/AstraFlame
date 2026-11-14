@@ -5,8 +5,11 @@ import {
   CORPUS_SUMMARY,
   EVIDENCE_LADDER_RUNGS,
   EXPLORATION_ATMOSPHERES,
+  assessCorpusEvidence,
+  corpusToCsv,
   fullExperiments,
   rankCorpusExperiments,
+  searchFullCorpus,
 } from '@astraflame/science';
 import { BOOTSTRAPS, deployedSnapshot, gate, predict } from '../../apps/web/lib/model-lab';
 import { classifyRegime } from '../../apps/web/lib/flame-lab';
@@ -70,5 +73,24 @@ describe('AstraFlame Corpus, Calibration & Safety Gate', () => {
     expect(classifyRegime({ gravity: 'orbit', o2: 18.5, kpa: 101.3, flow: 4, material: 'PMMA' }, 'sustained').id).toBe('oscillatory-flicker');
     expect(classifyRegime({ gravity: 'earth', o2: 21, kpa: 101.3, flow: 0, material: 'PMMA' }, 'sustained').id).toBe('soot-forming');
     expect(classifyRegime({ gravity: 'orbit', o2: 13.5, kpa: 101.3, flow: 5, material: 'PMMA' }, 'not_ignited').id).toBe('below-limit');
+  });
+
+  it('searches all 78 corpus records, serializes CSV, and assesses 4-rung evidence ladder', () => {
+    const all = searchFullCorpus();
+    expect(all).toHaveLength(78);
+    expect(searchFullCorpus({ family: 'saffire' })).toHaveLength(20);
+    expect(searchFullCorpus({ family: 'luci' })).toHaveLength(2);
+
+    const csv = corpusToCsv(all.slice(0, 2));
+    expect(csv.split('\n')).toHaveLength(3);
+    expect(csv).toContain('id,family,label,material');
+
+    const directVerdict = assessCorpusEvidence({ oxygenPct: 17.4, flowCmS: 5, pressureKpa: 101.3, gravity: 'microgravity', material: 'PMMA' });
+    expect(directVerdict.ladderRung.id).toBe('direct');
+    expect(directVerdict.abstainRecommended).toBe(false);
+
+    const gapVerdict = assessCorpusEvidence({ oxygenPct: 34.0, flowCmS: 20, pressureKpa: 56.5, gravity: 'lunar', material: 'PMMA' });
+    expect(gapVerdict.ladderRung.id).toBe('gap');
+    expect(gapVerdict.abstainRecommended).toBe(true);
   });
 });

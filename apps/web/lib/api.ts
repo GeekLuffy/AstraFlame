@@ -9,10 +9,13 @@ import {
   InvestigationCitationResponseSchema, TransferRequestSchema, TransferResponseSchema, IntelligenceRequestSchema, IntelligenceResponseSchema
 } from '@astraflame/shared';
 import {
-  answerQuestion, catalog, classifyGaps, compareExperiments, coverage, exportEvidence, isQuarantinedId, rankEvidence, searchExperiments,
-  sourceDetail, validatePassport, verifyCitations, researchFrontier, investigationLibrary, INVESTIGATION_LIBRARY_VERSION,
-  verifyInvestigationCitations, analyzeTransfer, scientificIntelligence
+  answerQuestion, assessCorpusEvidence, catalog, classifyGaps, compareExperiments, CORPUS_SUMMARY, corpusToCsv, coverage, exportEvidence,
+  isQuarantinedId, rankEvidence, researchFrontier, searchExperiments, searchFullCorpus, sourceDetail, validatePassport, verifyCitations,
+  investigationLibrary, INVESTIGATION_LIBRARY_VERSION, verifyInvestigationCitations, analyzeTransfer, scientificIntelligence
 } from '@astraflame/science';
+import { experiments as webExperiments } from './data';
+import { classifyRegime } from './flame-lab';
+import { BOOTSTRAPS, deployedSnapshot, gate, predict } from './model-lab';
 
 type ErrorCode = z.infer<typeof ApiErrorSchema>['error']['code'];
 // API responses are data only: nothing may render, frame or execute them.
@@ -38,6 +41,30 @@ function strictQuery<T extends z.ZodType>(url: URL, schema: T): z.infer<T> | Res
 export function readApi(path: string[], url: URL): Response {
   const route = path.join('/');
   if (route === 'health') return success(HealthResponseSchema, { status: 'ok', phase: 'one', datasetVersion: catalog.datasetVersion });
+  if (route === 'corpus') {
+    const query = strictQuery(url, z.strictObject({
+      family: z.enum(['bass2', 'saffire', 'luci']).optional(),
+      material: z.string().max(120).optional(),
+      minO2: z.coerce.number().min(0).max(100).optional(),
+      maxO2: z.coerce.number().min(0).max(100).optional(),
+      q: z.string().max(200).optional(),
+      limit: z.coerce.number().int().min(1).max(200).optional(),
+      format: z.enum(['json', 'csv']).optional(),
+    }));
+    if (query instanceof Response) return query;
+    const { format, ...filters } = query;
+    const items = searchFullCorpus(filters);
+    if (format === 'csv') {
+      return new Response(corpusToCsv(items), {
+        headers: {
+          ...API_HEADERS,
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="astraflame-nasa-corpus.csv"',
+        },
+      });
+    }
+    return Response.json({ apiVersion: API_VERSION, data: { summary: CORPUS_SUMMARY, total: items.length, items } }, { headers: API_HEADERS });
+  }
   if (route === 'feature-status') return success(FeaturesResponseSchema, features);
   if (route === 'sources') return success(SourcesResponseSchema, catalog.sources);
   if (route === 'investigations') {
@@ -164,7 +191,49 @@ const postRoutes: Record<string, { schema: z.ZodType; handle: (input: never) => 
     try { validatePassport(r); }
     catch { return apiError(400, 'INVALID_REQUEST', 'Passport structure or citation lineage is invalid.'); }
     return success(PassportValidationResponseSchema, { valid: true, scope: 'structure-and-citation-lineage-only', certification: false });
-  } }
+  } },
+  'corpus/rank': {
+    schema: z.strictObject({
+      oxygenPct: z.number().min(0).max(100),
+      flowCmS: z.number().min(0).max(100),
+      pressureKpa: z.number().min(1).max(200),
+      gravity: z.enum(['microgravity', 'lunar', 'martian']).optional(),
+      material: z.string().max(120).optional(),
+      limit: z.number().int().min(1).max(20).optional(),
+    }),
+    handle: (r: { oxygenPct: number; flowCmS: number; pressureKpa: number; gravity?: 'microgravity' | 'lunar' | 'martian'; material?: string; limit?: number }) =>
+      Response.json({ apiVersion: API_VERSION, data: assessCorpusEvidence(r, r.limit ?? 5) }, { headers: API_HEADERS }),
+  },
+  predict: {
+    schema: z.strictObject({
+      material: z.string().min(1).max(120),
+      gravity: z.enum(['microgravity', 'lunar', 'martian', 'earth']),
+      o2: z.number().min(0).max(100),
+      kpa: z.number().min(1).max(200),
+      flow: z.number().min(0).max(100),
+    }),
+    handle: (q: { material: string; gravity: 'microgravity' | 'lunar' | 'martian' | 'earth'; o2: number; kpa: number; flow: number }) => {
+      const snap = deployedSnapshot(webExperiments);
+      const g = gate(snap, q);
+      const pred = predict(snap, q);
+      const labGrav = q.gravity === 'microgravity' ? 'orbit' : q.gravity === 'lunar' ? 'moon' : q.gravity === 'martian' ? 'mars' : 'earth';
+      const regime = classifyRegime({ gravity: labGrav, o2: q.o2, kpa: q.kpa, flow: q.flow, material: q.material });
+      return Response.json(
+        {
+          apiVersion: API_VERSION,
+          data: {
+            modelId: snap.modelId,
+            bootstraps: BOOTSTRAPS,
+            abstained: pred === null,
+            gate: g,
+            prediction: pred,
+            regime,
+          },
+        },
+        { headers: API_HEADERS }
+      );
+    },
+  },
 };
 
 export function createPostHandler(now: () => number = Date.now, limiter: RateLimiter = createMemoryLimiter(LIMITS, now)) {
