@@ -156,20 +156,25 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       rig.add(orbit);
 
       const satGroup = new THREE.Group();
-      const bodyGeo = track(new THREE.BoxGeometry(0.16, 0.1, 0.1));
-      const bodyMat = track(new THREE.MeshStandardMaterial({ color: 0xfffaf3, metalness: 0.78, roughness: 0.22 }));
+      const bodyGeo = track(new THREE.BoxGeometry(0.18, 0.1, 0.1));
+      const bodyMat = track(new THREE.MeshStandardMaterial({ color: 0xfffaf3, metalness: 0.8, roughness: 0.2 }));
       satGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
-      const panelGeo = track(new THREE.BoxGeometry(0.54, 0.02, 0.12));
-      const panelMat = track(new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.55, roughness: 0.28 }));
+      const beaconGeo = track(new THREE.SphereGeometry(0.032, 12, 12));
+      const beaconMat = track(new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+      const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+      beacon.position.y = 0.08;
+      satGroup.add(beacon);
+      const panelGeo = track(new THREE.BoxGeometry(0.62, 0.018, 0.14));
+      const panelMat = track(new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0e7490, emissiveIntensity: 0.35, metalness: 0.65, roughness: 0.22 }));
       satGroup.add(new THREE.Mesh(panelGeo, panelMat));
       satGroup.position.set(1.04, 0.22, 0);
       rig.add(satGroup);
       orbiter = satGroup;
     } else if (missionId === 'bass-assembly') {
-      const ductGeo = track(new THREE.BoxGeometry(1.58, 0.92, 0.92));
+      const ductGeo = track(new THREE.BoxGeometry(1.62, 0.92, 0.92));
       const ductEdges = track(new THREE.EdgesGeometry(ductGeo));
       const ductMat = track(
-        new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.8 }),
+        new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.82 }),
       );
       const duct = new THREE.LineSegments(ductEdges, ductMat);
       duct.position.y = 0.02;
@@ -189,11 +194,27 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       glass.position.y = 0.02;
       rig.add(glass);
 
+      // Dual side airlock ports
+      const portGeo = track(new THREE.TorusGeometry(0.2, 0.022, 10, 28));
+      const portMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.2 }));
+      [-0.81, 0.81].forEach((px) => {
+        const port = new THREE.Mesh(portGeo, portMat);
+        port.rotation.y = Math.PI / 2;
+        port.position.set(px, 0.02, 0);
+        rig.add(port);
+      });
+
       const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.26, 32));
       const nozMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.86, roughness: 0.2 }));
       const noz = new THREE.Mesh(nozGeo, nozMat);
       noz.position.y = -0.34;
       rig.add(noz);
+
+      const couponGeo = track(new THREE.BoxGeometry(0.24, 0.06, 0.24));
+      const couponMat = track(new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 }));
+      const coupon = new THREE.Mesh(couponGeo, couponMat);
+      coupon.position.y = -0.18;
+      rig.add(coupon);
 
       const alignGeo = track(new THREE.TorusGeometry(0.28, 0.028, 12, 36));
       const alignMat = track(new THREE.MeshBasicMaterial({ color: 0xf97316 }));
@@ -203,10 +224,12 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       rig.add(align);
       orbiter = align;
 
-      const fGeo = track(new THREE.CylinderGeometry(0.01, 0.01, 0.2, 6));
+      const fGeo = track(new THREE.CylinderGeometry(0.011, 0.011, 0.22, 6));
       fGeo.rotateZ(Math.PI / 2);
-      const fMat = track(new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.65 }));
-      flowMesh = new THREE.InstancedMesh(fGeo, fMat, 18);
+      const fMat = track(new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.72, depthWrite: false }));
+      flowMesh = new THREE.InstancedMesh(fGeo, fMat, 22);
+      flowMesh.frustumCulled = false;
+      flowMesh.renderOrder = 2;
       rig.add(flowMesh);
     } else if (missionId === 'flame-detective') {
       const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.22, 32));
@@ -298,21 +321,42 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
     });
     ro.observe(container);
 
+    let hoverX = 0;
+    let hoverY = 0;
+    let smoothHoverX = 0;
+    let smoothHoverY = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      hoverX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.65;
+      hoverY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.35;
+    };
+    const onPointerLeave = () => {
+      hoverX = 0;
+      hoverY = 0;
+    };
+    container.addEventListener('pointermove', onPointerMove);
+    container.addEventListener('pointerleave', onPointerLeave);
+
     let rafId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      rig.rotation.y = t * 0.36;
+      smoothHoverX = THREE.MathUtils.lerp(smoothHoverX, hoverX, 0.08);
+      smoothHoverY = THREE.MathUtils.lerp(smoothHoverY, hoverY, 0.08);
+      rig.rotation.y = t * 0.36 + smoothHoverX;
+      rig.rotation.x = smoothHoverY;
 
       flameMats.forEach((mat) => {
         mat.uniforms.uTime.value = t;
       });
 
       if (flowMesh) {
-        for (let i = 0; i < 18; i += 1) {
-          const x = ((i * 0.18 + t * 0.85) % 1.4) - 0.7;
+        for (let i = 0; i < 22; i += 1) {
+          const x = ((i * 0.16 + t * 0.85) % 1.44) - 0.72;
           dummy.position.set(x, -0.3 + (i % 5) * 0.16, -0.3 + (i % 3) * 0.3);
           dummy.updateMatrix();
           flowMesh.setMatrixAt(i, dummy.matrix);
@@ -340,6 +384,8 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('pointerleave', onPointerLeave);
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     };
