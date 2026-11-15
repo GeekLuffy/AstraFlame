@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import {
+  createFlameShaderMaterial,
+  createSoftGlowTexture,
+} from './flame-shader';
 
 type Props = {
   envName: string;
@@ -117,20 +121,30 @@ export function GloveboxThreeCanvas({
     stem.position.y = -0.45;
     rig.add(stem);
 
-    // 3. 3D Flame Core + Chemiluminescent Outer Shell (SphereGeometry)
-    const coreGeo = new THREE.SphereGeometry(0.28, 32, 24);
-    const coreMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    // 3. Smooth Volumetric GLSL Flame Core + Outer Plume
+    const glowTex = createSoftGlowTexture();
+    const discGeo = new THREE.PlaneGeometry(1.75, 1.75);
+    const discMat = new THREE.MeshBasicMaterial({
+      map: glowTex ?? undefined,
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const groundGlow = new THREE.Mesh(discGeo, discMat);
+    groundGlow.rotation.x = -Math.PI / 2;
+    groundGlow.position.y = -0.67;
+    rig.add(groundGlow);
+
+    const coreGeo = new THREE.SphereGeometry(0.32, 44, 32);
+    const coreMat = createFlameShaderMaterial(0.8);
     const flameCore = new THREE.Mesh(coreGeo, coreMat);
     flameCore.position.y = 0.08;
     rig.add(flameCore);
 
-    const outerGeo = new THREE.SphereGeometry(0.52, 32, 24);
-    const outerMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.48,
-      wireframe: false,
-    });
+    const outerGeo = new THREE.SphereGeometry(0.54, 48, 36);
+    const outerMat = createFlameShaderMaterial(3.1);
     const flameOuter = new THREE.Mesh(outerGeo, outerMat);
     flameOuter.position.y = 0.08;
     rig.add(flameOuter);
@@ -157,12 +171,15 @@ export function GloveboxThreeCanvas({
     }));
     rig.add(particles);
 
-    // Drag-to-orbit pointer state
+    // Drag-to-orbit pointer state with smooth damping
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let targetRotY = -0.38;
+    let targetRotX = 0.24;
     let rotY = -0.38;
     let rotX = 0.24;
+    let smoothG = 0;
 
     const onDown = (e: PointerEvent) => {
       dragging = true;
@@ -171,8 +188,8 @@ export function GloveboxThreeCanvas({
     };
     const onMove = (e: PointerEvent) => {
       if (!dragging) return;
-      rotY += (e.clientX - lastX) * 0.01;
-      rotX = Math.max(-0.7, Math.min(0.7, rotX + (e.clientY - lastY) * 0.01));
+      targetRotY += (e.clientX - lastX) * 0.01;
+      targetRotX = Math.max(-0.7, Math.min(0.7, targetRotX + (e.clientY - lastY) * 0.01));
       lastX = e.clientX;
       lastY = e.clientY;
     };
@@ -197,30 +214,42 @@ export function GloveboxThreeCanvas({
 
     let raf = 0;
     const clock = new THREE.Clock();
+    const cBlue = new THREE.Color(0x38bdf8);
+    const cAmber = new THREE.Color(0xf97316);
+
     const animate = () => {
       raf = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
       const s = stateRef.current;
 
       if (!dragging) {
-        rotY += 0.004;
+        targetRotY += 0.0032;
       }
+      rotY = THREE.MathUtils.lerp(rotY, targetRotY, 0.12);
+      rotX = THREE.MathUtils.lerp(rotX, targetRotX, 0.12);
       rig.rotation.y = rotY;
       rig.rotation.x = rotX;
 
-      const scaleBase = Math.min(1.3, Math.max(0.78, s.o2Pct / 22));
-      const pulse = 1 + Math.sin(t * 3.2) * 0.05;
-      if (s.gravity === 'microgravity') {
-        flameOuter.scale.set(scaleBase * pulse, scaleBase * pulse, scaleBase * pulse);
-        flameCore.scale.set(scaleBase * pulse, scaleBase * pulse, scaleBase * pulse);
-        outerMat.color.setHex(0x38bdf8);
-        flameLight.color.setHex(0x38bdf8);
-      } else {
-        flameOuter.scale.set(scaleBase * 1.15, scaleBase * 0.72 * pulse, scaleBase * 1.15);
-        flameCore.scale.set(scaleBase * 1.05, scaleBase * 0.78 * pulse, scaleBase * 1.05);
-        outerMat.color.setHex(0xf97316);
-        flameLight.color.setHex(0xf97316);
-      }
+      const targetG = s.gravity === 'microgravity' ? 0 : 0.17;
+      smoothG = THREE.MathUtils.lerp(smoothG, targetG, 0.08);
+      const blueFactor = smoothG < 0.08 ? 0.92 : 0.42;
+
+      const scaleBase = Math.min(1.25, Math.max(0.8, s.o2Pct / 22));
+      flameOuter.scale.set(scaleBase, scaleBase * (1 + smoothG * 0.65), scaleBase);
+      flameCore.scale.set(scaleBase, scaleBase * (1 + smoothG * 0.55), scaleBase);
+
+      [coreMat, outerMat].forEach((mat, idx) => {
+        mat.uniforms.uTime.value = t;
+        mat.uniforms.uGravity.value = smoothG;
+        mat.uniforms.uBlue.value = idx === 0 ? Math.min(1, blueFactor + 0.14) : blueFactor;
+        mat.uniforms.uBrightness.value = 0.85;
+        mat.uniforms.uLean.value = Math.min(0.45, s.flowCmS / 30);
+      });
+
+      const warmMix = 1 - blueFactor;
+      flameLight.color.copy(cBlue).lerp(cAmber, warmMix);
+      discMat.color.copy(flameLight.color);
+      discMat.opacity = 0.34 + warmMix * 0.14;
 
       cvWire.visible = s.cvOverlay;
       cvWire.scale.setScalar(scaleBase);
@@ -247,10 +276,15 @@ export function GloveboxThreeCanvas({
       window.removeEventListener('resize', onResize);
       boxGeo.dispose();
       boxEdges.dispose();
+      discGeo.dispose();
+      discMat.dispose();
       coreGeo.dispose();
+      coreMat.dispose();
       outerGeo.dispose();
+      outerMat.dispose();
       cvBoxGeo.dispose();
       pGeo.dispose();
+      glowTex?.dispose();
       renderer.dispose();
     };
   }, []);
