@@ -4210,6 +4210,121 @@ html, body { overflow-x: clip; }
   border-color: #fffaf3;
 }
 
+/* Space-to-Earth Impact (/impact) */
+.impact-page { display: grid; gap: 28px; }
+.impact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+@media (max-width: 920px) { .impact-grid { grid-template-columns: minmax(0, 1fr); } }
+.impact-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 2px solid #092e38;
+  background: #fffaf3;
+  box-shadow: 0 4px 0 #092e38;
+  transition: transform .18s var(--spring), box-shadow .18s ease;
+}
+.impact-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #092e38; }
+.impact-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.impact-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #0f525e;
+  color: #fffaf3;
+  font: 800 0.78rem var(--display);
+}
+.impact-tag {
+  font: 700 0.74rem var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0f525e;
+}
+.impact-card h2 { margin: 0; font: 800 1.25rem/1.2 var(--display); color: #092e38; }
+.impact-mech {
+  margin: 0;
+  font: 700 0.85rem/1.35 var(--body);
+  color: #0f766e;
+}
+.impact-desc { margin: 0; font: 400 0.94rem/1.55 var(--body); color: #24434d; }
+.impact-quote {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid #c2410c;
+  background: #f5efe4;
+  border-radius: 0 12px 12px 0;
+  font: 500 0.88rem/1.45 var(--body);
+  color: #092e38;
+}
+.impact-boundary {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 2px solid #092e38;
+  background: #eef7f7;
+}
+.impact-boundary h2 { margin: 0; font: 800 1.1rem/1.25 var(--display); color: #092e38; }
+.impact-boundary p { margin: 0; font: 400 0.94rem/1.55 var(--body); color: #24434d; max-width: 78ch; }
+.impact-boundary a { color: #0f525e; font-weight: 700; text-underline-offset: 3px; }
+
+/* Evidence Workstation Sub-Pages (.ev-hub-bar, .ev-inline-links, .page-hero.compact) */
+.page-hero.compact {
+  background: linear-gradient(145deg, #062129 0%, #0b3c49 62%, #105563 100%);
+  color: #fffaf3;
+  border-bottom: 2.5px solid #092e38;
+}
+.page-hero.compact .eyebrow { color: #7ee8df; }
+.page-hero.compact h1 { color: #fffaf3; }
+.page-hero.compact .lede { color: #dff2f1; }
+
+.ev-hub-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 28px;
+}
+@media (max-width: 960px) { .ev-hub-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ev-hub-bar { grid-template-columns: minmax(0, 1fr); } }
+
+.ev-hub-card {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 2px solid #092e38;
+  background: #fffaf3;
+  box-shadow: 0 4px 0 #092e38;
+  text-decoration: none;
+  color: #092e38;
+  transition: transform .16s var(--spring), box-shadow .16s ease, background .16s ease;
+}
+.ev-hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #092e38;
+  background: #eef7f7;
+}
+.ev-hub-tag {
+  font: 800 0.72rem var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0f766e;
+}
+.ev-hub-card b { font: 800 1.02rem/1.2 var(--display); color: #092e38; }
+.ev-hub-card span:last-child { font: 400 0.84rem/1.4 var(--body); color: #24434d; }
+
+.ev-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hw-card,
   .cs-col,
