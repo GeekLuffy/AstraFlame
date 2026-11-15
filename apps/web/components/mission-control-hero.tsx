@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { CORPUS_SUMMARY, NormalizedCorpusRecord } from '@astraflame/science';
 import type { Check, GravityChoice, ModelMaterial, Status } from '../lib/model-lab';
 import { AuraAvatar, type AuraState } from './aura-avatar';
+import { Hero3DPod } from './viz/hero-3d-pod';
 import { OrbitalChamber3DSvg } from './viz/orbital-chamber-3d-svg';
 import { OrbitalSkyBackdrop } from './viz/orbital-sky-backdrop';
 
@@ -150,8 +151,20 @@ export function MissionControlHero({ summary, matrix }: Props) {
               MICROGRAVITY COMBUSTION
             </h1>
             <p className="c-subtitle">
-              Evidence-grounded orbital &amp; lunar fire safety with honest physics abstention.
+              Evidence-grounded orbital &amp; lunar fire safety with real-time Flame CV, coupled ODE extinction physics, and honest Safety Gate abstention across BASS-II, Saffire &amp; LUCI.
             </p>
+
+            <div className="c-obj-strip" aria-label="Flame in Freefall challenge objectives">
+              <Link href="/vision" className="c-obj-pill">
+                <b>Obj 1</b> Flame CV &amp; Flicker
+              </Link>
+              <Link href="/model-lab" className="c-obj-pill">
+                <b>Obj 2</b> EA-A Safety Gate
+              </Link>
+              <Link href="/atlas" className="c-obj-pill">
+                <b>Obj 3</b> 78-Test Fusion
+              </Link>
+            </div>
 
             <div className="c-aura-stage">
               <div className="c-aura-bot">
@@ -230,8 +243,9 @@ export function MissionControlHero({ summary, matrix }: Props) {
             </div>
           </div>
 
-          {/* RIGHT: Two Crisp Concept C Visual Cards (3-Gravity Comparison + Atmosphere Safety Gate) */}
-          <div className="c-hero-right">
+          {/* RIGHT: Two Crisp Concept C Visual Cards + Live 3D Orbital Combustion Pod */}
+          <div className="c-hero-right-col">
+            <div className="c-hero-right">
             <div className="c-card c-grav-card">
               <h2>3-Gravity Flame Physics Comparison</h2>
               <button
@@ -345,6 +359,15 @@ export function MissionControlHero({ summary, matrix }: Props) {
                 </Link>
               </div>
             </div>
+            </div>
+
+            <Hero3DPod
+              gravity={gravity}
+              envName={activeCell.envName}
+              o2Pct={activeCell.o2}
+              ppO2Kpa={activeCell.ppO2Kpa}
+              gateStatus={activeCell.gateStatus}
+            />
           </div>
         </div>
       </section>
