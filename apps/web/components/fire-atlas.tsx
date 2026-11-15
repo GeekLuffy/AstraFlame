@@ -20,8 +20,8 @@ export function FireAtlas() {
     <section className="fa-stats" aria-label="Atlas at a glance">
       <div><b>{investigations.length}</b><span>NASA combustion investigations</span></div>
       {counts.map(({ p, n }) => <div key={p} data-p={p}><b>{n}</b><span>{PILLAR_LABEL[p]}</span></div>)}
-      <div><b>{facilities.length}</b><span>ISS facilities</span></div>
-      <div><b>1</b><span>record checked cell by cell (BASS-II B20)</span></div>
+      <div><b>{facilities.length}</b><span>ISS test facilities</span></div>
+      <div><b>B20</b><span>cell-by-cell primary audit</span></div>
     </section>
 
     <section className="fa-rank" aria-labelledby="fa-rank-h">

@@ -40,35 +40,35 @@ export function ModelLabClient({
   return (
     <div className="stack" style={{ gap: 24 }}>
       <section className="panel">
-        <p className="eyebrow">Physics Domain Safety Gate · Interactive Query</p>
+        <p className="eyebrow">Physics Domain Safety Gate · Test Live Boundaries</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '10px 0 16px' }}>
           <button
             type="button"
             className="btn btn-sm btn-quiet"
             onClick={() => applyPreset({ material: 'PMMA', gravity: 'microgravity', o2: 17.4, kpa: 99.3, flow: 5 })}
           >
-            Preset: B20 Calibrated (17.4% O₂)
+            In-Domain: B20 PMMA (17.4% O₂)
           </button>
           <button
             type="button"
             className="btn btn-sm btn-quiet"
             onClick={() => applyPreset({ material: 'SIBAL fabric', gravity: 'microgravity', o2: 19.0, kpa: 100.0, flow: 4 })}
           >
-            Preset: ISS SIBAL (19% O₂)
+            In-Domain: ISS SIBAL (19% O₂)
           </button>
           <button
             type="button"
             className="btn btn-sm btn-quiet"
             onClick={() => applyPreset({ material: 'PMMA', gravity: 'lunar', o2: 34.0, kpa: 56.5, flow: 3 })}
           >
-            Preset: Lunar EA-A (Abstain Test)
+            Abstain Test: Lunar EA-A (0.17 g)
           </button>
           <button
             type="button"
             className="btn btn-sm btn-quiet"
             onClick={() => applyPreset({ material: 'Nomex', gravity: 'martian', o2: 28.5, kpa: 66.2, flow: 5 })}
           >
-            Preset: Unseen Material (Abstain Test)
+            Abstain Test: Unseen Material
           </button>
         </div>
 
