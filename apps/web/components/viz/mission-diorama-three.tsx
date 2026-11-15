@@ -6,6 +6,7 @@ import {
   createFlameShaderMaterial,
   createSoftGlowTexture,
 } from './flame-shader';
+import { loadModel } from '../model-loader';
 
 export type MissionDioramaId =
   | 'station-arrival'
@@ -59,6 +60,23 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
 
     const rig = new THREE.Group();
     scene.add(rig);
+
+    let alive = true;
+    const mountCadModel = (url: string, targetWidth: number, baseY: number, onLoaded?: () => void) => {
+      void loadModel(url).then((model) => {
+        if (!alive || !model) return;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const s = targetWidth / Math.max(size.x, 0.001);
+        model.scale.setScalar(s);
+        model.position.set(-center.x * s, baseY - box.min.y * s, -center.z * s);
+        onLoaded?.();
+        rig.add(model);
+      });
+    };
 
     const disposables: Array<{ dispose: () => void }> = [];
     const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -231,6 +249,13 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       flowMesh.frustumCulled = false;
       flowMesh.renderOrder = 2;
       rig.add(flowMesh);
+
+      mountCadModel('/cad/bass2-duct.glb', 1.68, -0.52, () => {
+        duct.visible = false;
+        glass.visible = false;
+        noz.visible = false;
+        coupon.visible = false;
+      });
     } else if (missionId === 'flame-detective') {
       const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.22, 32));
       const nozMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.86, roughness: 0.2 }));
@@ -259,6 +284,12 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       rig.add(inner);
 
       flameMats.push(outerMat, innerMat);
+
+      mountCadModel('/cad/lunar-dome.glb', 1.65, -0.55, () => {
+        dome.visible = false;
+        ribs.visible = false;
+        regolith.visible = false;
+      });
     } else if (missionId === 'claim-trial') {
       const prismGeo = track(new THREE.OctahedronGeometry(0.42, 0));
       const prismMat = track(
@@ -344,6 +375,12 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       rig.add(inner);
 
       flameMats.push(outerMat, innerMat);
+
+      mountCadModel('/cad/lunar-dome.glb', 1.65, -0.55, () => {
+        dome.visible = false;
+        ribs.visible = false;
+        regolith.visible = false;
+      });
     }
 
     const ro = new ResizeObserver(() => {
@@ -417,6 +454,7 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
     animate();
 
     return () => {
+      alive = false;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       container.removeEventListener('pointermove', onPointerMove);
