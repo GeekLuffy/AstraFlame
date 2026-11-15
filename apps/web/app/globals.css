@@ -3051,3 +3051,22 @@ html, body { overflow-x: clip; }
   .mobile-nav { display: none; }
   .site-header .nav-link { padding: 0 9px; font-size: 0.84rem; }
 }
+
+/* ============================================================================
+ * Unobstructed Orbital Sky, ISS Satellite & Earth Horizon Clearance
+ * ========================================================================== */
+.mc-hero.c-hero {
+  min-height: 580px;
+  padding-block: 20px 185px;
+  align-items: start;
+}
+.c-hero-left { gap: 8px; }
+.c-title { font-size: clamp(2rem, 3.6vw, 3rem); }
+.c-aura-stage { margin-top: 2px; }
+@keyframes osky-drift {
+  0%, 100% { transform: translate(945px, 562px) rotate(10deg); }
+  50% { transform: translate(985px, 574px) rotate(14deg); }
+}
+@media (max-width: 720px) {
+  .mc-hero.c-hero { min-height: auto; padding-block: 20px 150px; }
+}

@@ -58,13 +58,13 @@ export function OrbitalSkyBackdrop() {
           strokeWidth="2.5"
           strokeDasharray="10 10"
         />
-        <rect x="674" y="514" width="92" height="24" rx="12" fill="#0b1636" />
+        <rect x="674" y="526" width="92" height="24" rx="12" fill="#13216b" stroke="#bae6fd" strokeWidth="1.5" />
         <text
           x="720"
-          y="530"
+          y="542"
           textAnchor="middle"
           fill="#e0f2fe"
-          fontSize="13"
+          fontSize="12.5"
           fontWeight="700"
           fontFamily="sans-serif"
           letterSpacing="0.03em"
@@ -73,7 +73,7 @@ export function OrbitalSkyBackdrop() {
         </text>
 
         {/* Stylized ISS Satellite gliding along the dashed orbit arc */}
-        <g className="osky-iss" transform="translate(955, 554) rotate(12)">
+        <g className="osky-iss" transform="translate(955, 566) rotate(12)">
           <rect x="-30" y="-3" width="60" height="6" rx="3" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1" />
           <rect x="-25" y="-16" width="7" height="32" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.2" />
           <rect x="-13" y="-16" width="7" height="32" rx="1.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.2" />
