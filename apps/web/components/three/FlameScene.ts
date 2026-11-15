@@ -1042,7 +1042,7 @@ export class FlameScene {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
     this.controls.dispose();
-    this.renderer.dispose();
+    this.scene.environment?.dispose();
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;
       m.geometry?.dispose();
@@ -1050,5 +1050,7 @@ export class FlameScene {
       if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
       else mat?.dispose();
     });
+    this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
 }
