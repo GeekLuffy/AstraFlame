@@ -116,6 +116,24 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
     SEQ.slice(0, -1).forEach((p, i) => timers.current.push(window.setTimeout(() => setPhase(p), i * SEQ_MS)));
     timers.current.push(window.setTimeout(finish, (SEQ.length - 1) * SEQ_MS));
   };
+  const runPreset = (id: string) => {
+    const p = PRESETS.find((x) => x.id === id);
+    if (!p) return;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    const nextCfg = p.cfg;
+    const nextAssess = assess(nextCfg, evidenceRecords, findings);
+    setCfg(nextCfg);
+    setShown({
+      visual: nextAssess.visual,
+      group: nextAssess.observed?.group ?? null,
+      blowoff: !!nextAssess.direct[0]! && /blow/i.test(nextAssess.direct[0]!.outcomeLabel),
+    });
+    setPhase("result");
+    setPulse((x) => x + 1);
+    setRuns((rs) => [...rs, recordRun((rs[rs.length - 1]?.n ?? 0) + 1, nextCfg, nextAssess)]);
+  };
+
   const reset = () => { timers.current.forEach(clearTimeout); loadCfg(PRESETS[2]!.cfg); };
   const pin = (id: string) => setPins((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id].slice(-4)));
   const pinned = runs.filter((r) => pins.includes(r.id));
@@ -412,6 +430,18 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
             <div><dt>Material</dt><dd>{sci ? cfg.material : MATERIALS.find((m) => m.id === cfg.material)?.explorer}</dd></div>
           </dl>
           <p className={styles.tag} data-visual={phase === "result" ? shown?.visual : "idle"}>{stateTag}</p>
+        </div>
+        <div className={styles.quickDemos} role="group" aria-label="1-click judge demos">
+          <span>Quick Run:</span>
+          <button type="button" onClick={() => runPreset("bass")} aria-pressed={phase === "result" && cfg.gravity === "orbit" && cfg.o2 === 16.5}>
+            ● ISS B16 (NASA Match)
+          </button>
+          <button type="button" onClick={() => runPreset("earth")} aria-pressed={phase === "result" && cfg.gravity === "earth"}>
+            ◐ Earth 1 g (Buoyant)
+          </button>
+          <button type="button" onClick={() => runPreset("moon")} aria-pressed={phase === "result" && cfg.gravity === "moon"}>
+            ○ Lunar 34% O₂ (Safety Gate)
+          </button>
         </div>
         <div className={styles.stage}>
           <Chamber3D cfg={cfg} phase={phase} shown={shown} />

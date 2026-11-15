@@ -23,6 +23,7 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
   const [gl, setGl] = useState<boolean | null>(null);
   const [focus, setFocus] = useState(true);
   const [thermal, setThermal] = useState(false);
+  const [labels, setLabels] = useState(false);
   const [late, setLate] = useState(false);
   // Reduced motion: follows the visitor's system setting (the original used the Ember guide's "gentle motion" flag).
   const [gentle, setGentle] = useState(false);
@@ -38,6 +39,7 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
     outcome: outcomeFor(cfg, phase, shown, late), unknown: phase === "result" && shown?.visual === "unknown",
     igniter: phase === "ignition" || phase === "analyzing" || (phase === "result" && shown?.group === "not_ignited" && !late) ? 1 : 0,
     focus: true,
+    labels,
     thermal,
     ...(focus ? { zoom: "flame" as const } : {}),
   };
@@ -85,6 +87,7 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
         <button type="button" aria-pressed={focus} onClick={() => setFocus(true)}>Close-up</button>
         <button type="button" aria-pressed={!focus} onClick={() => setFocus(false)}>Full rig</button>
         <button type="button" aria-pressed={thermal} onClick={() => setThermal((v) => !v)}>IR Thermal</button>
+        <button type="button" aria-pressed={labels} onClick={() => { setLabels((v) => !v); if (!labels) setFocus(false); }}>Part Labels</button>
         <span>Drag to orbit</span>
       </div>
     </div>
