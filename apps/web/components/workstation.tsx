@@ -54,37 +54,37 @@ export function Workstation({ sources, claims, coverage }: { sources: SourceRef[
   };
   const firstClaim = Object.values(claims)[0];
   const examples = [
-    { label: 'What does airflow change? (PMMA)', question: 'What does airflow change?', values: { material: 'PMMA' } },
-    ...(firstClaim ? [{ label: 'The recorded B20 observation at 17.4 vol%', question: firstClaim, values: { oxygenPct: '17.4' } }] : []),
-    ...(firstClaim ? [{ label: 'Would B20 transfer to a Moon habitat?', question: firstClaim, values: { material: 'PMMA', oxygenPct: '26', pressureKpa: '55', gravity: 'lunar' }, environment: 'moon' as Environment }] : []),
-    { label: 'Is a lunar habitat fire-safe? (should abstain)', question: 'Can this certify a lunar habitat as fire safe?', values: {}, environment: 'moon' as Environment }
+    { label: 'Airflow Effect (PMMA)', question: 'What does airflow change?', values: { material: 'PMMA' } },
+    ...(firstClaim ? [{ label: 'B20 Burnout (17.4% O₂)', question: firstClaim, values: { oxygenPct: '17.4' } }] : []),
+    ...(firstClaim ? [{ label: 'Moon Habitat Transfer (0.17 g)', question: firstClaim, values: { material: 'PMMA', oxygenPct: '26', pressureKpa: '55', gravity: 'lunar' }, environment: 'moon' as Environment }] : []),
+    { label: 'Safety Gate Abstention (Moon)', question: 'Can this certify a lunar habitat as fire safe?', values: {}, environment: 'moon' as Environment }
   ];
   return <div className="ws">
     <form className="panel ws-composer" onSubmit={submit} aria-label="Evidence question">
       <div className="field">
         <label htmlFor="ws-question">Research question</label>
-        <textarea id="ws-question" name="question" required maxLength={4000} defaultValue={preset?.question} key={preset?.question ?? ''} placeholder="What does airflow change?" />
+        <textarea id="ws-question" name="question" required maxLength={4000} defaultValue={preset?.question} key={preset?.question ?? ''} placeholder="Ask about airflow, oxygen, or lunar transferability…" />
       </div>
-      <button className="btn btn-primary" type="submit" style={{ width: '100%' }}>{state.status === 'loading' ? 'Trace again (replaces pending)' : 'Trace the evidence'}</button>
-      <p className="meta" style={{ margin: '12px 0 0' }}>Try an example:</p>
+      <button className="btn btn-primary" type="submit" style={{ width: '100%' }}>{state.status === 'loading' ? 'Tracing NASA records…' : 'Trace NASA Evidence →'}</button>
+      <p className="meta" style={{ margin: '12px 0 0' }}>Quick-test scenarios:</p>
       <ul className="suggest">{examples.map((ex) => <li key={ex.label}><button type="button" onClick={() => { setPreset(ex); void run(ex.question, Object.fromEntries(Object.entries(ex.values).map(([k, v]) => [k, k === 'material' || k === 'gravity' || k === 'geometry' ? v : Number(v)])), 'environment' in ex ? ex.environment : 'custom'); }}>{ex.label}</button></li>)}</ul>
       <details className="ws-conditions" ref={conditions}>
-        <summary>Target conditions <span>(optional)</span></summary>
+        <summary>Target conditions <span>(optional filter)</span></summary>
         <div className="field"><label htmlFor="ws-environment">Scenario environment</label>
           <select id="ws-environment" name="environment" defaultValue={preset?.environment ?? 'custom'} key={preset?.environment ?? 'custom'}>{ENVIRONMENTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-          <small>Labels your scenario. AstraFlame inserts no hidden Moon or Mars values; enter the conditions you want compared.</small></div>
+          <small>Labels your scenario without inventing missing Moon or Mars measurements.</small></div>
         <ConditionFields prefix="ws" values={preset?.values} />
-        <button className="btn btn-quiet btn-sm" type="submit">Trace with these conditions</button>
+        <button className="btn btn-quiet btn-sm" type="submit">Run with conditions →</button>
       </details>
     </form>
     <section className="ws-result" aria-labelledby="ws-results" aria-busy={state.status === 'loading'} aria-live="polite">
       <h2 id="ws-results" className="sr-only">Evidence chain</h2>
       {state.status === 'idle' && <div className="panel answer-placeholder">
-        <p className="eyebrow">Your traced result appears here</p>
+        <p className="eyebrow">3-Stage Verification Output</p>
         <ol className="loom-steps">
-          <li><b>Support first.</b> Only an exact cited observation can support an outcome; a matching condition is not proof.</li>
-          <li><b>Conditions.</b> Which of your targets the record matches, differs on, or does not record.</li>
-          <li><b>Limits.</b> Every result carries the record&apos;s canonical limitations and its NASA page.</li>
+          <li><b>1. Support First.</b> Only an exact cited observation supports an outcome — matching conditions alone never prove safety.</li>
+          <li><b>2. Condition Audit.</b> See which target conditions match, differ, or were never recorded by NASA.</li>
+          <li><b>3. Source &amp; Limits.</b> Every result carries canonical caveats and its exact NASA report page.</li>
         </ol>
         <CoverageNote coverage={coverage} />
       </div>}

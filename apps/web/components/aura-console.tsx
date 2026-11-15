@@ -26,9 +26,9 @@ const abstentionTitles: Record<string, string> = {
 const categoryOrder = ['direct-observation', 'supported-derivation', 'scientific-interpretation', 'analogous-or-mechanistic', 'unknown-or-gap'];
 // Deterministic prompts supported by the catalog guide, grouped by what each demonstrates.
 const suggestions: [string, string[]][] = [
-  ['What was observed?', ['What does B20 establish about airflow?']],
-  ['What is not known?', ['What is the flame temperature in B20?']],
-  ['Where AURA stops', ['What happened in B19?', 'Can this certify a lunar habitat?']]
+  ['Direct Observation', ['What does B20 establish about airflow?']],
+  ['Unrecorded Parameter', ['What is the flame temperature in B20?']],
+  ['Honest Abstention', ['What happened in B19?', 'Can this certify a lunar habitat?']]
 ];
 const auraStatus: Record<AuraState, string> = {
   idle: 'Ready', searching: 'Checking the admitted catalog…', cited: 'Found cited statements',
@@ -78,7 +78,7 @@ export function AuraConsole({ sources }: { sources: SourceRef[] }) {
     <div>
       <div className="pix-panel" data-testid="aura-panel">
         <AuraStage state={auraState} />
-        <div><strong>AURA</strong><p>Fixed-template catalog guide · no AI model</p>
+        <div><strong>AURA</strong><p>Citation-Grounded Research Guide · Zero Hallucination</p>
           <p className="pix-status" aria-hidden="true">{auraStatus[auraState]}</p></div>
       </div>
       <form ref={form} onSubmit={submit} aria-label="Ask AURA">
@@ -106,8 +106,8 @@ export function AuraConsole({ sources }: { sources: SourceRef[] }) {
     </div>
     <section aria-labelledby="aura-answer-title" aria-live="polite" aria-busy={state.status === 'loading'}>
       <h2 id="aura-answer-title" className="sr-only">AURA response</h2>
-      {state.status === 'idle' && <div className="panel answer-placeholder"><p className="eyebrow">Your answer appears here</p>
-        <p>Each statement is labelled as a direct observation, supported derivation, interpretation, analogy or gap, and carries its source page. If the catalog cannot support an answer, AURA says so and explains why. That is a correct result, not a failure.</p></div>}
+      {state.status === 'idle' && <div className="panel answer-placeholder"><p className="eyebrow">Citation-Backed Output</p>
+        <p>Every returned statement is labeled as a direct observation, derivation, interpretation, analogy, or gap — with its exact NASA page. When evidence is missing, AURA abstains cleanly rather than guessing.</p></div>}
       {state.status !== 'idle' && <dl className="facts request-echo" data-testid="aura-request">
         <div><dt>{state.status === 'loading' ? 'Checking' : 'You asked'}</dt><dd>“{echo(state.request.question)}”</dd></div>
         <div><dt>Target conditions</dt><dd data-testid="aura-request-conditions">{describeConditions(state.request.targetConditions)}</dd></div>
