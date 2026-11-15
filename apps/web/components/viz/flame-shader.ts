@@ -11,7 +11,6 @@ const FLAME_VERTEX_SHADER = /* glsl */ `
   varying vec3 vLocalPos;
   varying float vHeightNorm;
 
-  // Lightweight 3D hash noise for organic flame flicker
   float hash(vec3 p) {
     p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
     p *= 17.0;
@@ -31,8 +30,18 @@ const FLAME_VERTEX_SHADER = /* glsl */ `
     );
   }
 
+  float fbm(vec3 p) {
+    float v = 0.0;
+    float a = 0.55;
+    for (int i = 0; i < 3; i++) {
+      v += a * noise(p);
+      p = p * 2.03 + vec3(1.7, 9.2, 4.3);
+      a *= 0.48;
+    }
+    return v;
+  }
+
   void main() {
-    // Base sphere is centered at 0 with radius 1; remap y from [-1, 1] -> [0, 1]
     float h = clamp(position.y * 0.5 + 0.5, 0.0, 1.0);
     vHeightNorm = h;
 
@@ -40,18 +49,18 @@ const FLAME_VERTEX_SHADER = /* glsl */ `
 
     // Smooth teardrop pinch as gravity increases (0g = sphere, 1g = tapered plume)
     float buoyancy = clamp(uGravity, 0.0, 1.0);
-    float taper = mix(1.0, mix(1.18, 0.22, pow(h, 1.15)), buoyancy);
+    float taper = mix(1.0, mix(1.16, 0.18, pow(h, 1.12)), buoyancy);
     pos.xz *= taper;
 
-    // Organic upward-traveling turbulence (stronger near tip and with gravity)
-    float turbAmp = mix(0.035, 0.14, buoyancy) * smoothstep(0.08, 0.9, h);
-    float n1 = noise(vec3(pos.x * 2.4, pos.y * 2.2 - uTime * 3.4 + uSeed, pos.z * 2.4));
-    float n2 = noise(vec3(pos.x * 4.5 + 3.1, pos.y * 3.8 - uTime * 5.2 + uSeed, pos.z * 4.5));
-    float disp = (n1 * 0.65 + n2 * 0.35 - 0.5) * 2.0;
+    // 3-octave FBM upward-traveling flame turbulence
+    float turbAmp = mix(0.032, 0.14, buoyancy) * smoothstep(0.06, 0.92, h);
+    vec3 samplePos = vec3(pos.x * 2.2, pos.y * 2.0 - uTime * 3.1 + uSeed, pos.z * 2.2);
+    float n1 = fbm(samplePos) - 0.5;
+    float n2 = fbm(samplePos + vec3(4.1, -uTime * 1.4, 2.7)) - 0.5;
 
-    pos.x += disp * turbAmp + uLean * pow(h, 1.35) * 0.65;
-    pos.z += (n2 - 0.5) * turbAmp * 0.85;
-    pos.y += (n1 - 0.5) * turbAmp * 0.55;
+    pos.x += n1 * 2.0 * turbAmp + uLean * pow(h, 1.35) * 0.65;
+    pos.z += n2 * 1.8 * turbAmp;
+    pos.y += n1 * 0.9 * turbAmp;
 
     vLocalPos = pos;
 
@@ -94,38 +103,37 @@ const FLAME_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     float ndotv = clamp(abs(dot(normalize(vNormalDir), normalize(vViewDir))), 0.0, 1.0);
 
-    // Soft feathered silhouette: bright core, zero hard outer edge
-    float softEdge = pow(ndotv, 1.55);
-    float verticalFade = smoothstep(0.0, 0.14, vHeightNorm) * (1.0 - smoothstep(0.62, 1.0, vHeightNorm));
+    // Ultra-soft volumetric silhouette with zero hard outer rim
+    float softEdge = pow(ndotv, 1.85);
+    float verticalFade = smoothstep(0.0, 0.16, vHeightNorm) * (1.0 - smoothstep(0.58, 1.0, vHeightNorm));
 
-    // Animated internal plasma wisps
-    float wisp = noise2(vec2(vLocalPos.x * 3.8 + uSeed, vHeightNorm * 4.5 - uTime * 2.8));
-    float wisp2 = noise2(vec2(vLocalPos.z * 5.2 - uSeed, vHeightNorm * 7.0 - uTime * 4.1));
-    float plasma = 0.72 + 0.36 * (wisp * 0.65 + wisp2 * 0.35);
+    // Smooth dual-layer plasma wisps
+    float wisp1 = noise2(vec2(vLocalPos.x * 3.6 + uSeed, vHeightNorm * 4.4 - uTime * 2.6));
+    float wisp2 = noise2(vec2(vLocalPos.z * 5.4 - uSeed, vHeightNorm * 6.8 - uTime * 3.9));
+    float plasma = 0.7 + 0.38 * (wisp1 * 0.62 + wisp2 * 0.38);
 
     // Temperature palette: Blue diffusion (0g) <-> Sooty golden-orange (1g)
-    vec3 blueInner = vec3(0.76, 0.96, 1.0);
-    vec3 blueMid   = vec3(0.16, 0.76, 0.98);
-    vec3 blueOuter = vec3(0.06, 0.56, 0.62);
+    vec3 blueInner = vec3(0.82, 0.97, 1.0);
+    vec3 blueMid   = vec3(0.18, 0.78, 0.99);
+    vec3 blueOuter = vec3(0.06, 0.58, 0.64);
 
-    vec3 warmInner = vec3(1.0, 0.97, 0.82);
-    vec3 warmMid   = vec3(1.0, 0.58, 0.14);
-    vec3 warmOuter = vec3(0.88, 0.24, 0.06);
+    vec3 warmInner = vec3(1.0, 0.98, 0.85);
+    vec3 warmMid   = vec3(1.0, 0.56, 0.12);
+    vec3 warmOuter = vec3(0.86, 0.22, 0.05);
 
     float warmMix = clamp(1.0 - uBlue, 0.0, 1.0);
     vec3 cInner = mix(blueInner, warmInner, warmMix);
     vec3 cMid   = mix(blueMid, warmMid, warmMix);
     vec3 cOuter = mix(blueOuter, warmOuter, warmMix);
 
-    // Core-to-sheath gradient
-    float coreFactor = pow(ndotv, 2.8) * (1.0 - smoothstep(0.2, 0.78, vHeightNorm));
-    vec3 color = mix(cOuter, cMid, smoothstep(0.08, 0.58, ndotv));
-    color = mix(color, cInner, clamp(coreFactor * 1.25, 0.0, 1.0));
+    float coreFactor = pow(ndotv, 3.0) * (1.0 - smoothstep(0.18, 0.76, vHeightNorm));
+    vec3 color = mix(cOuter, cMid, smoothstep(0.08, 0.62, ndotv));
+    color = mix(color, cInner, clamp(coreFactor * 1.3, 0.0, 1.0));
 
-    float alpha = softEdge * verticalFade * plasma * (0.55 + uBrightness * 0.55) * mix(0.82, 1.08, uActive);
-    alpha = clamp(alpha, 0.0, 0.95);
+    float alpha = softEdge * verticalFade * plasma * (0.54 + uBrightness * 0.52) * mix(0.82, 1.08, uActive);
+    alpha = clamp(alpha, 0.0, 0.94);
 
-    gl_FragColor = vec4(color * (1.05 + coreFactor * 0.45), alpha);
+    gl_FragColor = vec4(color * (1.08 + coreFactor * 0.48), alpha);
   }
 `;
 
@@ -167,8 +175,8 @@ export function createSoftGlowTexture(): THREE.CanvasTexture | null {
     size / 2,
   );
   grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.25, 'rgba(255, 255, 255, 0.65)');
-  grad.addColorStop(0.6, 'rgba(255, 255, 255, 0.16)');
+  grad.addColorStop(0.22, 'rgba(255, 255, 255, 0.68)');
+  grad.addColorStop(0.58, 'rgba(255, 255, 255, 0.14)');
   grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
