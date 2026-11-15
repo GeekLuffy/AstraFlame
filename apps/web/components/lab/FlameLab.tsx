@@ -371,7 +371,7 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
   return (
     <div className={styles.lab} data-mode={mode} data-flame-lab>
       <header className={styles.top}>
-        <p className={styles.brand}>AstraFlame Flame Lab</p>
+        <p className={styles.brand}>AstraFlame 3D Flame Lab</p>
         <div role="radiogroup" aria-label="Presentation" className={styles.modes}>
           {(["explorer", "scientist"] as Mode[]).map((m) => <button type="button" role="radio" aria-checked={mode === m} key={m} onClick={() => setMode(m)}>{m === "explorer" ? "Explorer" : "Scientist"}</button>)}
         </div>
