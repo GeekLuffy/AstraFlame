@@ -11,6 +11,7 @@ import {
   createFlameShaderMaterial,
   createSoftGlowTexture,
 } from './flame-shader';
+import { loadModel } from '../model-loader';
 
 export type CompareScenarioViz = {
   gravity: GravityRegimeId;
@@ -179,6 +180,24 @@ export function CompareDualThree({ a, b, diffCount, diffSummary }: Props) {
     const bayA = buildBay(-1.45, 0x14b8a6, 0.5);
     const bayB = buildBay(1.45, 0xf97316, 4.1);
 
+    let alive = true;
+    const attachCadBay = (url: string, xPos: number, targetWidth: number) => {
+      void loadModel(url).then((model) => {
+        if (!alive || !model) return;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const s = targetWidth / Math.max(size.x, 0.001);
+        model.scale.setScalar(s);
+        model.position.set(xPos - center.x * s, -0.58 - box.min.y * s, -center.z * s);
+        rig.add(model);
+      });
+    };
+    attachCadBay('/cad/bass2-duct.glb', -1.45, 2.15);
+    attachCadBay('/cad/saffire-duct.glb', 1.45, 2.25);
+
     // Airflow streamlines for left (A) and right (B) bays
     const flowCount = 44;
     const flowGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.24, 6);
@@ -317,6 +336,7 @@ export function CompareDualThree({ a, b, diffCount, diffSummary }: Props) {
     animate();
 
     return () => {
+      alive = false;
       cancelAnimationFrame(rafId);
       ro.disconnect();
       domEl.removeEventListener('pointerdown', onPointerDown);
