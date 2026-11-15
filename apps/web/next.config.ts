@@ -15,7 +15,7 @@ const config: NextConfig = {
     ];
     return [
       // Pages: unchanged P0 policy. `next dev` alone also needs eval for its module loader; production builds never get it. (inline allowed for Next hydration until a nonce CSP is agreed with the UI owner).
-      { source: '/((?!api/).*)', headers: [...common, { key: 'Content-Security-Policy', value: `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'` }] },
+      { source: '/((?!api/).*)', headers: [...common, { key: 'Content-Security-Policy', value: `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'` }] },
       // API: JSON data only, nothing to render or execute.
       { source: '/api/:path*', headers: [...common, { key: 'Content-Security-Policy', value: "default-src 'none'; frame-ancestors 'none'" }, { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' }] }
     ];

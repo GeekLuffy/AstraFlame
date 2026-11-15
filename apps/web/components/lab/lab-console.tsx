@@ -45,7 +45,7 @@ export function LabConsole({ b20 }: { b20: B20Facts }) {
   };
   const download = () => {
     const url = URL.createObjectURL(new Blob([toCsv(runs)], { type: 'text/csv' }));
-    const a = document.createElement('a'); a.href = url; a.download = 'microfire-flame-lab-notebook.csv'; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href = url; a.download = 'astraflame-flame-lab-notebook.csv'; a.click(); URL.revokeObjectURL(url);
   };
   const say = PROTOCOL.find((p) => p.id === phase)!.say;
   const toyShape = shapeOf(s), done = phase === 'record';
