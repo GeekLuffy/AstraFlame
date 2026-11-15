@@ -3070,3 +3070,23 @@ html, body { overflow-x: clip; }
 @media (max-width: 720px) {
   .mc-hero.c-hero { min-height: auto; padding-block: 20px 150px; }
 }
+
+/* ============================================================================
+ * 1080p Display Framing (1920x1080 @ 100% & 150% DPI Scaling)
+ * ========================================================================== */
+@media (min-width: 1520px) {
+  :root { --max: 1480px; }
+  .mc-hero.c-hero {
+    min-height: clamp(640px, calc(100svh - 76px), 780px);
+    padding-block: 36px 210px;
+  }
+  .c-hero-grid { gap: 36px; }
+  .discover-workbench-grid,
+  .hw-grid { gap: 26px; }
+}
+@media (max-height: 760px) and (min-width: 1021px) {
+  .mc-hero.c-hero {
+    min-height: 540px;
+    padding-block: 16px 168px;
+  }
+}

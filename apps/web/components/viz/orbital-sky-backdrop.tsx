@@ -36,7 +36,7 @@ export function OrbitalSkyBackdrop() {
 
         {/* Geometric 4-point editorial stars */}
         <g className="osky-stars" fill="#e0f2fe">
-          <path d="M96 64 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4z" opacity="0.92" />
+          <path d="M44 132 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4z" opacity="0.88" />
           <path d="M360 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" opacity="0.65" />
           <path d="M720 46 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.82" fill="#fde68a" />
           <path d="M1110 38 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" opacity="0.88" />
