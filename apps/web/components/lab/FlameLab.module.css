@@ -1778,6 +1778,19 @@
   color: #ccfbf1;
 }
 
+.top > button,
+.top .exit {
+  color: #fffaf3;
+  background: #0f4453;
+  border-color: rgba(20, 184, 166, 0.55);
+}
+
+.top > button:hover,
+.top .exit:hover {
+  background: #14576a;
+  color: #ffffff;
+}
+
 .left,
 .right {
   background: #f2f8f8;
@@ -1806,7 +1819,7 @@
 .stage {
   position: relative;
   inset: auto;
-  min-height: clamp(380px, 50vh, 500px);
+  min-height: clamp(440px, 56vh, 580px);
   border-radius: 18px;
   border: 2.5px solid #092e38;
   box-shadow: 6px 6px 0 #092e38;
@@ -1900,9 +1913,38 @@
 }
 
 .presets button[aria-pressed="true"] small,
+.presets button[aria-pressed="true"] b,
 .seg4 label:has(input:checked) small,
-.materials label:has(input:checked) small {
-  color: #ccfbf1;
+.seg4 label:has(input:checked) b,
+.materials label:has(input:checked) small,
+.materials label:has(input:checked) b {
+  color: #ffffff;
+}
+
+.presets b,
+.seg4 b {
+  color: #092e38;
+}
+
+.presets small,
+.seg4 small,
+.materials small {
+  color: #3f5860;
+}
+
+.field output {
+  background: #0f525e;
+  color: #ffffff;
+  border: 1.5px solid #092e38;
+}
+
+.distHead {
+  color: #0f525e;
+  font-weight: 700;
+}
+
+.why > p:first-child {
+  color: #092e38;
 }
 
 .actions {

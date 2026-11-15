@@ -79,11 +79,12 @@ export function TelemetryStrip({
         display: "grid",
         gridTemplateColumns: "minmax(220px, 1.3fr) repeat(3, minmax(120px, 1fr))",
         gap: 12,
-        padding: "12px 16px",
-        borderTop: "2px solid rgba(20, 184, 166, 0.3)",
+        padding: "14px 18px",
+        borderRadius: 16,
+        border: "2px solid #092e38",
         background:
           "radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.16), transparent 55%), radial-gradient(circle at 88% 100%, rgba(249, 115, 22, 0.14), transparent 50%), linear-gradient(180deg, rgba(9, 46, 56, 0.96), rgba(5, 25, 33, 0.99))",
-        boxShadow: "inset 0 1px 0 rgba(20, 184, 166, 0.15)",
+        boxShadow: "4px 4px 0 #092e38",
         alignItems: "center",
       }}
     >
@@ -104,17 +105,17 @@ export function TelemetryStrip({
           >
             {regime.label}
           </span>
-          <span style={{ fontSize: 11, color: "var(--faint)" }}>
+          <span style={{ fontSize: 11, color: "#94a3b8" }}>
             Qualitative regime · {diffPct}% diffusion / {100 - diffPct}% buoyancy
           </span>
         </div>
-        <p style={{ margin: 0, fontSize: 12, color: "var(--muted)", lineHeight: 1.35 }}>
+        <p style={{ margin: 0, fontSize: 12, color: "#e2e8f0", lineHeight: 1.35 }}>
           {regime.mechanism}
         </p>
       </div>
 
-      <div style={{ display: "grid", gap: 2, borderLeft: "1px solid var(--lab-line)", paddingLeft: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--faint)" }}>
+      <div style={{ display: "grid", gap: 2, borderLeft: "1px solid rgba(20, 184, 166, 0.28)", paddingLeft: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#cbd5e1" }}>
           <span>Thermocouple</span>
           <strong style={{ color: "#f97316", fontVariantNumeric: "tabular-nums" }}>{curTemp} K</strong>
         </div>
@@ -130,8 +131,8 @@ export function TelemetryStrip({
         </svg>
       </div>
 
-      <div style={{ display: "grid", gap: 2, borderLeft: "1px solid var(--lab-line)", paddingLeft: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--faint)" }}>
+      <div style={{ display: "grid", gap: 2, borderLeft: "1px solid rgba(20, 184, 166, 0.28)", paddingLeft: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#cbd5e1" }}>
           <span>Radiometer</span>
           <strong style={{ color: "#e11d48", fontVariantNumeric: "tabular-nums" }}>{curFlux} kW/m²</strong>
         </div>
@@ -147,8 +148,8 @@ export function TelemetryStrip({
         </svg>
       </div>
 
-      <div style={{ display: "grid", gap: 2, borderLeft: "1px solid var(--lab-line)", paddingLeft: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--faint)" }}>
+      <div style={{ display: "grid", gap: 2, borderLeft: "1px solid rgba(20, 184, 166, 0.28)", paddingLeft: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#cbd5e1" }}>
           <span>Local O₂</span>
           <strong style={{ color: "#14b8a6", fontVariantNumeric: "tabular-nums" }}>{curO2}%</strong>
         </div>
