@@ -261,6 +261,8 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let targetRotY = -0.26;
+    let targetRotX = 0.14;
     let rotY = -0.26;
     let rotX = 0.14;
 
@@ -271,8 +273,8 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!dragging) return;
-      rotY += (e.clientX - lastX) * 0.008;
-      rotX = Math.max(-0.45, Math.min(0.55, rotX + (e.clientY - lastY) * 0.006));
+      targetRotY += (e.clientX - lastX) * 0.008;
+      targetRotX = Math.max(-0.45, Math.min(0.55, targetRotX + (e.clientY - lastY) * 0.006));
       lastX = e.clientX;
       lastY = e.clientY;
     };
@@ -297,6 +299,11 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
 
     let rafId = 0;
     const clock = new THREE.Clock();
+    let sG = paramsRef.current.g;
+    let sW = paramsRef.current.width;
+    let sL = paramsRef.current.lean;
+    let sB = paramsRef.current.blue;
+    let sBr = paramsRef.current.brightness;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
@@ -304,36 +311,44 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
       const p = paramsRef.current;
 
       if (!dragging) {
-        rotY += 0.0024;
+        targetRotY += 0.0022;
       }
+      rotY = THREE.MathUtils.lerp(rotY, targetRotY, 0.1);
+      rotX = THREE.MathUtils.lerp(rotX, targetRotX, 0.1);
       rig.rotation.y = rotY;
       rig.rotation.x = rotX;
 
+      sG = THREE.MathUtils.lerp(sG, p.g, 0.08);
+      sW = THREE.MathUtils.lerp(sW, p.width, 0.08);
+      sL = THREE.MathUtils.lerp(sL, p.lean, 0.08);
+      sB = THREE.MathUtils.lerp(sB, p.blue, 0.08);
+      sBr = THREE.MathUtils.lerp(sBr, p.brightness, 0.08);
+
       flameAnchor.scale.set(
-        p.width * 0.96,
-        p.width * (0.9 + p.g * 1.15),
-        p.width * 0.96,
+        sW * 0.96,
+        sW * (0.9 + sG * 1.15),
+        sW * 0.96,
       );
-      flameAnchor.rotation.z = -p.lean * 0.32;
-      flameAnchor.position.x = p.lean * 0.14;
+      flameAnchor.rotation.z = -sL * 0.32;
+      flameAnchor.position.x = sL * 0.14;
 
       outerMat.uniforms.uTime.value = t;
-      outerMat.uniforms.uGravity.value = p.g;
-      outerMat.uniforms.uBlue.value = p.blue;
-      outerMat.uniforms.uBrightness.value = p.brightness;
-      outerMat.uniforms.uLean.value = p.lean;
+      outerMat.uniforms.uGravity.value = sG;
+      outerMat.uniforms.uBlue.value = sB;
+      outerMat.uniforms.uBrightness.value = sBr;
+      outerMat.uniforms.uLean.value = sL;
 
       innerMat.uniforms.uTime.value = t;
-      innerMat.uniforms.uGravity.value = p.g;
-      innerMat.uniforms.uBlue.value = Math.min(1, p.blue + 0.18);
-      innerMat.uniforms.uBrightness.value = p.brightness;
-      innerMat.uniforms.uLean.value = p.lean;
+      innerMat.uniforms.uGravity.value = sG;
+      innerMat.uniforms.uBlue.value = Math.min(1, sB + 0.18);
+      innerMat.uniforms.uBrightness.value = sBr;
+      innerMat.uniforms.uLean.value = sL;
 
-      const warmMix = 1 - p.blue;
+      const warmMix = 1 - sB;
       flameLight.color.copy(cBlueGlow).lerp(cWarmGlow, warmMix);
-      flameLight.intensity = 1.4 + p.brightness * 1.6;
+      flameLight.intensity = 1.4 + sBr * 1.6;
       discMat.color.copy(flameLight.color);
-      discMat.opacity = 0.25 + p.brightness * 0.35;
+      discMat.opacity = 0.25 + sBr * 0.35;
       emberMat.color.copy(cBlueGlow).lerp(cWarmGlow, warmMix);
 
       const flowSpeed = 0.18 + (p.flow / 22) * 2.4;
