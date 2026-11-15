@@ -103,9 +103,12 @@ const FLAME_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     float ndotv = clamp(abs(dot(normalize(vNormalDir), normalize(vViewDir))), 0.0, 1.0);
 
-    // Ultra-soft volumetric silhouette with zero hard outer rim
-    float softEdge = pow(ndotv, 1.85);
-    float verticalFade = smoothstep(0.0, 0.16, vHeightNorm) * (1.0 - smoothstep(0.58, 1.0, vHeightNorm));
+    // Ultra-soft volumetric silhouette with zero hard outer rim; keep top cap visible from top-down orbit
+    float softEdge = pow(ndotv, 1.75);
+    float topFadeStart = mix(0.82, 0.62, clamp(uGravity, 0.0, 1.0));
+    float topFloor = mix(0.32, 0.04, clamp(uGravity, 0.0, 1.0));
+    float topFade = max(topFloor, 1.0 - smoothstep(topFadeStart, 1.0, vHeightNorm));
+    float verticalFade = smoothstep(0.0, 0.14, vHeightNorm) * topFade;
 
     // Smooth dual-layer plasma wisps
     float wisp1 = noise2(vec2(vLocalPos.x * 3.6 + uSeed, vHeightNorm * 4.4 - uTime * 2.6));
