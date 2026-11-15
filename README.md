@@ -3,18 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://astraflame-ocean.vercel.app/"><img src="https://img.shields.io/badge/🚀_Live_App-astraflame--ocean.vercel.app-0f525e?style=for-the-badge" alt="Live App" /></a>
-  <a href="https://astraflame-ocean.vercel.app/judge-guide"><img src="https://img.shields.io/badge/🧭_Start_Here-Judge_Guide-c2410c?style=for-the-badge" alt="Judge Guide" /></a>
-  <a href="https://astraflame-ocean.vercel.app/lab"><img src="https://img.shields.io/badge/🔥_3D_Flame_Lab-WebGL2_%2B_IR-f97316?style=for-the-badge" alt="3D Flame Lab" /></a>
-  <a href="https://astraflame-ocean.vercel.app/impact"><img src="https://img.shields.io/badge/🧱_CAD_STEM_Kit-STL_%2F_GLB_%2F_SVG-0f766e?style=for-the-badge" alt="Open STEM CAD Kit" /></a>
+  <a href="https://astraflame-ocean.vercel.app/"><img src="docs/assets/badge-live.svg" alt="Live App" /></a>
+  <a href="https://astraflame-ocean.vercel.app/judge-guide"><img src="docs/assets/badge-judge.svg" alt="Judge Guide" /></a>
+  <a href="https://astraflame-ocean.vercel.app/lab"><img src="docs/assets/badge-lab.svg" alt="3D Flame Lab" /></a>
+  <a href="https://astraflame-ocean.vercel.app/impact"><img src="docs/assets/badge-cad.svg" alt="Open STEM CAD Kit" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-16.5.1-092e38?style=flat-square&logo=nextdotjs" alt="Next.js 16.5.1" />
-  <img src="https://img.shields.io/badge/React-19-0f525e?style=flat-square&logo=react" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5.9-0369a1?style=flat-square&logo=typescript" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Three.js-WebGL2-c2410c?style=flat-square&logo=threedotjs" alt="Three.js" />
-  <img src="https://img.shields.io/badge/NASA_NTRS-19_Primary_Sources-14b8a6?style=flat-square" alt="NASA NTRS" />
+  <code>Next.js 16.5.1</code> · <code>React 19</code> · <code>TypeScript 5.9</code> · <code>Three.js WebGL2</code> · <code>Sculta CAD</code> · <code>19 NASA NTRS Sources</code>
 </p>
 
 ---

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="36" viewBox="0 0 214 36" role="img" aria-label="3D Flame Lab: WebGL2 + IR">
+  <rect width="214" height="36" rx="8" fill="#092e38" stroke="#f97316" stroke-width="1.5" />
+  <circle cx="16" cy="18" r="4.5" fill="#f97316">
+    <animate attributeName="r" values="4;5.5;4" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="28" y="22.5" fill="#fed7aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800">3D FLAME LAB · WebGL2</text>
+</svg>

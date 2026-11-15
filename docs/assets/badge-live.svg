@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="36" viewBox="0 0 248 36" role="img" aria-label="Live App: astraflame-ocean.vercel.app">
+  <rect width="248" height="36" rx="8" fill="#0f525e" stroke="#2dd4bf" stroke-width="1.5" />
+  <circle cx="16" cy="18" r="4.5" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite" />
+  </circle>
+  <text x="28" y="22.5" fill="#fffaf3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800">LIVE APP · vercel.app</text>
+</svg>
