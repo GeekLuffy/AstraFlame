@@ -6,6 +6,10 @@ import {
   classifyQualitativeRegime,
   computeFlameEnvelope,
 } from './flame-physics';
+import {
+  createFlameShaderMaterial,
+  createSoftGlowTexture,
+} from './flame-shader';
 
 type Props = {
   g: number;
@@ -78,7 +82,7 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     }
 
     const width = Math.max(container.clientWidth, 320);
-    const height = Math.max(container.clientHeight, 250);
+    const height = Math.max(container.clientHeight, 256);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -86,28 +90,26 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0.35, 1.35, 4.9);
-    camera.lookAt(0, 0.25, 0);
+    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+    camera.position.set(0.32, 1.3, 4.75);
+    camera.lookAt(0, 0.22, 0);
 
-    // Lighting
-    const ambient = new THREE.AmbientLight(0xd9f7f4, 0.72);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.05);
+    scene.add(new THREE.AmbientLight(0xd9f7f4, 0.68));
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.15);
     keyLight.position.set(3.2, 4.5, 3.6);
     scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0x2dd4bf, 0.7);
+    const rimLight = new THREE.DirectionalLight(0x2dd4bf, 0.72);
     rimLight.position.set(-3.5, 2.0, -2.5);
     scene.add(rimLight);
 
-    const flameLight = new THREE.PointLight(0x38bdf8, 1.9, 6.5);
+    const flameLight = new THREE.PointLight(0x38bdf8, 2.2, 6.5);
     flameLight.position.set(0, 0.35, 0);
     scene.add(flameLight);
 
     const rig = new THREE.Group();
     scene.add(rig);
+
+    const glowTex = createSoftGlowTexture();
 
     // 1. Flow-duct cutaway frame
     const ductGeo = new THREE.BoxGeometry(3.8, 2.15, 2.15);
@@ -115,7 +117,7 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     const ductMat = new THREE.LineBasicMaterial({
       color: 0x2dd4bf,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.42,
     });
     const ductWire = new THREE.LineSegments(ductEdges, ductMat);
     ductWire.position.y = 0.25;
@@ -124,8 +126,8 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: 0x0b3640,
       transparent: true,
-      opacity: 0.14,
-      roughness: 0.15,
+      opacity: 0.12,
+      roughness: 0.12,
       metalness: 0.1,
       side: THREE.DoubleSide,
       depthWrite: false,
@@ -134,94 +136,96 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     ductGlass.position.y = 0.25;
     rig.add(ductGlass);
 
-    // Subtle floor telemetry grid
     const grid = new THREE.GridHelper(3.6, 12, 0x14b8a6, 0x0f525e);
     grid.position.y = -0.82;
     (grid.material as THREE.Material).transparent = true;
-    (grid.material as THREE.Material).opacity = 0.36;
+    (grid.material as THREE.Material).opacity = 0.28;
     rig.add(grid);
 
-    // 2. Burner pedestal & solid fuel sample coupon
-    const pedGeo = new THREE.CylinderGeometry(0.32, 0.44, 0.46, 28);
+    // 2. Stepped metallic burner pedestal & ceramic sample holder
+    const pedGeo = new THREE.CylinderGeometry(0.3, 0.42, 0.36, 36);
     const pedMat = new THREE.MeshStandardMaterial({
-      color: 0x1e3a46,
-      metalness: 0.58,
-      roughness: 0.32,
+      color: 0x1a3642,
+      metalness: 0.78,
+      roughness: 0.24,
     });
     const pedestal = new THREE.Mesh(pedGeo, pedMat);
-    pedestal.position.y = -0.59;
+    pedestal.position.y = -0.64;
     rig.add(pedestal);
 
-    const collarGeo = new THREE.TorusGeometry(0.34, 0.032, 12, 32);
+    const nozzleGeo = new THREE.CylinderGeometry(0.18, 0.28, 0.14, 36);
+    const nozzleMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      metalness: 0.86,
+      roughness: 0.2,
+    });
+    const nozzle = new THREE.Mesh(nozzleGeo, nozzleMat);
+    nozzle.position.y = -0.4;
+    rig.add(nozzle);
+
+    const collarGeo = new THREE.TorusGeometry(0.32, 0.025, 14, 36);
     const collarMat = new THREE.MeshStandardMaterial({
       color: 0xf97316,
       emissive: 0x7c2d12,
       emissiveIntensity: 0.45,
-      metalness: 0.35,
-      roughness: 0.35,
+      metalness: 0.4,
+      roughness: 0.3,
     });
     const collar = new THREE.Mesh(collarGeo, collarMat);
     collar.rotation.x = Math.PI / 2;
-    collar.position.y = -0.35;
+    collar.position.y = -0.34;
     rig.add(collar);
 
-    const sampleGeo = new THREE.BoxGeometry(0.34, 0.12, 0.34);
+    const sampleGeo = new THREE.BoxGeometry(0.28, 0.08, 0.28);
     const sampleMat = new THREE.MeshStandardMaterial({
       color: 0xfef3c7,
-      roughness: 0.6,
-      metalness: 0.1,
+      roughness: 0.55,
+      metalness: 0.08,
     });
     const sample = new THREE.Mesh(sampleGeo, sampleMat);
     sample.position.y = -0.3;
     rig.add(sample);
 
-    // 3. Multi-layered 3D Flame Assembly
-    const flameAnchor = new THREE.Group();
-    flameAnchor.position.set(0, -0.22, 0);
-    rig.add(flameAnchor);
-
-    const coreGeo = new THREE.SphereGeometry(0.26, 32, 24);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: 0xe0f2fe,
-      transparent: true,
-      opacity: 0.92,
-    });
-    const flameCore = new THREE.Mesh(coreGeo, coreMat);
-    flameCore.position.y = 0.28;
-    flameAnchor.add(flameCore);
-
-    const mantleGeo = new THREE.SphereGeometry(0.42, 32, 24);
-    const mantleMat = new THREE.MeshBasicMaterial({
+    // Soft ground light reflection disc
+    const discGeo = new THREE.PlaneGeometry(2.1, 2.1);
+    const discMat = new THREE.MeshBasicMaterial({
+      map: glowTex ?? undefined,
       color: 0x38bdf8,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.45,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const flameMantle = new THREE.Mesh(mantleGeo, mantleMat);
-    flameMantle.position.y = 0.36;
-    flameAnchor.add(flameMantle);
+    const groundGlow = new THREE.Mesh(discGeo, discMat);
+    groundGlow.rotation.x = -Math.PI / 2;
+    groundGlow.position.y = -0.81;
+    rig.add(groundGlow);
 
-    const haloGeo = new THREE.SphereGeometry(0.64, 28, 20);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: 0x14b8a6,
-      transparent: true,
-      opacity: 0.24,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const flameHalo = new THREE.Mesh(haloGeo, haloMat);
-    flameHalo.position.y = 0.42;
-    flameAnchor.add(flameHalo);
+    // 3. Smooth Volumetric GLSL Flame Assembly (outer plume + inner reaction core)
+    const flameAnchor = new THREE.Group();
+    flameAnchor.position.set(0, -0.26, 0);
+    rig.add(flameAnchor);
+
+    const flameGeo = new THREE.SphereGeometry(0.46, 56, 42);
+    const outerMat = createFlameShaderMaterial(0.4);
+    const outerFlame = new THREE.Mesh(flameGeo, outerMat);
+    outerFlame.position.y = 0.44;
+    flameAnchor.add(outerFlame);
+
+    const innerMat = createFlameShaderMaterial(2.7);
+    const innerFlame = new THREE.Mesh(flameGeo, innerMat);
+    innerFlame.scale.set(0.62, 0.72, 0.62);
+    innerFlame.position.y = 0.33;
+    flameAnchor.add(innerFlame);
 
     // 4. Opposed Airflow Streamlines (InstancedMesh)
     const flowCount = 48;
-    const flowGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.24, 6);
+    const flowGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.28, 8);
     flowGeo.rotateZ(Math.PI / 2);
     const flowMat = new THREE.MeshBasicMaterial({
       color: 0x5eead4,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.65,
     });
     const flowMesh = new THREE.InstancedMesh(flowGeo, flowMat, flowCount);
     rig.add(flowMesh);
@@ -233,39 +237,31 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
       speed: 0.7 + (idx % 5) * 0.18,
     }));
 
-    // 5. Buoyancy Embers / Convection Plume Particles (InstancedMesh)
-    const emberCount = 32;
-    const emberGeo = new THREE.SphereGeometry(0.028, 8, 8);
-    const emberMat = new THREE.MeshBasicMaterial({
-      color: 0xfb923c,
+    // 5. Soft Glowing Embers (Points + radial gradient texture)
+    const emberCount = 40;
+    const emberPos = new Float32Array(emberCount * 3);
+    const emberGeo = new THREE.BufferGeometry();
+    emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+    const emberMat = new THREE.PointsMaterial({
+      size: 0.09,
+      map: glowTex ?? undefined,
+      color: 0xfdba74,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.72,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const emberMesh = new THREE.InstancedMesh(emberGeo, emberMat, emberCount);
-    rig.add(emberMesh);
-
-    const emberSeeds = Array.from({ length: emberCount }, (_, idx) => ({
-      angle: (idx / emberCount) * Math.PI * 2,
-      radius: 0.12 + (idx % 6) * 0.055,
-      phase: (idx / emberCount) * 1.4,
-      drift: 0.65 + (idx % 4) * 0.22,
-    }));
+    const embers = new THREE.Points(emberGeo, emberMat);
+    rig.add(embers);
 
     const dummy = new THREE.Object3D();
-    const cBlueCore = new THREE.Color(0xbae6fd);
-    const cWarmCore = new THREE.Color(0xfef08a);
-    const cBlueMantle = new THREE.Color(0x38bdf8);
-    const cOrangeMantle = new THREE.Color(0xf97316);
-    const cTealHalo = new THREE.Color(0x14b8a6);
-    const cAmberHalo = new THREE.Color(0xfb923c);
+    const cBlueGlow = new THREE.Color(0x38bdf8);
+    const cWarmGlow = new THREE.Color(0xf97316);
 
-    // Pointer drag-to-orbit
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let rotY = -0.28;
+    let rotY = -0.26;
     let rotX = 0.14;
 
     const onPointerDown = (e: PointerEvent) => {
@@ -292,7 +288,7 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
     const ro = new ResizeObserver(() => {
       if (!container) return;
       const w = Math.max(container.clientWidth, 320);
-      const h = Math.max(container.clientHeight, 250);
+      const h = Math.max(container.clientHeight, 256);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -308,69 +304,65 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
       const p = paramsRef.current;
 
       if (!dragging) {
-        rotY += 0.0028;
+        rotY += 0.0024;
       }
       rig.rotation.y = rotY;
       rig.rotation.x = rotX;
 
-      // Flame geometry & color interpolation
-      const pulse = 1 + Math.sin(t * 5.2) * (0.03 + p.g * 0.04 + (p.flow / 22) * 0.03);
-      const sx = p.width * pulse;
-      const sy = p.width * p.stretch * (1 + Math.cos(t * 4.1) * 0.035);
-      const sz = p.width * pulse;
+      flameAnchor.scale.set(
+        p.width * 0.96,
+        p.width * (0.9 + p.g * 1.15),
+        p.width * 0.96,
+      );
+      flameAnchor.rotation.z = -p.lean * 0.32;
+      flameAnchor.position.x = p.lean * 0.14;
 
-      flameAnchor.scale.set(sx, sy, sz);
-      flameAnchor.rotation.z = -p.lean * 0.55;
-      flameAnchor.position.x = p.lean * 0.22;
+      outerMat.uniforms.uTime.value = t;
+      outerMat.uniforms.uGravity.value = p.g;
+      outerMat.uniforms.uBlue.value = p.blue;
+      outerMat.uniforms.uBrightness.value = p.brightness;
+      outerMat.uniforms.uLean.value = p.lean;
+
+      innerMat.uniforms.uTime.value = t;
+      innerMat.uniforms.uGravity.value = p.g;
+      innerMat.uniforms.uBlue.value = Math.min(1, p.blue + 0.18);
+      innerMat.uniforms.uBrightness.value = p.brightness;
+      innerMat.uniforms.uLean.value = p.lean;
 
       const warmMix = 1 - p.blue;
-      coreMat.color.copy(cBlueCore).lerp(cWarmCore, warmMix);
-      coreMat.opacity = 0.68 + p.brightness * 0.28;
+      flameLight.color.copy(cBlueGlow).lerp(cWarmGlow, warmMix);
+      flameLight.intensity = 1.4 + p.brightness * 1.6;
+      discMat.color.copy(flameLight.color);
+      discMat.opacity = 0.25 + p.brightness * 0.35;
+      emberMat.color.copy(cBlueGlow).lerp(cWarmGlow, warmMix);
 
-      mantleMat.color.copy(cBlueMantle).lerp(cOrangeMantle, warmMix);
-      mantleMat.opacity = 0.35 + p.brightness * 0.45;
-
-      haloMat.color.copy(cTealHalo).lerp(cAmberHalo, warmMix * 0.85);
-      haloMat.opacity = 0.14 + p.brightness * 0.2;
-
-      flameLight.color.copy(mantleMat.color);
-      flameLight.intensity = 1.2 + p.brightness * 1.6;
-
-      // Update opposed airflow streamlines
       const flowSpeed = 0.18 + (p.flow / 22) * 2.4;
-      flowMat.opacity = p.flow < 0.5 ? 0.12 : Math.min(0.85, 0.25 + (p.flow / 22) * 0.6);
+      flowMat.opacity = p.flow < 0.5 ? 0.1 : Math.min(0.8, 0.22 + (p.flow / 22) * 0.58);
       for (let i = 0; i < flowCount; i += 1) {
         const s = flowSeeds[i];
         const xPos = ((s.x + t * flowSpeed * s.speed + 1.8) % 3.6) - 1.8;
-        dummy.position.set(xPos, s.y + Math.sin(t * 2 + i) * 0.025, s.z);
+        dummy.position.set(xPos, s.y + Math.sin(t * 2 + i) * 0.02, s.z);
         const streakScale = p.flow < 0.5 ? 0.35 : 0.7 + (p.flow / 22) * 1.1;
         dummy.scale.set(streakScale, 1, 1);
-        dummy.rotation.set(0, 0, 0);
         dummy.updateMatrix();
         flowMesh.setMatrixAt(i, dummy.matrix);
       }
       flowMesh.instanceMatrix.needsUpdate = true;
 
-      // Update buoyancy / diffusion embers
-      const riseSpeed = 0.15 + p.g * 1.1;
-      emberMat.color.copy(cBlueMantle).lerp(cOrangeMantle, warmMix);
-      emberMat.opacity = 0.35 + p.brightness * 0.45;
+      const posAttr = emberGeo.getAttribute('position') as THREE.BufferAttribute;
+      const riseSpeed = 0.18 + p.g * 0.95;
       for (let i = 0; i < emberCount; i += 1) {
-        const e = emberSeeds[i];
-        const cycle = (t * riseSpeed * e.drift + e.phase) % 1.4;
-        const spread = p.g < 0.1 ? 0.35 + cycle * 0.45 : 0.22 + (1 - cycle / 1.4) * 0.18;
-        const x =
-          Math.cos(e.angle + t * 0.7) * e.radius * spread * p.width +
-          p.lean * cycle * 0.55;
-        const y = -0.15 + cycle * (0.45 + p.g * 0.95) * p.stretch;
-        const z = Math.sin(e.angle + t * 0.7) * e.radius * spread * p.width;
-        const sc = Math.max(0.1, (1 - cycle / 1.4) * (0.65 + p.brightness * 0.55));
-        dummy.position.set(x, y, z);
-        dummy.scale.set(sc, sc, sc);
-        dummy.updateMatrix();
-        emberMesh.setMatrixAt(i, dummy.matrix);
+        const cycle = (t * riseSpeed * (0.6 + (i % 4) * 0.2) + i * 0.17) % 1.4;
+        const spread = p.g < 0.1 ? 0.28 + cycle * 0.35 : 0.18 + (1 - cycle / 1.4) * 0.16;
+        const angle = i * 1.9 + t * 0.7;
+        posAttr.setXYZ(
+          i,
+          Math.cos(angle) * spread * p.width + p.lean * cycle * 0.55,
+          -0.18 + cycle * (0.48 + p.g * 0.9) * p.stretch,
+          Math.sin(angle) * spread * p.width,
+        );
       }
-      emberMesh.instanceMatrix.needsUpdate = true;
+      posAttr.needsUpdate = true;
 
       renderer.render(scene, camera);
     };
@@ -389,20 +381,22 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
       glassMat.dispose();
       pedGeo.dispose();
       pedMat.dispose();
+      nozzleGeo.dispose();
+      nozzleMat.dispose();
       collarGeo.dispose();
       collarMat.dispose();
       sampleGeo.dispose();
       sampleMat.dispose();
-      coreGeo.dispose();
-      coreMat.dispose();
-      mantleGeo.dispose();
-      mantleMat.dispose();
-      haloGeo.dispose();
-      haloMat.dispose();
+      discGeo.dispose();
+      discMat.dispose();
+      flameGeo.dispose();
+      outerMat.dispose();
+      innerMat.dispose();
       flowGeo.dispose();
       flowMat.dispose();
       emberGeo.dispose();
       emberMat.dispose();
+      glowTex?.dispose();
       renderer.dispose();
     };
   }, []);
