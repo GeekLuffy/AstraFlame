@@ -30,22 +30,22 @@ export function ResearchIntelligence() {
   const total = cov.validatedExperiments + candidates.length + cov.quarantinedCandidates;
   const seg = (n: number) => `${Math.max(2.5, (n / total) * 100)}%`;
   const metrics: [string, string, string][] = [
-    [String(cov.validatedExperiments), 'admitted experiment', `${e.program} test ${e.testId}: checked against the NASA primary source, cell by cell.`],
-    [String(cov.validatedSources), 'validated NASA source', source.title],
-    [String(research.filter((c) => c.kind === 'observed').length), 'recorded observations', 'Statements NASA documented for this run, each with its page.'],
-    [`${known} of ${conds.length}`, 'conditions recorded', `${conds.length - known} stay unknown because the source does not report them for this run.`],
-    [`${verified} of ${cites.length}`, 'citations verified', 'Every citation resolves to the admitted source and its exact locator.'],
-    [String(library), 'investigation descriptions', 'NASA investigation summaries in the Library. Descriptions, not observations.'],
-    [String(expCandidates), 'review candidates', 'Source-checked leads awaiting independent review. Not used as evidence.'],
-    [String(cov.quarantinedCandidates), 'quarantined legacy rows', 'Excluded until each is checked against its primary source.'],
+    [String(cov.validatedExperiments), 'verified flight test', `${e.program} test ${e.testId}: audited cell by cell against its primary NASA report.`],
+    [String(cov.validatedSources), 'primary NASA source', source.title],
+    [String(research.filter((c) => c.kind === 'observed').length), 'cited observations', 'Statements NASA documented for this run, each linked to its exact page.'],
+    [`${known} of ${conds.length}`, 'recorded conditions', `${conds.length - known} stay Unknown where the primary report omits them.`],
+    [`${verified} of ${cites.length}`, 'verified citations', 'Every citation resolves directly to the primary NASA source and page.'],
+    [String(library), 'NASA investigations', 'Program summaries in the Library — background context, not test measurements.'],
+    [String(expCandidates), 'pending verification', 'Source-checked leads awaiting independent audit before promotion.'],
+    [String(cov.quarantinedCandidates), 'legacy rows quarantined', 'Excluded from automated answers until verified page by page.'],
   ];
   const traces = TRACES.map((t) => ({ t, rank: rankEvidence({ question: t.question, targetConditions: t.target, limit: 3 }).items[0] ?? null, answer: answerQuestion({ question: t.question, targetConditions: t.target }) }));
 
   return <section className="ri" aria-labelledby="ri-h">
     <header className="ri-head">
-      <p className="eyebrow">Research intelligence · computed from the admitted catalog</p>
-      <h2 id="ri-h">What AstraFlame knows, how it knows it, and where it stops</h2>
-      <p className="ri-lede">This dashboard summarises the verified NASA evidence, shows the path from every question to its citation, and makes the gaps visible. The engine is deterministic: rules and source templates, <b>no AI model</b>.</p>
+      <p className="eyebrow">Live Audit · Deterministic Evidence Engine</p>
+      <h2 id="ri-h">What NASA Recorded vs. Where Evidence Stops</h2>
+      <p className="ri-lede">Inspect how AstraFlame indexes primary NASA records, traces every claim to its exact page, and surfaces unmeasured gaps without hallucinating.</p>
     </header>
 
     <div className="ri-metrics">{metrics.map(([n, label, help]) => <div key={label} className="ri-metric"><span className="ri-n">{n}</span><span className="ri-l">{label}</span><span className="ri-help">{help}</span></div>)}</div>
