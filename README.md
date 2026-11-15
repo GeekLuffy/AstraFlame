@@ -28,7 +28,10 @@ AstraFlame is an interactive, super-intelligence (SI) powered research observato
 | `/experiments/[id]` | Individual NASA Test Dossier with Page-Level Provenance |
 | `/compare` | Controlled Multi-Record Comparison with Comparability Warnings |
 | `/model-lab` | Bounded ML Flammability Predictor & Physics Domain Safety Gate |
-| `/lab` | Interactive 3D Microgravity Flow-Duct Chamber |
+| `/lab` | Interactive 3D Microgravity Flow-Duct Chamber (WebGL2 & SVG) |
+| `/adventure` | 3D Space Station Microgravity Adventure & Training |
+| `/fire-safety` | Unified Fire Safety Matrix & Spacecraft Material Risk |
+| `/proof` | 60-Second Empirical Evidence Verification Player |
 | `/gaps` | Exploration Atmospheres Matrix & Condition Coverage |
 | `/brief` | Printable Mission Evidence Brief (`Team Ocean`) |
 
@@ -41,13 +44,17 @@ Requires **Node.js 24+** (see `.nvmrc`).
 ```sh
 npm ci
 npm run dev        # Start local observatory at http://127.0.0.1:3000
-npm run check      # Lint, TypeScript, Vitest unit suite, SHA-256 data validation, science evals, security audit, Next.js build
+npm test           # Run Vitest unit & integration test suite
+npm run build      # Validate full Next.js static production build
 ```
 
 ---
 
 ## Documentation
 
+- [Design System & UI Tokens](docs/DESIGN_SYSTEM.md)
+- [System Architecture & 3D Graphics Pipeline](docs/ARCHITECTURE.md)
+- [Deployment & Vercel Monorepo Guide](docs/DEPLOYMENT.md)
 - [System Architecture](docs/SYSTEM_ARCHITECTURE.md)
 - [Engineering Report](docs/ENGINEERING_REPORT.md)
 - [Feature Documentation](docs/FEATURE_DOCUMENTATION.md)
