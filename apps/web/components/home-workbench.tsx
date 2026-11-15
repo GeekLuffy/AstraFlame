@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   GRAVITY_REGIMES,
@@ -31,6 +31,20 @@ export function HomeWorkbench() {
   const [flow, setFlow] = useState(5);
   const [pressureKpa, setPressureKpa] = useState(99.3);
   const [scaleTab, setScaleTab] = useState<'saffire5' | 'saffire6'>('saffire5');
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const toggleVideo = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      void el.play();
+      setVideoPlaying(true);
+    } else {
+      el.pause();
+      setVideoPlaying(false);
+    }
+  };
 
   const g = GRAVITY_REGIMES[gravity].g;
   const env = computeFlameEnvelope({ g, o2, flow, pressureKpa });
@@ -173,29 +187,63 @@ export function HomeWorkbench() {
 
           <div className="hw-media-pair">
             <figure className="hw-media-fig">
-              <img
-                src="/media/bass2-reduced-o2-gmt213/image.jpg"
-                alt="NASA BASS-II reduced-oxygen flame inside the ISS Microgravity Science Glovebox"
-                loading="lazy"
-              />
-              <figcaption>
-                <b>BASS-II (ISS Glovebox)</b>
-                <span>Centimeter-scale solid fuel test in reduced O₂ (~17.4%)</span>
+              <div className="hw-media-viewport">
+                <img
+                  src="/media/bass2-reduced-o2-gmt213/image.jpg"
+                  alt="NASA BASS-II reduced-oxygen flame inside the ISS Microgravity Science Glovebox"
+                  loading="lazy"
+                />
+                <div className="hw-media-overlay">
+                  <span className="hw-media-badge is-teal">ISS MSG · 0 g · 17.4% O₂</span>
+                  <span className="hw-media-scale">~2 cm Benchtop</span>
+                </div>
+              </div>
+              <figcaption className="hw-media-caption">
+                <div>
+                  <b>BASS-II (ISS Glovebox)</b>
+                  <span>Centimeter-scale solid fuel in reduced O₂ — clean blue diffusion front, zero soot plume.</span>
+                </div>
+                <Link className="hw-media-link" href="/experiments/bass2-b20">
+                  Inspect B20 →
+                </Link>
               </figcaption>
             </figure>
+
             <figure className="hw-media-fig">
-              <video
-                key={scaleTab}
-                src={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/video.mp4' : '/media/saffire-vi-pmma/video.mp4'}
-                poster={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/poster.jpg' : '/media/saffire-vi-pmma/poster.jpg'}
-                controls
-                muted
-                playsInline
-                preload="metadata"
-              />
-              <figcaption>
-                <b>{scaleTab === 'saffire5' ? 'Saffire-V (Cygnus)' : 'Saffire-VI (Cygnus)'}</b>
-                <span>Large-scale uncrewed spacecraft ducted fire propagation</span>
+              <div className="hw-media-viewport">
+                <video
+                  ref={videoRef}
+                  key={scaleTab}
+                  src={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/video.mp4' : '/media/saffire-vi-pmma/video.mp4'}
+                  poster={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/poster.jpg' : '/media/saffire-vi-pmma/poster.jpg'}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                />
+                <div className="hw-media-overlay">
+                  <span className="hw-media-badge is-coral">
+                    {scaleTab === 'saffire5' ? 'CYGNUS · RIBBED DUCT · 21% O₂' : 'CYGNUS · PMMA SLAB · 21% O₂'}
+                  </span>
+                  <button
+                    type="button"
+                    className="hw-media-play"
+                    onClick={toggleVideo}
+                    aria-label={videoPlaying ? 'Pause Saffire flight video' : 'Play Saffire flight video'}
+                  >
+                    {videoPlaying ? '❚❚ Pause' : '▶ Play'}
+                  </button>
+                </div>
+              </div>
+              <figcaption className="hw-media-caption">
+                <div>
+                  <b>{scaleTab === 'saffire5' ? 'Saffire-V (Cygnus)' : 'Saffire-VI (Cygnus)'}</b>
+                  <span>Meter-scale spacecraft ducted fire propagation driven by forced ventilation.</span>
+                </div>
+                <Link className="hw-media-link" href="/atlas">
+                  78-Test Atlas →
+                </Link>
               </figcaption>
             </figure>
           </div>

@@ -3693,3 +3693,141 @@ html, body { overflow-x: clip; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+
+/* ── Discover NASA Flight Imagery Telemetry Viewports ────────────────────── */
+.hw-media-pair .hw-media-fig {
+  margin: 0;
+  border-radius: 16px;
+  border: 2px solid #092e38;
+  background: #fffaf3;
+  box-shadow: 0 4px 0 #092e38;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hw-media-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #051c22;
+  overflow: hidden;
+  border-bottom: 2px solid #092e38;
+}
+
+.hw-media-viewport img,
+.hw-media-viewport video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hw-media-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 28, 34, 0.55) 0%, rgba(5, 28, 34, 0) 36%, rgba(5, 28, 34, 0.25) 100%);
+  pointer-events: none;
+}
+
+.hw-media-overlay {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hw-media-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.hw-media-badge.is-teal {
+  background: rgba(15, 82, 94, 0.85);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.55);
+}
+
+.hw-media-badge.is-coral {
+  background: rgba(124, 45, 18, 0.85);
+  color: #ffedd5;
+  border: 1px solid rgba(251, 146, 60, 0.6);
+}
+
+.hw-media-scale,
+.hw-media-play {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fffaf3;
+  background: rgba(5, 28, 34, 0.78);
+  border: 1px solid rgba(255, 250, 243, 0.28);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+}
+
+.hw-media-play {
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.hw-media-play:hover {
+  background: #f97316;
+  border-color: #fffaf3;
+}
+
+.hw-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.hw-media-caption > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hw-media-caption b {
+  font-size: 0.92rem;
+  color: #092e38;
+}
+
+.hw-media-caption span {
+  font-size: 0.78rem;
+  color: #35525c;
+  line-height: 1.4;
+}
+
+.hw-media-link {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #0f525e;
+  background: #e6f7f5;
+  border: 1.5px solid #092e38;
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #092e38;
+  transition: transform 130ms ease, background 130ms ease, color 130ms ease;
+}
+
+.hw-media-link:hover {
+  background: #f97316;
+  color: #fffaf3;
+  transform: translateY(-1px);
+}
