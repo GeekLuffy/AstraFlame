@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { flamePath } from './flame-shape';
 import { AuraStage } from './aura-stage';
+import { MissionDioramaThree } from './viz/mission-diorama-three';
 import { BAY_TOUR } from './routes';
 
 export { BAY_TOUR };
@@ -56,7 +57,9 @@ export function GravityDuel({ recordHref }: { recordHref: string }) {
 /** Invitation into the 3D training bay (home, mission map, BASS-II briefings). The mission stays gated; the tour is labelled illustrative. */
 export function BayTeaser({ compact = false }: { compact?: boolean }) {
   const body = <>
-    <div className="bay-teaser-scene" aria-hidden="true" />
+    <div className="bay-teaser-scene" aria-hidden="true">
+      <MissionDioramaThree missionId="bass-assembly" compact={false} label="Live 3D BASS-II Bay" />
+    </div>
     <div className="bay-teaser-body">
       <div className="bay-teaser-copy">
         <p className="eyebrow">Mission 02 · BASS-II training bay</p>

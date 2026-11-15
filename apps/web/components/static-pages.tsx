@@ -9,6 +9,7 @@ import { catalog, coverage, quarantineLedger, sourceDetail } from '@astraflame/s
 import { CoverageNote, Kind } from './evidence-ui';
 import { BAY_TOUR, BayTeaser } from './home-sections';
 import { feature, PageHero, Sheet } from './page-kit';
+import { MissionDioramaThree } from './viz/mission-diorama-three';
 
 export function SourcesPage() {
   const cov = coverage();
@@ -80,42 +81,133 @@ const briefs: Record<string, { scene: string; action: string; carries: string; g
   'claim-trial': { scene: 'A forensic evidence chamber.', action: 'Classify statements by evidence level, find missing controls and reject an unjustified claim.', carries: 'A reasoned evidence-level classification.', glyph: <g stroke="var(--ultra)" strokeWidth="3"><path d="M-18-10h36M-18 0h36M-18 10h36" /></g> },
   'lunar-habitat': { scene: 'A fictional lunar research setting with incomplete direct evidence.', action: 'Weigh what is documented, extrapolated and unknown, then write a provisional recommendation. Never a safety verdict.', carries: 'A Passport case report with its limitations.', glyph: <path d="M-12-14a18 18 0 1 0 24 24 14 14 0 1 1-24-24z" fill="none" stroke="var(--ultra)" strokeWidth="3" /> }
 };
-/** Missions with an illustrative diorama still (rendered from a QA-approved Meshy model; see data/asset-rights.json). */
-const MISSION_ART = new Set<string>(['station-arrival', 'bass-assembly', 'flame-detective', 'claim-trial', 'lunar-habitat']);
-function MissionArt({ id, glyph }: { id: string; glyph: React.ReactNode }) {
-  const has = MISSION_ART.has(id);
-  return <span className="mission-art" data-art={id} data-has-art={has || undefined} style={has ? { backgroundImage: `url(/media/missions/${id}.webp), radial-gradient(circle at 50% 62%, #fff 0, #dfe3ff 72%)` } : undefined} aria-hidden="true">
-    <svg viewBox="-40 -40 80 80">{glyph}</svg><span className="mission-art-tag">Illustration</span>
-  </span>;
+function MissionArt({ id, compact = true }: { id: string; glyph?: React.ReactNode; compact?: boolean }) {
+  return <MissionDioramaThree missionId={id} compact={compact} />;
 }
 
 export function MissionsPage({ playable = false }: { playable?: boolean }) {
-  const missions = missionDefinitions.map((m, i) => ({ ...m, n: i + 1, feature: feature(`/missions/${m.id}`)! }));
-  return <div className="wrap page">
-    <header className="page-head reveal">
-      <p className="eyebrow">{playable ? 'Mission map · five-mission campaign' : 'Mission map · preview, none playable yet'}</p>
-      <h1>Five places. One scientific mystery.</h1>
-      <p className="lede">{playable ? 'Explore the research station, follow the evidence and earn source-linked Passport entries. Progress is saved on the server for this browser.' : 'An interactive research station is being built. Every decision will leave an evidence trail in your Passport.'}</p>
-      {playable && <Link className="button" href="/missions/play">Enter or resume the campaign</Link>}
-    </header>
-    {!playable && <StatusBlock f={feature('/missions')!} />}
-    <ol className="mission-route" aria-label={playable ? 'Mission briefs: five missions in campaign order' : 'Mission map: five missions in order, none playable yet'}>{missions.map((m) => <li key={m.id}>
-      <Link className="mission-card" href={`/missions/${m.id}`} data-mission={m.id}>
-        <MissionArt id={m.id} glyph={briefs[m.id]!.glyph} />
-        <span className="sticker-num" aria-hidden="true">{m.n}</span>
-        <span className="mission-card-state">Mission 0{m.n} · {playable ? 'Mission brief' : featureLabels[m.feature.state]}</span>
-        <b>{m.feature.title}</b>
-        <span>{briefs[m.id]!.action}</span>
-        {m.id === 'bass-assembly' && <em>3D bay tour open now</em>}
-      </Link>
-    </li>)}</ol>
-    <div style={{ marginTop: 48 }}><BayTeaser compact /></div>
-    <div style={{ marginTop: 32 }}>
-      <p className="eyebrow">Evidence Passport / persists between missions</p>
-      <p className="path-steps">{['Explore', 'Assemble', 'Observe', 'Verify', 'Decide'].flatMap((s, i) => i ? [<span key={`a${i}`} aria-hidden="true">→</span>, <span key={s}>{s}</span>] : [<span key={s}>{s}</span>])}</p>
-      {playable ? <p className="meta">Complete missions in order in the <Link href="/missions/play">campaign</Link>. Open your earned Passport there to review citations and export the case report. Clearing this browser’s session cookie loses access to its anonymous campaign.</p> : <p className="meta">No mission is playable yet. Mission rules exist and are tested. The BASS-II training bay is built and can be <Link href={BAY_TOUR}>toured now</Link>; its gameplay opens after server integration. <Link href="/passport">See how the Passport will work</Link>.</p>}
+  const missions = missionDefinitions.map((m, i) => ({
+    ...m,
+    n: i + 1,
+    feature: feature(`/missions/${m.id}`)!,
+  }));
+
+  return (
+    <div className="wrap page missions-v2">
+      <header className="page-head reveal missions-v2-head">
+        <span className="mc-eyebrow">
+          {playable ? 'Five-Mission Campaign · Evidence Track' : 'Five-Mission Campaign · 3D Preview & Briefings'}
+        </span>
+        <h1>Five Orbital &amp; Lunar Investigations.</h1>
+        <p className="lede">
+          {playable
+            ? 'Progress from orbital station arrival to lunar habitat fire safety. Every decision records a source-linked entry in your Evidence Passport.'
+            : 'Explore all five AstraFlame mission environments in interactive 3D. Tour the BASS-II training bay now while campaign server scoring is in preview.'}
+        </p>
+
+        <div className="missions-v2-pipeline" role="list" aria-label="Campaign sequence">
+          {missions.map((m) => (
+            <Link
+              key={m.id}
+              href={`/missions/${m.id}`}
+              className={`missions-v2-step ${m.id === 'bass-assembly' ? 'is-live' : ''}`}
+              role="listitem"
+            >
+              <span className="missions-v2-step-num">0{m.n}</span>
+              <span>{m.feature.title}</span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="missions-v2-actions">
+          {playable ? (
+            <Link className="btn btn-primary" href="/missions/play">
+              Enter or Resume Campaign →
+            </Link>
+          ) : (
+            <Link className="btn btn-primary" href={BAY_TOUR} prefetch={false}>
+              Launch 3D BASS-II Bay Tour →
+            </Link>
+          )}
+          <Link className="btn mc-btn-secondary" href="/passport">
+            Inspect Evidence Passport →
+          </Link>
+        </div>
+      </header>
+
+      {!playable && <StatusBlock f={feature('/missions')!} />}
+
+      <ol
+        className="mission-route-v2"
+        aria-label={playable ? 'Mission briefs: five missions in campaign order' : 'Mission map: five missions in order'}
+      >
+        {missions.map((m) => {
+          const brief = briefs[m.id]!;
+          const isFeatured = m.n <= 2;
+          const isBayLive = m.id === 'bass-assembly';
+          return (
+            <li key={m.id} className={isFeatured ? 'is-featured' : 'is-standard'}>
+              <Link
+                className={`mission-card-v2 ${isBayLive ? 'is-bay-live' : ''}`}
+                href={`/missions/${m.id}`}
+                data-mission={m.id}
+              >
+                <div className="mission-card-v2-top">
+                  <span className="mission-card-v2-num">0{m.n}</span>
+                  <span className={`mission-card-v2-pill ${isBayLive ? 'is-coral' : ''}`}>
+                    {isBayLive
+                      ? '3D Bay Tour Open'
+                      : playable
+                        ? 'Mission Brief'
+                        : featureLabels[m.feature.state]}
+                  </span>
+                </div>
+
+                <MissionArt id={m.id} compact={!isFeatured} />
+
+                <div className="mission-card-v2-body">
+                  <b>{m.feature.title}</b>
+                  <p className="mission-card-v2-action">{brief.action}</p>
+                  <div className="mission-card-v2-carry">
+                    <span>Passport Artifact:</span> {brief.carries}
+                  </div>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div style={{ marginTop: 40 }}>
+        <BayTeaser compact />
+      </div>
+
+      <section className="missions-v2-passport hw-card" aria-label="Evidence Passport Loop">
+        <div>
+          <span className="mc-eyebrow">Evidence Passport · Cross-Mission Ledger</span>
+          <p className="path-steps">
+            {['Explore', 'Assemble', 'Observe', 'Verify', 'Decide'].flatMap((s, i) =>
+              i ? [<span key={`a${i}`} aria-hidden="true">→</span>, <span key={s}>{s}</span>] : [<span key={s}>{s}</span>],
+            )}
+          </p>
+        </div>
+        <p className="meta">
+          {playable ? (
+            <>
+              Complete missions in order in the <Link href="/missions/play">campaign</Link>. Open your earned Passport to
+              review citations and export the case report.
+            </>
+          ) : (
+            <>
+              Mission rules are tested and ready. The BASS-II training bay can be{' '}
+              <Link href={BAY_TOUR}>toured in 3D now</Link>.{' '}
+              <Link href="/passport">See how the Passport works →</Link>
+            </>
+          )}
+        </p>
+      </section>
     </div>
-  </div>;
+  );
 }
 function StatusBlock({ f }: { f: Feature }) {
   return <div className="status-line"><span className="badge" data-state={f.state}>{featureLabels[f.state]}</span><p>{f.reason}</p></div>;
