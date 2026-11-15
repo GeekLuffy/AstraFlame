@@ -2,10 +2,12 @@
 .mf-play { display: grid; gap: 18px; align-content: start; min-height: 100vh; } /* reserve the play area while the case loads: no footer jump (CLS) */
 .mf-play-head h1 { margin: 0 0 12px; font: 800 clamp(1.8rem, 4vw, 2.6rem)/1.05 var(--display); }
 .mf-rail { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.mf-rail li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); font: 700 .9rem var(--body); }
-.mf-rail-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cloud); border: 2px solid var(--ink); font: 800 .75rem var(--display); }
-.mf-rail li[data-state="done"] .mf-rail-n { background: var(--mint); }
-.mf-rail li[data-state="current"] { background: var(--sun); box-shadow: var(--pop-sm); }
+.mf-rail li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 2px solid #092e38; background: #fffaf3; font: 700 .88rem var(--body); transition: transform .18s var(--spring), background .18s ease; }
+.mf-rail-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e6f4f5; border: 2px solid #092e38; font: 800 .75rem var(--display); color: #092e38; }
+.mf-rail li[data-state="done"] { background: #e6f7f5; border-color: #0f766e; }
+.mf-rail li[data-state="done"] .mf-rail-n { background: #14b8a6; color: #fff; border-color: #0f766e; }
+.mf-rail li[data-state="current"] { background: #fff0e2; border-color: #c2410c; box-shadow: 0 3px 0 #c2410c; transform: translateY(-1px); }
+.mf-rail li[data-state="current"] .mf-rail-n { background: #f97316; color: #fff; border-color: #c2410c; }
 .mf-case { margin: 10px 0 0; }
 .mf-status:empty { display: none; }
 .mf-status p { margin: 0; font-weight: 700; }
@@ -37,13 +39,13 @@
    This changes the presentation only. Server-checked gameplay and NASA evidence rules are untouched. */
 .mf-guide-intro { margin: 0 0 12px; max-width: 80ch; line-height: 1.55; }
 .mf-guide-intro a { font-weight: 800; text-underline-offset: 3px; }
-.mf-stage { --mission-ink: #243c99; --mission-soft: #eaf0ff; display: grid; gap: 20px; }
-.mf-stage[data-mission="station-arrival"] { --mission-ink: #2453bd; --mission-soft: #e4efff; }
-.mf-stage[data-mission="bass-assembly"] { --mission-ink: #a64b16; --mission-soft: #fff0df; }
-.mf-stage[data-mission="flame-detective"] { --mission-ink: #5535a3; --mission-soft: #eee9ff; }
-.mf-stage[data-mission="claim-trial"] { --mission-ink: #0d6873; --mission-soft: #dcf5f6; }
-.mf-stage[data-mission="lunar-habitat"] { --mission-ink: #435575; --mission-soft: #e8edf5; }
-.mf-guide { background: var(--mission-soft); border: 2px solid var(--mission-ink); border-radius: 24px; padding: clamp(16px, 3vw, 28px); box-shadow: 4px 4px 0 var(--ink); }
+.mf-stage { --mission-ink: #0f525e; --mission-soft: #eef7f7; display: grid; gap: 20px; }
+.mf-stage[data-mission="station-arrival"] { --mission-ink: #0f525e; --mission-soft: #eaf5f6; }
+.mf-stage[data-mission="bass-assembly"] { --mission-ink: #c2410c; --mission-soft: #fff4ea; }
+.mf-stage[data-mission="flame-detective"] { --mission-ink: #0f766e; --mission-soft: #e6f7f5; }
+.mf-stage[data-mission="claim-trial"] { --mission-ink: #0d5c63; --mission-soft: #e9f4f5; }
+.mf-stage[data-mission="lunar-habitat"] { --mission-ink: #1e4d5c; --mission-soft: #ebf3f5; }
+.mf-guide { background: var(--mission-soft); border: 2px solid #092e38; border-radius: 24px; padding: clamp(16px, 3vw, 28px); box-shadow: 0 5px 0 #092e38; transition: box-shadow .2s ease; }
 .mf-guide-top { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
 .mf-guide-copy { flex: 1; min-width: min(100%, 260px); }
 .mf-guide-type { display: inline-block; text-transform: uppercase; letter-spacing: .12em; font: 800 .73rem var(--body); color: var(--mission-ink); }
@@ -69,12 +71,12 @@
   .mf-guide-context { border-left: 0; border-top: 2px solid var(--mission-ink); padding: 14px 0 0; }
 }
 /* Mission 02: the 3D training bay sits above the accessible parts table. */
-.mf-bay { margin: 0 0 16px; border-radius: 18px; overflow: hidden; background: #0b0d22; border: 2px solid var(--ink, #15153d); }
+.mf-bay { margin: 0 0 16px; border-radius: 20px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #114c59 0%, #072832 70%, #041820 100%); border: 2.5px solid #092e38; box-shadow: 0 6px 0 #092e38; }
 .mf-bay .m2-bench { position: relative; height: clamp(300px, 46vh, 460px); }
 .mf-bay .m2-bench canvas { width: 100%; height: 100%; display: block; }
-.mf-bay .mf-loading { position: absolute; inset: auto 16px 16px; color: #eef1ff; }
-.mf-bay-cap { display: grid; gap: 4px; padding: 10px 14px 12px; background: #11143a; color: #eef1ff; font-size: 14px; }
-.mf-bay-cap .mf-fine { color: #c9cdff; }
+.mf-bay .mf-loading { position: absolute; inset: auto 16px 16px; color: #e2f5f4; }
+.mf-bay-cap { display: grid; gap: 4px; padding: 12px 16px 14px; background: #072832; color: #e2f5f4; font-size: 14px; border-top: 1px solid rgba(45, 212, 191, 0.25); }
+.mf-bay-cap .mf-fine { color: #9ad8d4; }
 .mf-partname { all: unset; cursor: pointer; font-weight: 700; border-bottom: 2px dotted currentColor; }
 .mf-partname:focus-visible { outline: 3px solid #ffb020; outline-offset: 2px; }
 .mf-bench tr[data-selected="true"] th, .mf-bench tr[data-selected="true"] td { background: #fff3d6; }
