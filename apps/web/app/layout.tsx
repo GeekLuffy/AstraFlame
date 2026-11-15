@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { features } from '@astraflame/shared';
 import { siteFonts } from '../components/fonts';
 import { Shell } from '../components/shell';
 import './globals.css';
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://astraflame.vercel.app',
+    url: 'https://astraflame-ocean.vercel.app',
     siteName: 'AstraFlame Fire Safety Observatory',
     title: 'AstraFlame · Microgravity Fire Safety Observatory',
     description: 'Super-intelligence powered observatory and 3D simulation telemetry workbench for microgravity combustion science.',
@@ -23,11 +22,8 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = { themeColor: '#092e38' };
-// Destinations with no working tool yet say so in the navigation (research tools are implemented for review).
-const tags = Object.fromEntries(['/missions'].flatMap((route) => {
-  const state = features.find((f) => f.route === route)?.state;
-  return state === 'coming_soon' ? [[route, 'Soon']] : state === 'preview' ? [[route, 'Preview']] : [];
-}));
+// All primary research tools and all 5 missions are live on the public site.
+const tags: Record<string, string> = {};
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" className={siteFonts}><body><Shell tags={tags}>{children}</Shell></body></html>;
 }

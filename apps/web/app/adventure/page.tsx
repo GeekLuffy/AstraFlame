@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { answerQuestion } from '@astraflame/science';
 import { AdventureGame, type AdventureFacts } from '../../game/adventure/adventure-game';
+import { PageHero, Sheet } from '../../components/page-kit';
 import { b20Facts } from '../../lib/lab-nasa';
 
 export const metadata: Metadata = {
@@ -23,20 +24,21 @@ export default function Page() {
     refusal: refusal.abstained ? refusal.reason : 'The validated catalog cannot assess or certify fire safety.',
   };
   return (
-    <div className="wrap page">
-      <nav aria-label="Breadcrumb" className="crumbs">
-        <Link href="/">Home</Link> / <Link href="/missions">Missions</Link> / ISS Adventure
-      </nav>
-      <header className="page-head">
-        <p className="eyebrow">ISS Adventure · 3D game · about 5 minutes</p>
-        <h1>Float in. Rebuild the experiment. Answer honestly.</h1>
-        <p className="lede">
-          A first-person microgravity adventure built on one real NASA test. The station and flame are illustrations; the
-          record, its oxygen and airflow, and Mission Control&apos;s answer come from the cited NASA source and the
-          AstraFlame evidence engine.
-        </p>
-      </header>
-      <AdventureGame facts={facts} />
-    </div>
+    <>
+      <PageHero
+        compact
+        eyebrow="ISS Adventure · 3D Game · ~5 min"
+        title="Float in. Rebuild the experiment. Answer honestly."
+        lede="A first-person microgravity adventure built on NASA BASS-II test B20. The station and flame are illustrations; the record, calibrated oxygen and airflow, and Mission Control’s answer come straight from the cited NASA source."
+      />
+      <Sheet>
+        <div style={{ marginBottom: 16 }}>
+          <Link className="btn btn-sm btn-quiet" href="/missions">
+            ← Back to Mission Map
+          </Link>
+        </div>
+        <AdventureGame facts={facts} />
+      </Sheet>
+    </>
   );
 }

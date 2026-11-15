@@ -1,5 +1,5 @@
 import { catalog, CORPUS_SUMMARY } from '@astraflame/science';
-import { feature, PageHero, Sheet, sources } from '../../components/page-kit';
+import { PageHero, Sheet, sources } from '../../components/page-kit';
 import { PassportPreview } from '../../components/passport-preview';
 import { PassportReadiness } from '../../components/passport-readiness';
 
@@ -11,8 +11,8 @@ const trustedCatalog = {
 };
 export default function Page() {
   return <>
-    <PageHero compact eyebrow="Evidence Passport · preview" title="Your evidence notebook" status={{ feature: feature('/passport')! }}
-      lede="An educational record of what you established, never a certificate." />
+    <PageHero compact eyebrow="Evidence Passport" title="Your evidence notebook"
+      lede="An educational record of what you established, never a safety certificate." />
     <Sheet>
       <PassportPreview datasetVersion={catalog.datasetVersion} sources={sources} trusted={trustedCatalog} />
       <PassportReadiness datasetVersion={catalog.datasetVersion} corpusCounts={CORPUS_SUMMARY} />
