@@ -8,7 +8,8 @@
 .fa-stats span { font-size: .85rem; color: var(--ink-2); }
 .fa-env { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .fa-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
-.fa-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 54px; gap: 12px; align-items: start; padding: 12px 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; }
+.fa-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 54px; gap: 12px; align-items: start; padding: 14px 16px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+.fa-row:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .fa-pos { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); font: 800 1rem var(--display); }
 .fa-name { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .fa-name b { font-family: var(--display); }
@@ -33,7 +34,8 @@
 .fa-pick select { min-height: 40px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); font: inherit; }
 .fa-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
 .fa-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.fa-cards li { padding: 12px 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; }
+.fa-cards li { padding: 14px 16px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+.fa-cards li:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .fa-cards p { margin: 4px 0; }
 .fa-earth { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .fa-time { list-style: none; margin: 0; padding: 0 0 0 10px; display: grid; gap: 10px; border-left: 4px solid var(--coral); }
