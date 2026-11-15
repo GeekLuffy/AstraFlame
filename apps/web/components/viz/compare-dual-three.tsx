@@ -196,6 +196,8 @@ export function CompareDualThree({ a, b, diffCount, diffSummary }: Props) {
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let targetRotY = 0;
+    let targetRotX = 0.1;
     let rotY = 0;
     let rotX = 0.1;
 
@@ -206,8 +208,8 @@ export function CompareDualThree({ a, b, diffCount, diffSummary }: Props) {
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!dragging) return;
-      rotY += (e.clientX - lastX) * 0.008;
-      rotX = Math.max(-0.4, Math.min(0.45, rotX + (e.clientY - lastY) * 0.006));
+      targetRotY += (e.clientX - lastX) * 0.008;
+      targetRotX = Math.max(-0.4, Math.min(0.45, targetRotX + (e.clientY - lastY) * 0.006));
       lastX = e.clientX;
       lastY = e.clientY;
     };
@@ -277,8 +279,10 @@ export function CompareDualThree({ a, b, diffCount, diffSummary }: Props) {
       const { a: sa, b: sb } = stateRef.current;
 
       if (!dragging) {
-        rotY = Math.sin(t * 0.32) * 0.14;
+        targetRotY = Math.sin(t * 0.32) * 0.14;
       }
+      rotY = THREE.MathUtils.lerp(rotY, targetRotY, 0.1);
+      rotX = THREE.MathUtils.lerp(rotX, targetRotX, 0.1);
       rig.rotation.y = rotY;
       rig.rotation.x = rotX;
 
