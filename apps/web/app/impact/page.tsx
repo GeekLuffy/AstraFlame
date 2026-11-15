@@ -4,97 +4,98 @@ import { fullFindings, fullSources } from '@astraflame/science';
 
 export const metadata: Metadata = {
   title: 'Space-to-Earth Impact',
-  description: 'How NASA microgravity combustion insights from BASS-II, Saffire, and LUCI translate to terrestrial wildfire modeling, cleaner combustion, and industrial safety sensors.',
+  description:
+    'How NASA microgravity combustion insights from BASS-II and Saffire translate to terrestrial wildfire modeling, leaner propulsion, and enclosed-space fire sensors.',
 };
 
 const PILLARS = [
   {
     id: 'wildfire',
-    eyebrow: 'Terrestrial Transfer · 01',
-    title: 'Wildfire & Smoldering Spread Modeling',
-    nasaLink: 'BASS-II Opposed-Flow Flame Spread & Low-Flow Extinction',
+    num: '01',
+    tag: 'Wildfire & Smoldering',
+    title: 'Low-Flow Extinction & Smoldering Spread',
+    mechanism: 'BASS-II Opposed-Flow Flame Spread (1–15 cm/s)',
     description:
-      'In microgravity, removing buoyant plumes isolates how slow opposed airflow (1–15 cm/s) governs flame spread and extinction limits over solid fuels. Those exact boundary-layer extinction thresholds calibrate Earth smoldering models in oxygen-depleted peatlands, timber duff, and post-fire mop-up zones.',
-    evidence: 'BASS-II observed sustained burning down to low opposed flow rates before radiative losses force extinction.',
+      'Removing buoyant plumes isolates how slow opposed airflow governs flame spread and extinction limits over solid fuels. Those boundary-layer thresholds calibrate Earth smoldering models in oxygen-depleted peatlands, timber duff, and post-fire mop-up zones.',
+    evidence:
+      'BASS-II observed sustained burning down to low opposed flow rates before radiative losses force extinction.',
     href: '/atlas',
-    cta: 'Inspect BASS-II flow records',
+    cta: 'Inspect BASS-II records →',
   },
   {
     id: 'propulsion',
-    eyebrow: 'Terrestrial Transfer · 02',
-    title: 'Cleaner Lean-Burn & Low-Soot Propulsion',
-    nasaLink: 'Diffusion-Dominated Spherical Flames & Soot-Free Regimes',
+    num: '02',
+    tag: 'Clean Propulsion',
+    title: 'Lean-Burn & Low-Soot Flame Regimes',
+    mechanism: 'Diffusion-Dominated Spherical Flames',
     description:
-      'Buoyancy-free flames burn cooler, rounder, and with dramatically reduced soot inception. Isolating molecular diffusion and radiative cooling in orbital tests helps terrestrial turbine and internal-combustion engineers design ultra-lean, low-particulate burners without turbulent buoyancy masking reaction kinetics.',
-    evidence: 'Microgravity tests isolate blue, soot-free reaction zones at oxygen concentrations where 1 g flames produce luminous soot.',
+      'Buoyancy-free flames burn cooler, rounder, and with sharply reduced soot inception. Isolating molecular diffusion and radiative cooling helps terrestrial turbine and engine engineers design ultra-lean, low-particulate burners without buoyancy masking kinetics.',
+    evidence:
+      'Microgravity tests isolate blue, soot-free reaction zones at oxygen levels where 1 g flames produce luminous soot.',
     href: '/lab',
-    cta: 'Compare 0 g vs 1 g in 3D Lab',
+    cta: 'Compare 0 g vs 1 g in 3D Lab →',
   },
   {
     id: 'sensors',
-    eyebrow: 'Terrestrial Transfer · 03',
-    title: 'Multi-Modal Industrial & Enclosed-Space Fire Sensors',
-    nasaLink: 'Saffire Large-Scale Duct Diagnostics & Radiometer Fusion',
+    num: '03',
+    tag: 'Industrial Safety',
+    title: 'Multi-Modal Enclosed-Space Fire Sensors',
+    mechanism: 'Saffire Duct Diagnostics & Radiometer Fusion',
     description:
-      'Conventional ceiling smoke detectors rely on buoyant hot-gas plumes that do not rise in microgravity—and fail in stratified industrial ducts, underground mines, aircraft cargo bays, and submarines. Multi-modal fusion (IR radiometry + gas-phase O₂/CO₂ + airflow telemetry) detects smoldering and radiative anomalies before flashover.',
-    evidence: 'Saffire spacecraft burns demonstrate how ducted airflow, pressure, and multi-sensor signatures diverge from open-room 1 g fires.',
+      'Conventional ceiling smoke detectors rely on buoyant plumes that fail in microgravity—and in stratified industrial ducts, underground mines, cargo bays, and submarines. Fusing IR radiometry, O₂/CO₂ telemetry, and airflow catches smoldering before flashover.',
+    evidence:
+      'Saffire spacecraft burns show how ducted airflow, pressure, and multi-sensor signatures diverge from open-room 1 g fires.',
     href: '/challenge',
-    cta: 'Explore 9-Stage SI Pipeline',
+    cta: 'Explore 9-Stage SI Pipeline →',
   },
 ] as const;
 
 export default function ImpactPage() {
   return (
-    <div className="wrap page">
+    <div className="wrap page impact-page">
       <nav aria-label="Breadcrumb" className="crumbs">
         <Link href="/">Home</Link> / Space-to-Earth Impact
       </nav>
 
-      <header className="page-hero">
-        <p className="eyebrow">Objective 4 · Terrestrial Transferability</p>
+      <header className="page-head">
+        <span className="mc-eyebrow">Objective 4 · Terrestrial Transferability</span>
         <h1>From Orbital Fire Safety to Earth</h1>
         <p className="lede">
           Removing gravity strips away buoyant convection, revealing fundamental flame physics across{' '}
           {fullSources.length} NASA technical reports and {fullFindings.length} verified findings. Here is how
-          microgravity combustion science directly improves fire safety and clean energy on Earth.
+          microgravity combustion science directly informs fire safety and clean combustion on Earth.
         </p>
       </header>
 
-      <div className="grid-3" style={{ marginTop: 24 }}>
+      <section className="impact-grid" aria-label="Space-to-Earth transfer pillars">
         {PILLARS.map((p) => (
-          <article
-            key={p.id}
-            className="panel stack"
-            style={{
-              justifyContent: 'space-between',
-              gap: 16,
-              background:
-                'radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.12), transparent 55%), radial-gradient(circle at 10% 95%, rgba(255, 176, 32, 0.1), transparent 50%), rgba(13, 20, 38, 0.78)',
-              borderColor: 'rgba(125, 211, 252, 0.24)',
-            }}
-          >
-            <div className="stack" style={{ gap: 10 }}>
-              <p className="eyebrow" style={{ margin: 0 }}>{p.eyebrow}</p>
-              <h2 style={{ fontSize: 'var(--step-1)', margin: 0 }}>{p.title}</h2>
-              <p className="meta" style={{ color: '#38bdf8', margin: 0 }}>{p.nasaLink}</p>
-              <p style={{ margin: 0 }}>{p.description}</p>
-              <blockquote style={{ margin: 0, paddingLeft: 12, borderLeft: '2px solid rgba(255,176,32,0.5)', fontSize: '0.92rem', opacity: 0.9 }}>
-                {p.evidence}
-              </blockquote>
+          <article key={p.id} className="impact-card">
+            <div className="stack" style={{ gap: 12 }}>
+              <div className="impact-card-head">
+                <span className="impact-num">{p.num}</span>
+                <span className="impact-tag">{p.tag}</span>
+              </div>
+              <h2>{p.title}</h2>
+              <p className="impact-mech">{p.mechanism}</p>
+              <p className="impact-desc">{p.description}</p>
+              <blockquote className="impact-quote">{p.evidence}</blockquote>
             </div>
             <div>
-              <Link className="btn btn-quiet btn-sm" href={p.href}>{p.cta}</Link>
+              <Link className="btn btn-quiet btn-sm" href={p.href}>
+                {p.cta}
+              </Link>
             </div>
           </article>
         ))}
-      </div>
+      </section>
 
-      <section className="panel" style={{ marginTop: 28 }}>
-        <p className="eyebrow">Scientific Honesty Boundary</p>
-        <p className="meta" style={{ margin: 0 }}>
-          AstraFlame separates <strong>physical mechanism transfer</strong> (e.g., diffusion-controlled extinction, multi-modal sensor fusion)
-          from <strong>direct numerical extrapolation</strong>. Quantitative predictions for untested terrestrial or lunar geometries remain gated
-          by our Physics Domain Safety Gate in <Link href="/model-lab">Model Lab</Link>.
+      <section className="impact-boundary" aria-label="Scientific honesty boundary">
+        <h2>Scientific Honesty Boundary: Mechanism Transfer vs. Extrapolation</h2>
+        <p>
+          AstraFlame separates <strong>physical mechanism transfer</strong> (diffusion-controlled extinction,
+          multi-modal sensor fusion) from <strong>direct numerical extrapolation</strong>. Quantitative predictions for
+          untested terrestrial or lunar geometries remain gated by our Physics Domain Safety Gate in{' '}
+          <Link href="/model-lab">Model Lab</Link>.
         </p>
       </section>
     </div>
