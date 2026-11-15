@@ -33,7 +33,10 @@ body { margin: 0; font: 400 var(--step-0)/1.6 var(--body); background: var(--clo
   --accent-text: var(--ultra); --cyan-text: var(--mint-ink); --focus: var(--ultra);
   --k-observed: var(--mint-ink); --k-derived: var(--ultra); --k-interp: var(--coral-ink); --k-analog: var(--violet-ink); --k-gap: var(--sun-ink); --k-blocked: var(--coral-ink);
   --kf-observed: var(--mint); --kf-derived: var(--lav); --kf-interp: var(--coral); --kf-analog: #b9a6ff; --kf-gap: var(--sun); --kf-blocked: var(--coral);
-  background: var(--cloud); color: var(--fg); min-height: 100vh; display: flex; flex-direction: column; color-scheme: light; }
+  background: var(--cloud);
+  background-image: radial-gradient(rgba(15, 82, 94, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--fg); min-height: 100vh; display: flex; flex-direction: column; color-scheme: light; }
 .sheet { position: relative; flex: 1; padding-block: clamp(24px, 4vw, 48px) clamp(48px, 7vw, 96px); }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 .5em; text-wrap: balance; font-variation-settings: 'wdth' 85; }
