@@ -6,8 +6,9 @@ import {
   computeFlameEnvelope,
   type GravityRegimeId,
 } from './viz/flame-physics';
-import { FlameMorphologySvg } from './viz/flame-morphology-svg';
-import { GravityMorphologyStrip, TelemetryGauge } from './viz/telemetry-gauges';
+import { FlameMorphologyThree } from './viz/flame-morphology-three';
+import { GravityLadderThree } from './viz/gravity-ladder-three';
+import { TelemetryGauge } from './viz/telemetry-gauges';
 import { GravitySweepChart } from './viz/gravity-sweep-chart';
 
 const PRESETS: ReadonlyArray<{
@@ -63,16 +64,24 @@ export function HomeWorkbench() {
           {/* Left: Live SVG Cutaway + Controls + 4-Gravity Ladder */}
           <div className="hw-card">
             <div className="hw-presets" role="group" aria-label="Telemetry presets">
-              {PRESETS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className="mc-pill"
-                  onClick={() => applyPreset(p)}
-                >
-                  {p.label}
-                </button>
-              ))}
+              {PRESETS.map((p) => {
+                const isActive =
+                  gravity === p.gravity &&
+                  Math.abs(o2 - p.o2) < 0.05 &&
+                  flow === p.flow &&
+                  Math.abs(pressureKpa - p.pressureKpa) < 0.2;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`mc-pill ${isActive ? 'is-active' : ''}`}
+                    aria-pressed={isActive}
+                    onClick={() => applyPreset(p)}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="hw-controls">
@@ -111,7 +120,7 @@ export function HomeWorkbench() {
               </label>
             </div>
 
-            <FlameMorphologySvg g={g} o2={o2} flow={flow} pressureKpa={pressureKpa} />
+            <FlameMorphologyThree g={g} o2={o2} flow={flow} pressureKpa={pressureKpa} />
 
             <div className="hw-gauges">
               <TelemetryGauge label="Gravity" value={g} unit="g" min={0} max={1} accent="amber" />
@@ -125,7 +134,7 @@ export function HomeWorkbench() {
           <div className="hw-side">
             <div className="hw-card">
               <h3 className="hw-subhead">4-Gravity Morphology Ladder &amp; Sweep</h3>
-              <GravityMorphologyStrip
+              <GravityLadderThree
                 activeGravity={gravity}
                 o2={o2}
                 flow={flow}
