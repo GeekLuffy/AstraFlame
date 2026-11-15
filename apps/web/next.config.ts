@@ -5,7 +5,7 @@ const config: NextConfig = {
   },
   transpilePackages: ['@astraflame/shared', '@astraflame/science', '@astraflame/game-core'],
   poweredByHeader: false,
-  experimental: { cpus: 1 },
+  experimental: { cpus: 1, agentUpgrade: 'security' },
   async headers() {
     const common = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
