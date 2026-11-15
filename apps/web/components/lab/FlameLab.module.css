@@ -1708,3 +1708,311 @@
 .inlineLink:hover {
   color: var(--flame);
 }
+
+/* ============================================================================
+ * AstraFlame Ocean-Teal & Warm-Cream Workbench Unification (Commit 1)
+ * Keeps the 3D WebGL combustion stage deep dark while unifying the surrounding
+ * controls, evidence inspector, and bottom dock with the rest of AstraFlame.
+ * ========================================================================== */
+.lab {
+  --void: #fffaf3;
+  --panel: #f2f8f8;
+  --lab-panel: #f2f8f8;
+  --lab-card: #fffaf3;
+  --lab-deep: #f8f4ec;
+  --rule: rgba(9, 46, 56, 0.16);
+  --rule-strong: #092e38;
+  --lab-line: rgba(9, 46, 56, 0.22);
+  --ink: #092e38;
+  --muted: #1c3a43;
+  --faint: #3f5860;
+  --signal: #0f525e;
+  --flame: #c2410c;
+  --quench: #0369a1;
+  --inert: #475569;
+  --unknown: #c2410c;
+  --lab-warm: #c2410c;
+  --lab-amber: #b45309;
+  --coral: #be123c;
+
+  height: auto;
+  min-height: calc(100dvh - 76px);
+  overflow: visible;
+  background: var(--lab-deep);
+  color: var(--ink);
+  color-scheme: light;
+  grid-template:
+    "top top top" auto
+    "left center right" auto
+    "dock dock dock" auto
+    / minmax(280px, 310px) minmax(0, 1.35fr) minmax(320px, 370px);
+}
+
+.top {
+  background: #092e38;
+  color: #fffaf3;
+  border-bottom: 2.5px solid #092e38;
+}
+
+.top .brand {
+  color: #fffaf3;
+}
+
+.top .modes {
+  background: #051921;
+  border-color: rgba(20, 184, 166, 0.45);
+}
+
+.top .modes button {
+  color: #ccfbf1;
+}
+
+.top .modes button[aria-checked="true"] {
+  background: #fffaf3;
+  color: #092e38;
+}
+
+.top .indicator,
+.top .status,
+.top .fast {
+  color: #ccfbf1;
+}
+
+.left,
+.right {
+  background: #f2f8f8;
+  border-color: #092e38;
+  color: #092e38;
+  overflow: visible;
+}
+
+.left {
+  border-right: 2px solid #092e38;
+}
+
+.right {
+  border-left: 2px solid #092e38;
+}
+
+.center {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 16px 20px;
+  overflow: visible;
+  background: #fffaf3;
+}
+
+.stage {
+  position: relative;
+  inset: auto;
+  min-height: clamp(380px, 50vh, 500px);
+  border-radius: 18px;
+  border: 2.5px solid #092e38;
+  box-shadow: 6px 6px 0 #092e38;
+  background: #051921;
+  overflow: hidden;
+}
+
+.hud {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+}
+
+.hud dl div {
+  background: #fffaf3;
+  border: 1.5px solid #092e38;
+  box-shadow: 2px 2px 0 #092e38;
+  backdrop-filter: none;
+}
+
+.hud dt {
+  color: #0f525e;
+}
+
+.hud dd {
+  color: #092e38;
+}
+
+.tag {
+  background: #eef7f7;
+  color: #092e38;
+  border: 1.5px solid #092e38;
+  box-shadow: 2px 2px 0 #092e38;
+  backdrop-filter: none;
+}
+
+.tag[data-visual="nasa"] {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #065f46;
+}
+
+.tag[data-visual="conceptual"] {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #c2410c;
+}
+
+.tag[data-visual="unknown"] {
+  background: #ffe4e6;
+  color: #9f1239;
+  border-color: #be123c;
+}
+
+.controls h2,
+.controls .h,
+.cardTitle,
+.meter b,
+.edge h2,
+.missions h3 {
+  color: #092e38;
+}
+
+.presets button,
+.seg4 label,
+.materials label,
+.chips button,
+.card,
+.meter,
+.distance li {
+  background: #fffaf3;
+  border: 1.5px solid #092e38;
+  color: #092e38;
+  box-shadow: 2px 2px 0 rgba(9, 46, 56, 0.14);
+}
+
+.presets button[aria-pressed="true"],
+.chips button[aria-pressed="true"],
+.seg4 label:has(input:checked),
+.materials label:has(input:checked) {
+  background: #0f525e;
+  color: #ffffff;
+  border-color: #092e38;
+}
+
+.presets button[aria-pressed="true"] small,
+.seg4 label:has(input:checked) small,
+.materials label:has(input:checked) small {
+  color: #ccfbf1;
+}
+
+.actions {
+  background: #f2f8f8;
+  border-top: 1.5px solid #092e38;
+}
+
+.actions .run {
+  background: #ea580c;
+  color: #ffffff;
+  border: 2px solid #092e38;
+  box-shadow: 3px 3px 0 #092e38;
+}
+
+.actions button:not(.run),
+.ghostBtn {
+  background: #fffaf3;
+  color: #092e38;
+  border: 1.5px solid #092e38;
+}
+
+.edge {
+  background: #fff4e5;
+  border: 2px solid #c2410c;
+  color: #431407;
+}
+
+.edge .cta {
+  background: #c2410c;
+  color: #ffffff;
+  border: 1.5px solid #092e38;
+}
+
+.observed {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #065f46;
+}
+
+.restraint {
+  background: #ffe4e6;
+  color: #881337;
+  border-color: #be123c;
+}
+
+.verdict {
+  background: #eef7f7;
+  color: #092e38;
+  border: 2px solid #092e38;
+  box-shadow: 4px 4px 0 #092e38;
+}
+
+.dock {
+  background: #f2f8f8;
+  border-top: 2px solid #092e38;
+  color: #092e38;
+}
+
+.tabs button {
+  background: #fffaf3;
+  color: #092e38;
+  border: 1.5px solid #092e38;
+}
+
+.tabs button[aria-selected="true"] {
+  background: #0f525e;
+  color: #ffffff;
+}
+
+.tray {
+  background: #fffaf3;
+  border-top: 1.5px solid #092e38;
+}
+
+.notebook li,
+.compare .col,
+.missions ol li,
+.patches li {
+  background: #f2f8f8;
+  border: 1.5px solid #092e38;
+  color: #092e38;
+}
+
+.modal > div {
+  background: #fffaf3;
+  color: #092e38;
+  border: 2.5px solid #092e38;
+  box-shadow: 8px 8px 0 #092e38;
+}
+
+.modal button {
+  background: #0f525e;
+  color: #ffffff;
+  border: 1.5px solid #092e38;
+}
+
+@media (max-width: 1120px) {
+  .lab {
+    grid-template:
+      "top" auto
+      "center" auto
+      "left" auto
+      "right" auto
+      "dock" auto
+      / minmax(0, 1fr);
+  }
+  .left,
+  .right {
+    border-right: 0;
+    border-left: 0;
+    border-top: 2px solid #092e38;
+  }
+}

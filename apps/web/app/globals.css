@@ -1976,26 +1976,26 @@ body:has([data-flame-lab]) .site-footer {
 .lab-protocol-rail li {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: rgba(9, 46, 56, 0.88);
-  border: 1.5px solid rgba(20, 184, 166, 0.25);
-  font: 700 0.72rem/1 var(--mono);
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #eef7f7;
+  border: 1.5px solid #092e38;
+  font: 700 0.74rem/1 var(--mono);
   text-transform: capitalize;
-  color: #ccfbf1;
+  color: #092e38;
 }
-.lab-protocol-rail li span { color: #14b8a6; }
+.lab-protocol-rail li span { color: #0f525e; font-weight: 800; }
 .lab-protocol-rail li[data-state="now"] {
-  border-color: #f97316;
-  background: rgba(249, 115, 22, 0.2);
-  color: #fffaf3;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  border-color: #c2410c;
+  background: #ffedd5;
+  color: #431407;
+  box-shadow: 2px 2px 0 #092e38;
 }
 .lab-protocol-rail li[data-state="done"] {
-  border-color: #14b8a6;
-  background: rgba(20, 184, 166, 0.2);
-  color: #5eead4;
+  border-color: #0f766e;
+  background: #d1fae5;
+  color: #065f46;
 }
 .lab-gauges-row {
   display: grid;
