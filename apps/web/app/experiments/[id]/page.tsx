@@ -107,6 +107,16 @@ export default async function Page({ params }: Props) {
               </p>
             </section>
           )}
+          <section className="panel">
+            <p className="eyebrow">Hardware CAD Schematic</p>
+            <div style={{ marginTop: 10, borderRadius: 12, overflow: 'hidden', border: '1.5px solid #092e38', background: '#ffffff' }}>
+              <img
+                src={rec.family === 'saffire' ? '/cad/saffire-duct.svg' : rec.family === 'luci' ? '/cad/lunar-dome.svg' : '/cad/bass2-duct.svg'}
+                alt={`${familyName} CAD engineering schematic`}
+                style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 340, objectFit: 'contain' }}
+              />
+            </div>
+          </section>
           <div className="actions">
             <Link className="btn btn-primary" href="/atlas">Back to Experiment Atlas</Link>
             <Link className="btn btn-quiet" href="/compare">Compare Records</Link>
@@ -143,6 +153,9 @@ export default async function Page({ params }: Props) {
           </section>}
           <section aria-labelledby="app">
             <h2 id="app">The instrument, part by part</h2>
+            <div style={{ margin: '12px 0 18px', borderRadius: 14, overflow: 'hidden', border: '2px solid #092e38', background: '#ffffff', boxShadow: '4px 4px 0 #092e38' }}>
+              <img src="/cad/bass2-duct.svg" alt="BASS-II Flow Duct CAD engineering schematic" style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 360, objectFit: 'contain' }} />
+            </div>
             <p className="meta">Select a part or a run condition. Hardware notes come from the report&apos;s hardware description; run conditions come from this record.</p>
             <Apparatus items={apparatusItems(e)} sources={sources} />
           </section>
