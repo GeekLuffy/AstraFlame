@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Chamber, type Phase, type Shown } from "./Chamber";
 import { Chamber3D } from "./Chamber3D";
 import { TelemetryStrip } from "./TelemetryStrip";
-import { TelemetryGauge } from "@/components/viz/telemetry-gauges";
 import { EvidenceSpace } from "@/components/EvidenceSpace";
 import { buildEvidence } from "@/lib/ask-core";
 import { evidenceRecords, experiments, findings, getSource, luciRuns, pdfLink, saffireRuns } from "@/lib/data";
@@ -128,13 +127,13 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
   const setup = (
     <div className={styles.controls}>
       <section aria-labelledby="lab-presets">
-        <h2 id="lab-presets" className={styles.h}>Mission presets</h2>
+        <h2 id="lab-presets" className={styles.h}>1 · Mission presets</h2>
         <div className={styles.presets}>
           {PRESETS.map((p) => <button type="button" key={p.id} onClick={() => loadCfg(p.cfg)} aria-pressed={JSON.stringify(p.cfg) === JSON.stringify(cfg)}><b>{p.label}</b><small>{p.note}</small></button>)}
         </div>
       </section>
       <fieldset className={styles.seg4}>
-        <legend className={styles.h}>Gravity</legend>
+        <legend className={styles.h}>2 · Gravity &amp; atmosphere</legend>
         {GRAVS.map((g) => <label key={g.id}><input type="radio" name="lab-g" checked={cfg.gravity === g.id} onChange={() => set("gravity", g.id)} /><b>{g.label}</b><small>{g.glyph}</small></label>)}
       </fieldset>
       <div className={styles.field}>
@@ -154,7 +153,7 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
         <small className={styles.note}>NASA tests in this atlas span 54–101 kPa (Saffire IV–VI and BASS-II).</small>
       </div>
       <fieldset className={styles.materials}>
-        <legend className={styles.h}>Material</legend>
+        <legend className={styles.h}>3 · Sample material</legend>
         {MATERIALS.map((m) => <label key={m.id}><input type="radio" name="lab-m" checked={cfg.material === m.id} onChange={() => set("material", m.id)} />{sci ? m.id : m.explorer}<small>{evidenceRecords.filter((r) => r.material === m.id).length} NASA tests</small></label>)}
       </fieldset>
     </div>
@@ -440,12 +439,6 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
             );
           })}
         </ol>
-        <div className="lab-gauges-row" aria-label="Live SVG telemetry dials">
-          <TelemetryGauge label="Oxygen" value={cfg.o2} unit="%" min={14} max={36} accent="cyan" />
-          <TelemetryGauge label="Airflow" value={cfg.flow} unit="cm/s" min={0} max={20} accent="mint" />
-          <TelemetryGauge label="Pressure" value={cfg.kpa} unit="kPa" min={50} max={105} accent="amber" />
-          <TelemetryGauge label="O₂ Partial" value={Number(((cfg.o2 / 100) * cfg.kpa).toFixed(1))} unit="kPa" min={10} max={30} accent="cyan" />
-        </div>
         <TelemetryStrip cfg={cfg} phase={phase} shown={shown} />
         {phase === "result" && resultIsCurrent && (
           <p className={styles.verdict} data-cls={a.cls} key={pulse}>
