@@ -89,6 +89,77 @@ export default function ImpactPage() {
         ))}
       </section>
 
+      <section className="impact-cad-section" aria-labelledby="impact-cad-title">
+        <div className="impact-cad-head">
+          <span className="impact-tag">Open STEM Hardware Kit</span>
+          <h2 id="impact-cad-title">3D-Printable Classroom Models &amp; Engineering Blueprints</h2>
+          <p>
+            Watertight manifold CAD models (<code>.stl</code> for 3D printing, <code>.glb</code> for WebGL) and
+            dimensioned vector blueprints (<code>.svg</code>) so schools, labs, and makerspaces can inspect or print
+            microgravity combustion hardware.
+          </p>
+        </div>
+
+        <div className="impact-cad-grid">
+          <article className="impact-cad-card">
+            <div className="impact-cad-preview">
+              <img src="/cad/bass2-duct.svg" alt="Dimensioned CAD blueprint of the BASS-II flow duct" />
+            </div>
+            <h3>BASS-II Flow Duct</h3>
+            <p>Beveled housing, quartz viewport, fan shroud, sample clamp, and N₂ quench nozzle.</p>
+            <div className="impact-cad-links">
+              <a className="btn btn-primary btn-sm" href="/cad/bass2-duct.stl" download>
+                Download .STL
+              </a>
+              <a className="btn btn-quiet btn-sm" href="/cad/bass2-duct.glb" download>
+                Download .GLB
+              </a>
+              <a className="btn btn-quiet btn-sm" href="/cad/bass2-duct.svg" target="_blank" rel="noreferrer">
+                Blueprint .SVG ↗
+              </a>
+            </div>
+          </article>
+
+          <article className="impact-cad-card">
+            <div className="impact-cad-preview">
+              <img src="/cad/saffire-duct.svg" alt="Dimensioned CAD blueprint of the Cygnus Saffire duct" />
+            </div>
+            <h3>Cygnus Saffire Duct</h3>
+            <p>Large-scale ribbed spacecraft cargo-module duct with central PMMA fuel slab.</p>
+            <div className="impact-cad-links">
+              <a className="btn btn-primary btn-sm" href="/cad/saffire-duct.stl" download>
+                Download .STL
+              </a>
+              <a className="btn btn-quiet btn-sm" href="/cad/saffire-duct.glb" download>
+                Download .GLB
+              </a>
+              <a className="btn btn-quiet btn-sm" href="/cad/saffire-duct.svg" target="_blank" rel="noreferrer">
+                Blueprint .SVG ↗
+              </a>
+            </div>
+          </article>
+
+          <article className="impact-cad-card">
+            <div className="impact-cad-preview">
+              <img src="/cad/lunar-dome.svg" alt="Dimensioned CAD blueprint of the Artemis Lunar Habitat dome" />
+            </div>
+            <h3>Lunar Habitat Dome</h3>
+            <p>Shelled 0.17 g surface habitat dome with airlock hatch for classroom fire-safety demos.</p>
+            <div className="impact-cad-links">
+              <a className="btn btn-primary btn-sm" href="/cad/lunar-dome.stl" download>
+                Download .STL
+              </a>
+              <a className="btn btn-quiet btn-sm" href="/cad/lunar-dome.glb" download>
+                Download .GLB
+              </a>
+              <a className="btn btn-quiet btn-sm" href="/cad/lunar-dome.svg" target="_blank" rel="noreferrer">
+                Blueprint .SVG ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="impact-boundary" aria-label="Scientific honesty boundary">
         <h2>Scientific Honesty Boundary: Mechanism Transfer vs. Extrapolation</h2>
         <p>

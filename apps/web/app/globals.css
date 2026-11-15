@@ -4772,6 +4772,92 @@ html, body { overflow-x: clip; }
   border-radius: 18px;
 }
 
+/* Open STEM CAD Kit on /impact */
+.impact-cad-section {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: #f2f8f8;
+  border: 2px solid #092e38;
+  box-shadow: 6px 6px 0 #092e38;
+}
+
+.impact-cad-head {
+  display: grid;
+  gap: 6px;
+}
+
+.impact-cad-head h2 {
+  margin: 0;
+  color: #092e38;
+}
+
+.impact-cad-head p {
+  margin: 0;
+  color: #1c3a43;
+  max-width: 72ch;
+}
+
+.impact-cad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.impact-cad-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fffaf3;
+  border: 2px solid #092e38;
+  box-shadow: 4px 4px 0 #092e38;
+  align-content: start;
+}
+
+.impact-cad-preview {
+  border-radius: 10px;
+  border: 1.5px solid #092e38;
+  background: #ffffff;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+}
+
+.impact-cad-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.impact-cad-card h3 {
+  margin: 0;
+  color: #092e38;
+}
+
+.impact-cad-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #3f5860;
+}
+
+.impact-cad-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .impact-cad-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hw-card,
   .cs-col,
