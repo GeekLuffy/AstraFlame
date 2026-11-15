@@ -2048,6 +2048,18 @@
   color: #092e38;
 }
 
+.runActions button {
+  background: #fffaf3;
+  color: #092e38;
+  border: 1.5px solid #092e38;
+}
+
+.runActions button[aria-pressed="true"] {
+  background: #0f525e;
+  color: #ffffff;
+  border-color: #092e38;
+}
+
 .modal > div {
   background: #fffaf3;
   color: #092e38;
