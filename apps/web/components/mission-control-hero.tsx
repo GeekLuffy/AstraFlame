@@ -315,26 +315,26 @@ export function MissionControlHero({ summary, matrix }: Props) {
               </div>
 
               {/* Semi-circular telemetry gauge SVG */}
-              <svg viewBox="0 0 180 100" className="c-gauge-svg" aria-hidden="true">
+              <svg viewBox="0 0 180 105" className="c-gauge-svg" aria-hidden="true">
                 <path
-                  d="M 22 86 A 68 68 0 0 1 158 86"
+                  d="M 18 80 A 72 72 0 0 1 162 80"
                   fill="none"
                   stroke="#dfe3ff"
-                  strokeWidth="16"
+                  strokeWidth="15"
                   strokeLinecap="round"
                 />
                 <path
-                  d="M 22 86 A 68 68 0 0 1 158 86"
+                  d="M 18 80 A 72 72 0 0 1 162 80"
                   fill="none"
                   stroke={gateColor}
-                  strokeWidth="16"
-                  strokeDasharray={activeCell.gateStatus === 'in' ? '185 220' : activeCell.gateStatus === 'near' ? '120 220' : '65 220'}
+                  strokeWidth="15"
+                  strokeDasharray={activeCell.gateStatus === 'in' ? '195 230' : activeCell.gateStatus === 'near' ? '125 230' : '70 230'}
                   strokeLinecap="round"
                 />
-                <text x="90" y="67" textAnchor="middle" fill="#131942" fontSize="16" fontWeight="800" fontFamily="monospace">
+                <text x="90" y="64" textAnchor="middle" fill="#131942" fontSize="17" fontWeight="800" fontFamily="monospace">
                   {activeCell.prediction ? `${activeCell.prediction.pPct}%` : 'ABSTAIN'}
                 </text>
-                <text x="90" y="86" textAnchor="middle" fill="#4f5885" fontSize="8.5" fontWeight="700" fontFamily="monospace">
+                <text x="90" y="96" textAnchor="middle" fill="#4f5885" fontSize="8.5" fontWeight="700" fontFamily="monospace">
                   {activeCell.o2}% O₂ · {activeCell.ppO2Kpa.toFixed(1)} kPa ppO₂
                 </text>
               </svg>
