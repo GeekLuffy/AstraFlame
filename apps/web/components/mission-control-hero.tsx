@@ -5,8 +5,8 @@ import Link from 'next/link';
 import type { CORPUS_SUMMARY, NormalizedCorpusRecord } from '@astraflame/science';
 import type { Check, GravityChoice, ModelMaterial, Status } from '../lib/model-lab';
 import { AuraAvatar, type AuraState } from './aura-avatar';
+import { GloveboxThreeCanvas } from './viz/glovebox-three-canvas';
 import { Hero3DPod } from './viz/hero-3d-pod';
-import { OrbitalChamber3DSvg } from './viz/orbital-chamber-3d-svg';
 import { OrbitalSkyBackdrop } from './viz/orbital-sky-backdrop';
 
 export type CorpusSummary = typeof CORPUS_SUMMARY;
@@ -443,7 +443,7 @@ export function MissionControlHero({ summary, matrix }: Props) {
               </div>
             </div>
 
-            <OrbitalChamber3DSvg
+            <GloveboxThreeCanvas
               envName={activeCell.envName}
               o2Pct={activeCell.o2}
               kpa={activeCell.kpa}

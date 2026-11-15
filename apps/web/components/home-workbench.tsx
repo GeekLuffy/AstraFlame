@@ -121,7 +121,7 @@ export function HomeWorkbench() {
             </div>
           </div>
 
-          {/* Right: 4-Gravity Ladder + Sweep Chart + NASA Flight Media Exhibit */}
+          {/* Right: 4-Gravity Ladder + Sweep Chart */}
           <div className="hw-side">
             <div className="hw-card">
               <h3 className="hw-subhead">4-Gravity Morphology Ladder &amp; Sweep</h3>
@@ -134,60 +134,61 @@ export function HomeWorkbench() {
               />
               <GravitySweepChart g={g} o2={o2} flow={flow} pressureKpa={pressureKpa} />
             </div>
+          </div>
+        </div>
 
-            <div className="hw-card">
-              <div className="hw-media-head">
-                <div>
-                  <span className="mc-eyebrow">Real NASA Flight Imagery</span>
-                  <h3 className="hw-subhead">Orbital Glovebox vs. Full-Scale Cygnus</h3>
-                </div>
-                <div className="mc-toggle-group" role="group" aria-label="Select Saffire video">
-                  <button
-                    type="button"
-                    className={scaleTab === 'saffire5' ? 'is-active' : ''}
-                    onClick={() => setScaleTab('saffire5')}
-                  >
-                    Saffire-V
-                  </button>
-                  <button
-                    type="button"
-                    className={scaleTab === 'saffire6' ? 'is-active' : ''}
-                    onClick={() => setScaleTab('saffire6')}
-                  >
-                    Saffire-VI
-                  </button>
-                </div>
-              </div>
-
-              <div className="hw-media-pair">
-                <figure className="hw-media-fig">
-                  <img
-                    src="/media/bass2-reduced-o2-gmt213/image.jpg"
-                    alt="NASA BASS-II reduced-oxygen flame inside the ISS Microgravity Science Glovebox"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <b>BASS-II (ISS Glovebox)</b>
-                    <span>Centimeter-scale solid fuel test in reduced O₂ (~17.4%)</span>
-                  </figcaption>
-                </figure>
-                <figure className="hw-media-fig">
-                  <video
-                    key={scaleTab}
-                    src={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/video.mp4' : '/media/saffire-vi-pmma/video.mp4'}
-                    poster={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/poster.jpg' : '/media/saffire-vi-pmma/poster.jpg'}
-                    controls
-                    muted
-                    playsInline
-                    preload="metadata"
-                  />
-                  <figcaption>
-                    <b>{scaleTab === 'saffire5' ? 'Saffire-V (Cygnus)' : 'Saffire-VI (Cygnus)'}</b>
-                    <span>Large-scale uncrewed spacecraft ducted fire propagation</span>
-                  </figcaption>
-                </figure>
-              </div>
+        {/* Bottom Row: Full-Width 2-Up NASA Flight Imagery Strip */}
+        <div className="hw-card hw-media-band">
+          <div className="hw-media-head">
+            <div>
+              <span className="mc-eyebrow">Real NASA Flight Imagery</span>
+              <h3 className="hw-subhead">Orbital Glovebox (BASS-II) vs. Full-Scale Cygnus (Saffire)</h3>
             </div>
+            <div className="mc-toggle-group" role="group" aria-label="Select Saffire video">
+              <button
+                type="button"
+                className={scaleTab === 'saffire5' ? 'is-active' : ''}
+                onClick={() => setScaleTab('saffire5')}
+              >
+                Saffire-V
+              </button>
+              <button
+                type="button"
+                className={scaleTab === 'saffire6' ? 'is-active' : ''}
+                onClick={() => setScaleTab('saffire6')}
+              >
+                Saffire-VI
+              </button>
+            </div>
+          </div>
+
+          <div className="hw-media-pair">
+            <figure className="hw-media-fig">
+              <img
+                src="/media/bass2-reduced-o2-gmt213/image.jpg"
+                alt="NASA BASS-II reduced-oxygen flame inside the ISS Microgravity Science Glovebox"
+                loading="lazy"
+              />
+              <figcaption>
+                <b>BASS-II (ISS Glovebox)</b>
+                <span>Centimeter-scale solid fuel test in reduced O₂ (~17.4%)</span>
+              </figcaption>
+            </figure>
+            <figure className="hw-media-fig">
+              <video
+                key={scaleTab}
+                src={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/video.mp4' : '/media/saffire-vi-pmma/video.mp4'}
+                poster={scaleTab === 'saffire5' ? '/media/saffire-v-ribs/poster.jpg' : '/media/saffire-vi-pmma/poster.jpg'}
+                controls
+                muted
+                playsInline
+                preload="metadata"
+              />
+              <figcaption>
+                <b>{scaleTab === 'saffire5' ? 'Saffire-V (Cygnus)' : 'Saffire-VI (Cygnus)'}</b>
+                <span>Large-scale uncrewed spacecraft ducted fire propagation</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
