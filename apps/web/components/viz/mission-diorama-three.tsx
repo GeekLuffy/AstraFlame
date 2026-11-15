@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { createFlameShaderMaterial } from './flame-shader';
+import {
+  createFlameShaderMaterial,
+  createSoftGlowTexture,
+} from './flame-shader';
 
 export type MissionDioramaId =
   | 'station-arrival'
@@ -34,7 +37,7 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
     }
 
     const width = Math.max(container.clientWidth, 240);
-    const height = Math.max(container.clientHeight, compact ? 168 : 240);
+    const height = Math.max(container.clientHeight, compact ? 174 : 240);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -47,10 +50,10 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
     camera.lookAt(0, 0.15, 0);
 
     scene.add(new THREE.AmbientLight(0xd9f7f4, 0.78));
-    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.15);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.2);
     keyLight.position.set(2.8, 4.2, 3.2);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x14b8a6, 0.72);
+    const rimLight = new THREE.DirectionalLight(0x14b8a6, 0.78);
     rimLight.position.set(-3.0, 2.0, -2.5);
     scene.add(rimLight);
 
@@ -63,54 +66,89 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       return item;
     };
 
-    // Base plinth
-    const plinthGeo = track(new THREE.CylinderGeometry(1.18, 1.28, 0.16, 36));
+    const glowTex = createSoftGlowTexture();
+    if (glowTex) track(glowTex);
+
+    // Base plinth + soft radial floor halo
+    const plinthGeo = track(new THREE.CylinderGeometry(1.18, 1.28, 0.14, 42));
     const plinthMat = track(
       new THREE.MeshStandardMaterial({
         color: 0x0f3b46,
-        metalness: 0.65,
-        roughness: 0.32,
+        metalness: 0.72,
+        roughness: 0.28,
       }),
     );
     const plinth = new THREE.Mesh(plinthGeo, plinthMat);
     plinth.position.y = -0.62;
     rig.add(plinth);
 
-    const ringGeo = track(new THREE.TorusGeometry(1.18, 0.022, 10, 48));
+    const ringGeo = track(new THREE.TorusGeometry(1.18, 0.022, 12, 48));
     const ringMat = track(
       new THREE.MeshBasicMaterial({
         color: missionId === 'bass-assembly' ? 0xf97316 : 0x2dd4bf,
         transparent: true,
-        opacity: 0.75,
+        opacity: 0.78,
       }),
     );
     const baseRing = new THREE.Mesh(ringGeo, ringMat);
     baseRing.rotation.x = Math.PI / 2;
-    baseRing.position.y = -0.53;
+    baseRing.position.y = -0.54;
     rig.add(baseRing);
 
-    let flameMat: THREE.ShaderMaterial | null = null;
+    const floorDiscGeo = track(new THREE.PlaneGeometry(2.6, 2.6));
+    const floorDiscMat = track(
+      new THREE.MeshBasicMaterial({
+        map: glowTex ?? undefined,
+        color: missionId === 'bass-assembly' ? 0xf97316 : 0x2dd4bf,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+    const floorGlow = new THREE.Mesh(floorDiscGeo, floorDiscMat);
+    floorGlow.rotation.x = -Math.PI / 2;
+    floorGlow.position.y = -0.53;
+    rig.add(floorGlow);
+
+    const flameMats: THREE.ShaderMaterial[] = [];
     let orbiter: THREE.Object3D | null = null;
+    let flowMesh: THREE.InstancedMesh | null = null;
+    const dummy = new THREE.Object3D();
 
     if (missionId === 'station-arrival') {
-      // Orbital cupola + Earth limb arc + orbiting station
-      const planetGeo = track(new THREE.SphereGeometry(0.68, 32, 24));
+      const planetGeo = track(new THREE.SphereGeometry(0.68, 40, 28));
       const planetMat = track(
         new THREE.MeshStandardMaterial({
           color: 0x0e7490,
           emissive: 0x064e3b,
           emissiveIntensity: 0.35,
-          roughness: 0.45,
-          metalness: 0.15,
+          roughness: 0.4,
+          metalness: 0.18,
         }),
       );
       const planet = new THREE.Mesh(planetGeo, planetMat);
-      planet.position.y = -0.1;
+      planet.position.y = -0.08;
       rig.add(planet);
 
-      const orbitGeo = track(new THREE.TorusGeometry(1.02, 0.015, 8, 48));
+      // Soft atmospheric limb shell
+      const atmoGeo = track(new THREE.SphereGeometry(0.76, 36, 24));
+      const atmoMat = track(
+        new THREE.MeshBasicMaterial({
+          color: 0x5eead4,
+          transparent: true,
+          opacity: 0.16,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      const atmo = new THREE.Mesh(atmoGeo, atmoMat);
+      atmo.position.y = -0.08;
+      rig.add(atmo);
+
+      const orbitGeo = track(new THREE.TorusGeometry(1.04, 0.015, 10, 56));
       const orbitMat = track(
-        new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.55 }),
+        new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.6 }),
       );
       const orbit = new THREE.Mesh(orbitGeo, orbitMat);
       orbit.rotation.x = Math.PI / 2.4;
@@ -119,61 +157,87 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
 
       const satGroup = new THREE.Group();
       const bodyGeo = track(new THREE.BoxGeometry(0.16, 0.1, 0.1));
-      const bodyMat = track(new THREE.MeshStandardMaterial({ color: 0xfffaf3, metalness: 0.7, roughness: 0.25 }));
+      const bodyMat = track(new THREE.MeshStandardMaterial({ color: 0xfffaf3, metalness: 0.78, roughness: 0.22 }));
       satGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
-      const panelGeo = track(new THREE.BoxGeometry(0.52, 0.02, 0.12));
-      const panelMat = track(new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.5, roughness: 0.3 }));
+      const panelGeo = track(new THREE.BoxGeometry(0.54, 0.02, 0.12));
+      const panelMat = track(new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.55, roughness: 0.28 }));
       satGroup.add(new THREE.Mesh(panelGeo, panelMat));
-      satGroup.position.set(1.02, 0.22, 0);
+      satGroup.position.set(1.04, 0.22, 0);
       rig.add(satGroup);
       orbiter = satGroup;
     } else if (missionId === 'bass-assembly') {
-      // 3D BASS-II Flow-Duct Cutaway + Nozzle + Coral alignment ring
-      const ductGeo = track(new THREE.BoxGeometry(1.55, 0.92, 0.92));
+      const ductGeo = track(new THREE.BoxGeometry(1.58, 0.92, 0.92));
       const ductEdges = track(new THREE.EdgesGeometry(ductGeo));
       const ductMat = track(
-        new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.78 }),
+        new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.8 }),
       );
       const duct = new THREE.LineSegments(ductEdges, ductMat);
       duct.position.y = 0.02;
       rig.add(duct);
 
-      const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.26, 28));
-      const nozMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.22 }));
+      const glassMat = track(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x0b3640,
+          transparent: true,
+          opacity: 0.12,
+          roughness: 0.15,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        }),
+      );
+      const glass = new THREE.Mesh(ductGeo, glassMat);
+      glass.position.y = 0.02;
+      rig.add(glass);
+
+      const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.26, 32));
+      const nozMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.86, roughness: 0.2 }));
       const noz = new THREE.Mesh(nozGeo, nozMat);
       noz.position.y = -0.34;
       rig.add(noz);
 
-      const alignGeo = track(new THREE.TorusGeometry(0.28, 0.028, 12, 32));
+      const alignGeo = track(new THREE.TorusGeometry(0.28, 0.028, 12, 36));
       const alignMat = track(new THREE.MeshBasicMaterial({ color: 0xf97316 }));
       const align = new THREE.Mesh(alignGeo, alignMat);
       align.rotation.x = Math.PI / 2;
       align.position.y = -0.18;
       rig.add(align);
       orbiter = align;
+
+      const fGeo = track(new THREE.CylinderGeometry(0.01, 0.01, 0.2, 6));
+      fGeo.rotateZ(Math.PI / 2);
+      const fMat = track(new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.65 }));
+      flowMesh = new THREE.InstancedMesh(fGeo, fMat, 18);
+      rig.add(flowMesh);
     } else if (missionId === 'flame-detective') {
-      // Smooth GLSL 0g Volumetric Flame over calibration burner
-      const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.22, 28));
-      const nozMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.22 }));
+      const nozGeo = track(new THREE.CylinderGeometry(0.18, 0.28, 0.22, 32));
+      const nozMat = track(new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.86, roughness: 0.2 }));
       const noz = new THREE.Mesh(nozGeo, nozMat);
       noz.position.y = -0.38;
       rig.add(noz);
 
-      const fGeo = track(new THREE.SphereGeometry(0.46, 48, 36));
-      flameMat = track(createFlameShaderMaterial(1.5));
-      const flame = new THREE.Mesh(fGeo, flameMat);
-      flame.position.y = 0.14;
-      rig.add(flame);
+      const fGeo = track(new THREE.SphereGeometry(0.46, 52, 38));
+      const outerMat = track(createFlameShaderMaterial(1.5));
+      const outer = new THREE.Mesh(fGeo, outerMat);
+      outer.position.y = 0.16;
+      rig.add(outer);
+
+      const innerMat = track(createFlameShaderMaterial(3.8));
+      innerMat.uniforms.uBlue.value = 1.0;
+      const inner = new THREE.Mesh(fGeo, innerMat);
+      inner.scale.set(0.62, 0.7, 0.62);
+      inner.position.y = 0.1;
+      rig.add(inner);
+
+      flameMats.push(outerMat, innerMat);
     } else if (missionId === 'claim-trial') {
-      // Forensic Evidence Prism + 3 Orbital Verification Rings
       const prismGeo = track(new THREE.OctahedronGeometry(0.46, 0));
       const prismMat = track(
         new THREE.MeshStandardMaterial({
           color: 0x14b8a6,
           emissive: 0x0f525e,
-          emissiveIntensity: 0.5,
-          metalness: 0.45,
-          roughness: 0.2,
+          emissiveIntensity: 0.55,
+          metalness: 0.52,
+          roughness: 0.18,
         }),
       );
       const prism = new THREE.Mesh(prismGeo, prismMat);
@@ -181,23 +245,22 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       rig.add(prism);
       orbiter = prism;
 
-      const rGeo = track(new THREE.TorusGeometry(0.75, 0.018, 10, 40));
-      const rMat = track(new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.78 }));
+      const rGeo = track(new THREE.TorusGeometry(0.76, 0.018, 12, 44));
+      const rMat = track(new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.82 }));
       const r1 = new THREE.Mesh(rGeo, rMat);
       r1.position.y = 0.12;
       r1.rotation.x = 0.85;
       rig.add(r1);
     } else {
-      // lunar-habitat: Pressurized Artemis Dome + 0.17g amber-cyan flame
       const domeGeo = track(
-        new THREE.SphereGeometry(0.68, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2),
+        new THREE.SphereGeometry(0.68, 36, 22, 0, Math.PI * 2, 0, Math.PI / 2),
       );
       const domeMat = track(
         new THREE.MeshPhysicalMaterial({
           color: 0x2dd4bf,
           transparent: true,
-          opacity: 0.34,
-          roughness: 0.15,
+          opacity: 0.3,
+          roughness: 0.12,
           metalness: 0.1,
           side: THREE.DoubleSide,
         }),
@@ -206,19 +269,29 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       dome.position.y = -0.52;
       rig.add(dome);
 
-      const fGeo = track(new THREE.SphereGeometry(0.28, 36, 28));
-      flameMat = track(createFlameShaderMaterial(4.2));
-      flameMat.uniforms.uGravity.value = 0.17;
-      flameMat.uniforms.uBlue.value = 0.45;
-      const flame = new THREE.Mesh(fGeo, flameMat);
-      flame.position.y = -0.22;
-      rig.add(flame);
+      const fGeo = track(new THREE.SphereGeometry(0.28, 40, 30));
+      const outerMat = track(createFlameShaderMaterial(4.2));
+      outerMat.uniforms.uGravity.value = 0.17;
+      outerMat.uniforms.uBlue.value = 0.45;
+      const outer = new THREE.Mesh(fGeo, outerMat);
+      outer.position.y = -0.22;
+      rig.add(outer);
+
+      const innerMat = track(createFlameShaderMaterial(6.1));
+      innerMat.uniforms.uGravity.value = 0.17;
+      innerMat.uniforms.uBlue.value = 0.65;
+      const inner = new THREE.Mesh(fGeo, innerMat);
+      inner.scale.set(0.6, 0.68, 0.6);
+      inner.position.y = -0.26;
+      rig.add(inner);
+
+      flameMats.push(outerMat, innerMat);
     }
 
     const ro = new ResizeObserver(() => {
       if (!container) return;
       const w = Math.max(container.clientWidth, 240);
-      const h = Math.max(container.clientHeight, compact ? 168 : 240);
+      const h = Math.max(container.clientHeight, compact ? 174 : 240);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -231,11 +304,22 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      rig.rotation.y = t * 0.42;
+      rig.rotation.y = t * 0.36;
 
-      if (flameMat) {
-        flameMat.uniforms.uTime.value = t;
+      flameMats.forEach((mat) => {
+        mat.uniforms.uTime.value = t;
+      });
+
+      if (flowMesh) {
+        for (let i = 0; i < 18; i += 1) {
+          const x = ((i * 0.18 + t * 0.85) % 1.4) - 0.7;
+          dummy.position.set(x, -0.3 + (i % 5) * 0.16, -0.3 + (i % 3) * 0.3);
+          dummy.updateMatrix();
+          flowMesh.setMatrixAt(i, dummy.matrix);
+        }
+        flowMesh.instanceMatrix.needsUpdate = true;
       }
+
       if (orbiter) {
         if (missionId === 'station-arrival') {
           orbiter.position.set(Math.cos(t * 1.1) * 1.0, Math.sin(t * 1.1) * 0.36 + 0.12, Math.sin(t * 1.1) * 0.6);
