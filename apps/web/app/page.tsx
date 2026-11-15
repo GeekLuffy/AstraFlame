@@ -245,8 +245,9 @@ export default function Home() {
       <HomeWorkbench />
       <LabSwitcher domains={domains} />
       <TrustStrip
-        admitted={cov.validatedExperiments}
-        sources={cov.validatedSources}
+        flightTests={CORPUS_SUMMARY.totalFlightTests}
+        sources={CORPUS_SUMMARY.sources}
+        findings={CORPUS_SUMMARY.findings}
         quarantined={cov.quarantinedCandidates}
       />
     </>

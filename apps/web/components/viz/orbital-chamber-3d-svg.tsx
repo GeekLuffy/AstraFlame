@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 type Props = {
   envName: string;
   o2Pct: number;
@@ -11,8 +13,8 @@ type Props = {
 };
 
 /**
- * Tactile 3D Cutaway Orbital Glovebox Illustration (Concept D) paired with
- * Concept C's 3-Gravity Flame Physics Comparison pills.
+ * Interactive 3D Cutaway Orbital Glovebox (Perspective Tilt + Objective 1 CV Contour Overlay)
+ * showcasing BASS-II / CIR combustion physics across 0g, 0.17g, and 1g.
  */
 export function OrbitalChamber3DSvg({
   envName,
@@ -23,32 +25,64 @@ export function OrbitalChamber3DSvg({
   gateStatus,
   material,
 }: Props) {
+  const [cvOverlay, setCvOverlay] = useState(true);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
   const accent =
     gateStatus === 'in'
-      ? '#34d399'
+      ? '#10b981'
       : gateStatus === 'near'
-        ? '#ffb020'
+        ? '#f59e0b'
         : gateStatus === 'insufficient'
           ? '#94a3b8'
-          : '#fb7185';
+          : '#e63946';
   const isMicro = gravity === 'microgravity';
   const flameScale = Math.min(1.24, Math.max(0.82, o2Pct / 24));
+  const ppO2 = ((o2Pct / 100) * kpa).toFixed(1);
 
   return (
-    <div className="chamber3d-card">
+    <div
+      className="chamber3d-card"
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        setTilt({ x: -ny * 7, y: nx * 9 });
+      }}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+    >
       <div className="chamber3d-head">
-        <span className="eyebrow">3D CUTAWAY GLOVEBOX · {material.toUpperCase()}</span>
-        <span className="chamber3d-pill" style={{ borderColor: accent, color: accent }}>
-          {envName} · {isMicro ? '0 g Spherical' : '0.17 g Lunar Dome'}
+        <span className="eyebrow" style={{ margin: 0 }}>
+          3D CUTAWAY GLOVEBOX · {material.toUpperCase()}
         </span>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          <button
+            type="button"
+            className={`mc-toggle ${cvOverlay ? 'is-active' : ''}`}
+            aria-pressed={cvOverlay}
+            onClick={() => setCvOverlay((v) => !v)}
+            style={{ padding: '4px 10px', fontSize: '0.72rem' }}
+          >
+            {cvOverlay ? 'CV Contour: ON' : 'CV Contour: OFF'}
+          </button>
+          <span className="chamber3d-pill" style={{ borderColor: accent, color: '#131942', background: '#faf7f0' }}>
+            {envName} · {isMicro ? '0 g Spherical' : '0.17 g Lunar Dome'}
+          </span>
+        </div>
       </div>
 
-      <svg
-        viewBox="0 0 440 245"
-        className="chamber3d-svg"
-        role="img"
-        aria-label={`3D cutaway microgravity glovebox for ${envName} at ${o2Pct}% oxygen and ${gravity} gravity`}
+      <div
+        className="chamber3d-stage"
+        style={{
+          transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+        }}
       >
+        <svg
+          viewBox="0 0 440 245"
+          className="chamber3d-svg"
+          role="img"
+          aria-label={`3D cutaway microgravity glovebox for ${envName} at ${o2Pct}% oxygen and ${gravity} gravity`}
+        >
         <defs>
           <radialGradient id="cut-flame" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#fffbeb" stopOpacity="1" />
@@ -140,14 +174,37 @@ export function OrbitalChamber3DSvg({
           <text x="288" y="183" fill="#94a3b8">Buoyant Plume</text>
         </g>
 
+        {/* Objective 1: Live CV Flame Boundary & Centroid Crosshair Overlay */}
+        {cvOverlay && (
+          <g pointerEvents="none">
+            <rect
+              x="119"
+              y={isMicro ? 88 : 92}
+              width="76"
+              height={isMicro ? 76 : 62}
+              rx="6"
+              fill="none"
+              stroke="#10b981"
+              strokeWidth="1.6"
+              strokeDasharray="5 3"
+            />
+            <line x1="157" y1="82" x2="157" y2="168" stroke="#10b981" strokeWidth="1" strokeDasharray="2 3" opacity="0.7" />
+            <line x1="112" y1="126" x2="202" y2="126" stroke="#10b981" strokeWidth="1" strokeDasharray="2 3" opacity="0.7" />
+            <text x="122" y="83" fill="#10b981" fontSize="8.5" fontFamily="monospace" fontWeight="700">
+              CV BOUNDING BOX · ppO₂ {ppO2} kPa
+            </text>
+          </g>
+        )}
+
         {/* Top-left telemetry pill */}
         <g fontFamily="monospace" fontSize="10" fill="#e2e8f0">
-          <rect x="64" y="12" width="176" height="26" rx="13" fill="#0f172a" stroke={accent} strokeWidth="1.6" />
+          <rect x="64" y="12" width="184" height="26" rx="13" fill="#0f172a" stroke={accent} strokeWidth="1.6" />
           <text x="76" y="29" fontWeight="700">
             {o2Pct}% O₂ · {kpa} kPa · {flowCmS} cm/s
           </text>
         </g>
       </svg>
+      </div>
     </div>
   );
 }

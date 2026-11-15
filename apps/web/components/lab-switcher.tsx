@@ -59,17 +59,18 @@ export function LabSwitcher({ domains }: { domains: LabDomain[] }) {
           role="tabpanel"
           className="panel"
           style={{
-            background:
-              'radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 55%), radial-gradient(circle at 12% 90%, rgba(255, 176, 32, 0.1), transparent 50%), rgba(13, 20, 38, 0.82)',
-            borderColor: 'rgba(125, 211, 252, 0.28)',
+            background: '#ffffff',
+            border: '3px solid var(--ink)',
+            boxShadow: 'var(--pop)',
+            color: 'var(--ink)',
             display: 'grid',
-            gap: 18,
+            gap: 16,
           }}
         >
-          <div style={{ display: 'grid', gap: 8 }}>
-            <p className="eyebrow" style={{ margin: 0 }}>{current.eyebrow}</p>
-            <h3 style={{ margin: 0, fontSize: 'var(--step-1)' }}>{current.title}</h3>
-            <p style={{ margin: 0, color: 'var(--muted)' }}>{current.summary}</p>
+          <div style={{ display: 'grid', gap: 6 }}>
+            <p className="eyebrow" style={{ margin: 0, color: 'var(--coral)' }}>{current.eyebrow}</p>
+            <h3 style={{ margin: 0, fontSize: 'var(--step-1)', color: 'var(--ink)' }}>{current.title}</h3>
+            <p style={{ margin: 0, color: 'var(--ink-2)' }}>{current.summary}</p>
           </div>
 
           <dl
@@ -80,14 +81,14 @@ export function LabSwitcher({ domains }: { domains: LabDomain[] }) {
               margin: 0,
               padding: '12px 14px',
               borderRadius: 12,
-              background: 'rgba(6, 10, 23, 0.72)',
-              border: '1px solid rgba(148, 163, 184, 0.2)',
+              background: 'var(--cloud)',
+              border: '2px solid var(--ink)',
             }}
           >
             {current.metrics.map((m) => (
               <div key={m.label} style={{ display: 'grid', gap: 2 }}>
-                <dt style={{ fontSize: 12, color: 'var(--muted)' }}>{m.label}</dt>
-                <dd style={{ margin: 0, fontWeight: 700, color: '#38bdf8', fontVariantNumeric: 'tabular-nums' }}>
+                <dt style={{ fontSize: 12, color: 'var(--ink-3)', fontWeight: 700 }}>{m.label}</dt>
+                <dd style={{ margin: 0, fontWeight: 800, color: 'var(--ultra)', fontVariantNumeric: 'tabular-nums' }}>
                   {m.value}
                 </dd>
               </div>

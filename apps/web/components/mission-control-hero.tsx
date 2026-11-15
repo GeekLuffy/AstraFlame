@@ -331,11 +331,11 @@ export function MissionControlHero({ summary, matrix }: Props) {
                   strokeDasharray={activeCell.gateStatus === 'in' ? '185 220' : activeCell.gateStatus === 'near' ? '120 220' : '65 220'}
                   strokeLinecap="round"
                 />
-                <text x="90" y="68" textAnchor="middle" fill="#15153d" fontSize="16" fontWeight="800" fontFamily="monospace">
+                <text x="90" y="68" textAnchor="middle" fill="#131942" fontSize="16" fontWeight="800" fontFamily="monospace">
                   {activeCell.prediction ? `${activeCell.prediction.pPct}%` : 'ABSTAIN'}
                 </text>
-                <text x="90" y="86" textAnchor="middle" fill="#4a4a7a" fontSize="10" fontWeight="700" fontFamily="monospace">
-                  {activeCell.o2}% O₂ · {activeCell.kpa} kPa
+                <text x="90" y="85" textAnchor="middle" fill="#4f5885" fontSize="9.5" fontWeight="700" fontFamily="monospace">
+                  {activeCell.o2}% O₂ · ppO₂ {activeCell.ppO2Kpa.toFixed(1)} kPa
                 </text>
               </svg>
 

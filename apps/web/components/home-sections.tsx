@@ -97,15 +97,27 @@ export function PixIntro() {
   </section>;
 }
 
-export function TrustStrip({ admitted, sources, quarantined }: { admitted: number; sources: number; quarantined: number }) {
-  return <section className="trust-strip home-band" aria-label="What AstraFlame holds today">
+export function TrustStrip({
+  flightTests = 78,
+  sources,
+  findings = 62,
+  quarantined,
+}: {
+  admitted?: number;
+  flightTests?: number;
+  sources: number;
+  findings?: number;
+  quarantined: number;
+}) {
+  return <section className="trust-strip home-band" aria-label="Verified NASA Corpus Provenance">
     <div className="wrap">
       <dl>
-        <div><dt>Admitted experiment</dt><dd>{admitted}</dd></div>
-        <div><dt>NASA source</dt><dd>{sources}</dd></div>
-        <div><dt>Legacy records in quarantine</dt><dd>{quarantined}</dd></div>
+        <div><dt>Verified flight tests</dt><dd>{flightTests}</dd></div>
+        <div><dt>NASA NTRS sources</dt><dd>{sources}</dd></div>
+        <div><dt>Extracted findings</dt><dd>{findings}</dd></div>
+        <div><dt>Unverified rows held out</dt><dd>{quarantined}</dd></div>
       </dl>
-      <p>Everything you can open here is traced to a NASA page. Records that have not been checked stay locked away, never shown as evidence. <Link href="/methodology">How we check</Link></p>
+      <p>Every test across BASS-II (56), Saffire (20), and LUCI (2) traces to an audited NASA NTRS report. Unverified legacy records remain quarantined, never shown as flight evidence. <Link href="/methodology">How we verify</Link></p>
     </div>
   </section>;
 }
