@@ -80,10 +80,10 @@ export function TelemetryStrip({
         gridTemplateColumns: "minmax(220px, 1.3fr) repeat(3, minmax(120px, 1fr))",
         gap: 12,
         padding: "12px 16px",
-        borderTop: "1px solid rgba(56, 189, 248, 0.25)",
+        borderTop: "2px solid rgba(20, 184, 166, 0.3)",
         background:
-          "radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 55%), radial-gradient(circle at 88% 100%, rgba(255, 176, 32, 0.12), transparent 50%), linear-gradient(180deg, rgba(13,20,36,0.95), rgba(6,10,20,0.99))",
-        boxShadow: "inset 0 1px 0 rgba(224, 242, 254, 0.08)",
+          "radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.16), transparent 55%), radial-gradient(circle at 88% 100%, rgba(249, 115, 22, 0.14), transparent 50%), linear-gradient(180deg, rgba(9, 46, 56, 0.96), rgba(5, 25, 33, 0.99))",
+        boxShadow: "inset 0 1px 0 rgba(20, 184, 166, 0.15)",
         alignItems: "center",
       }}
     >
@@ -92,13 +92,14 @@ export function TelemetryStrip({
           <span
             style={{
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 800,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
-              color: "#38bdf8",
-              border: "1px solid rgba(56,189,248,0.4)",
+              color: "#14b8a6",
+              background: "rgba(20, 184, 166, 0.15)",
+              border: "1.5px solid rgba(20, 184, 166, 0.5)",
               borderRadius: 999,
-              padding: "2px 8px",
+              padding: "2px 10px",
             }}
           >
             {regime.label}
@@ -115,12 +116,12 @@ export function TelemetryStrip({
       <div style={{ display: "grid", gap: 2, borderLeft: "1px solid var(--lab-line)", paddingLeft: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--faint)" }}>
           <span>Thermocouple</span>
-          <strong style={{ color: "#ffb020", fontVariantNumeric: "tabular-nums" }}>{curTemp} K</strong>
+          <strong style={{ color: "#f97316", fontVariantNumeric: "tabular-nums" }}>{curTemp} K</strong>
         </div>
         <svg viewBox="0 0 132 30" width="100%" height="26" aria-hidden="true">
           <polyline
             fill="none"
-            stroke="#ffb020"
+            stroke="#f97316"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -132,12 +133,12 @@ export function TelemetryStrip({
       <div style={{ display: "grid", gap: 2, borderLeft: "1px solid var(--lab-line)", paddingLeft: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--faint)" }}>
           <span>Radiometer</span>
-          <strong style={{ color: "#ff5a5f", fontVariantNumeric: "tabular-nums" }}>{curFlux} kW/m²</strong>
+          <strong style={{ color: "#e11d48", fontVariantNumeric: "tabular-nums" }}>{curFlux} kW/m²</strong>
         </div>
         <svg viewBox="0 0 132 30" width="100%" height="26" aria-hidden="true">
           <polyline
             fill="none"
-            stroke="#ff5a5f"
+            stroke="#e11d48"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -149,12 +150,12 @@ export function TelemetryStrip({
       <div style={{ display: "grid", gap: 2, borderLeft: "1px solid var(--lab-line)", paddingLeft: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--faint)" }}>
           <span>Local O₂</span>
-          <strong style={{ color: "#38bdf8", fontVariantNumeric: "tabular-nums" }}>{curO2}%</strong>
+          <strong style={{ color: "#14b8a6", fontVariantNumeric: "tabular-nums" }}>{curO2}%</strong>
         </div>
         <svg viewBox="0 0 132 30" width="100%" height="26" aria-hidden="true">
           <polyline
             fill="none"
-            stroke="#38bdf8"
+            stroke="#14b8a6"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"

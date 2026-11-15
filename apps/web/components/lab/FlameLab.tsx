@@ -369,7 +369,7 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
   ];
 
   return (
-    <div className={styles.lab} data-mode={mode}>
+    <div className={styles.lab} data-mode={mode} data-flame-lab>
       <header className={styles.top}>
         <p className={styles.brand}>AstraFlame Flame Lab</p>
         <div role="radiogroup" aria-label="Presentation" className={styles.modes}>

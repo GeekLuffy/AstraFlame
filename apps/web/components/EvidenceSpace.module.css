@@ -1,7 +1,18 @@
 .space {
-  --void: #070b16; --panel: #0d1424; --rule: #1e2940; --rule-strong: #2c3a58; --ink: #e6eaf2; --muted: #a6b0c6; --faint: #8a96b0;
-  --signal: #56d4e4; --flame: #f0a044; --quench: #5b8cff; --inert: #4a5570; --unknown: #f0a044;
-  display: grid; gap: 0.75rem;
+  --void: #051921;
+  --panel: #0b2c39;
+  --rule: rgba(20, 184, 166, 0.22);
+  --rule-strong: rgba(20, 184, 166, 0.45);
+  --ink: #fffaf3;
+  --muted: #ccfbf1;
+  --faint: #94a3b8;
+  --signal: #14b8a6;
+  --flame: #f97316;
+  --quench: #38bdf8;
+  --inert: #475569;
+  --unknown: #f97316;
+  display: grid;
+  gap: 0.75rem;
 }
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; }
 .views { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 0.5rem; overflow: hidden; }
