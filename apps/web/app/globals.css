@@ -4741,6 +4741,37 @@ html, body { overflow-x: clip; }
   }
 }
 
+/* Mobile Evidence/Missions Subnav Scroll & Compare Audit Polish */
+@media (max-width: 900px) {
+  .subnav .wrap {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .subnav .wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .subnav .nav-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+.cs-audit-section {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 2px solid rgba(9, 46, 56, 0.16);
+}
+
+.cs-audit-grid .hw-card {
+  background: #fffaf3;
+  border: 2px solid #092e38;
+  box-shadow: 5px 5px 0 #092e38;
+  border-radius: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hw-card,
   .cs-col,
