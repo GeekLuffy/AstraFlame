@@ -2104,3 +2104,114 @@
   background: #14b8a6;
   color: #051921;
 }
+
+/* ============================================================================
+ * Hover, Click & Focus Anti-Bleed + Antigravity Smooth Transitions (Commit 2)
+ * ========================================================================== */
+.presets button,
+.seg4 label,
+.chips button,
+.materials label,
+.actions button,
+.ghostBtn,
+.tabs button,
+.runActions button,
+.view button,
+.runFloat,
+.top > button,
+.top .exit {
+  transition:
+    transform 0.25s ease-out,
+    background-color 0.25s ease-out,
+    border-color 0.25s ease-out,
+    color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.presets button:hover,
+.seg4 label:hover,
+.chips button:hover,
+.materials label:hover,
+.actions button:not(.run):hover:not(:disabled),
+.ghostBtn:hover,
+.tabs button:hover,
+.runActions button:hover {
+  background: #e2f1f1;
+  color: #092e38;
+  border-color: #0f525e;
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #092e38;
+}
+
+.presets button[aria-pressed="true"]:hover,
+.chips button[aria-pressed="true"]:hover,
+.seg4 label:has(input:checked):hover,
+.materials label:has(input:checked):hover,
+.tabs button[aria-selected="true"]:hover,
+.runActions button[aria-pressed="true"]:hover {
+  background: #136776;
+  color: #ffffff;
+  border-color: #092e38;
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #092e38;
+}
+
+.presets button:active,
+.seg4 label:active,
+.chips button:active,
+.materials label:active,
+.actions button:active:not(:disabled),
+.ghostBtn:active,
+.tabs button:active,
+.runActions button:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #092e38;
+}
+
+.actions .run:hover:not(:disabled),
+.runFloat:hover {
+  background: #c2410c;
+  color: #ffffff;
+  border-color: #092e38;
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0 #092e38;
+}
+
+.actions .run:active:not(:disabled),
+.runFloat:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #092e38;
+}
+
+.view button:hover {
+  background: rgba(20, 184, 166, 0.25);
+  color: #ffffff;
+}
+
+.view button[aria-pressed="true"]:hover {
+  background: #2dd4bf;
+  color: #051921;
+}
+
+.lab :is(button, a, input, select, summary):focus-visible {
+  outline: 2.5px solid #0f525e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presets button,
+  .seg4 label,
+  .chips button,
+  .materials label,
+  .actions button,
+  .ghostBtn,
+  .tabs button,
+  .runActions button,
+  .view button,
+  .runFloat,
+  .top > button,
+  .top .exit {
+    transition: none !important;
+    transform: none !important;
+  }
+}
