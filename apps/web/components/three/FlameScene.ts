@@ -991,7 +991,7 @@ export class FlameScene {
     const aspect = this.camera.aspect;
     const wide = this.panelLeft && aspect > 1.3;
     const portrait = aspect < 0.9;
-    const half = s.view === "bench" ? { w: 2.2, h: 2.0 } : s.view === "cloud" ? { w: 4.8, h: 3.4 } : s.zoom === "flame" ? { w: 2.3, h: 1.35 } : s.focus ? { w: 3.7, h: 1.9 } : { w: 7.3, h: 4.1 };
+    const half = s.view === "bench" ? { w: 2.2, h: 2.0 } : s.view === "cloud" ? { w: 4.8, h: 3.4 } : s.zoom === "flame" ? { w: 3.1, h: 1.85 } : s.focus ? { w: 3.7, h: 1.9 } : { w: 7.3, h: 4.1 };
     const visAspect = portrait && s.view === "bench" ? Math.max(aspect, 0.55) : portrait && s.view === "duct" ? Math.max(aspect, 0.36) : wide ? aspect * 0.62 : aspect;
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     const want = Math.max(half.h / tan, half.w / (tan * visAspect)) * (portrait ? 1.08 : 1.15);

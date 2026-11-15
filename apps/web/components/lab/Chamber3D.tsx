@@ -79,7 +79,9 @@ export function Chamber3D({ cfg, phase, shown }: { cfg: LabConfig; phase: Phase;
       <canvas ref={canvas} className={styles.canvas} role="img" aria-label={`3D illustration of a BASS-style flow duct in a glovebox: ${cfg.material} sample, ${cfg.o2} % oxygen, ${cfg.flow} cm/s airflow, ${cfg.gravity}. ${state.unknown ? "No flame drawn: insufficient experimental evidence." : state.outcome === "none" ? "Sample not lit." : "Flame shown."}`} />
       <div className={styles.chamberBadge} aria-hidden="true">
         <span>BASS-II 3D Duct</span>
+        <span aria-hidden="true">·</span>
         <b>{cfg.gravity.toUpperCase()}</b>
+        <span aria-hidden="true">·</span>
         <span>{cfg.material}</span>
         {thermal && <em>IR False-Color</em>}
       </div>
