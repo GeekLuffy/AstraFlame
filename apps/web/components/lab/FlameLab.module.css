@@ -1816,6 +1816,16 @@
   background: #fffaf3;
 }
 
+@media (min-width: 1121px) {
+  .lab {
+    align-items: start;
+  }
+  .center {
+    position: sticky;
+    top: 76px;
+  }
+}
+
 .stage {
   position: relative;
   inset: auto;
@@ -1969,6 +1979,16 @@
 .edge {
   background: #fff4e5;
   border: 2px solid #c2410c;
+  color: #431407;
+}
+
+.edge h2,
+.edge ol li b {
+  color: #9a3412;
+}
+
+.edge p,
+.edge ol li {
   color: #431407;
 }
 
@@ -2196,6 +2216,42 @@
 .lab :is(button, a, input, select, summary):focus-visible {
   outline: 2.5px solid #0f525e;
   outline-offset: 2px;
+}
+
+/* Scientist-mode number inputs & tight 4px-grid column rhythm */
+.lab input[type="number"],
+.lab select {
+  background: #ffffff;
+  color: #092e38;
+  border: 1.5px solid #092e38;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font: 700 13px/1.2 var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab input[type="number"] {
+  width: 78px;
+  min-height: 32px;
+}
+
+.left > .controls {
+  padding: 14px 16px;
+  gap: 14px;
+}
+
+.analysis {
+  padding: 14px 16px;
+  gap: 12px;
+}
+
+.field {
+  gap: 8px;
+}
+
+.chips {
+  gap: 6px;
+  align-items: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
