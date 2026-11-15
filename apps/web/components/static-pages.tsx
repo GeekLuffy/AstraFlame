@@ -104,12 +104,12 @@ export function MissionsPage({ playable = false }: { playable?: boolean }) {
     <div className="wrap page missions-v2">
       <header className="page-head reveal missions-v2-head">
         <span className="mc-eyebrow">
-          {playable ? 'Five-Mission Campaign · Evidence Track' : 'Five-Mission Campaign · 3D Preview & Briefings'}
+          {playable ? 'Five-Mission Campaign · All 5 Missions Interactive' : 'Five-Mission Campaign · 3D Preview & Briefings'}
         </span>
         <h1>Five Orbital &amp; Lunar Investigations.</h1>
         <p className="lede">
           {playable
-            ? 'Progress from orbital station arrival to lunar habitat fire safety. Every decision records a source-linked entry in your Evidence Passport.'
+            ? 'Progress from orbital station arrival to lunar habitat fire safety. Every mission is live — every decision records a source-linked entry in your Evidence Passport.'
             : 'Explore all five AstraFlame mission environments in interactive 3D. Tour the BASS-II training bay now while campaign server scoring is in preview.'}
         </p>
 
@@ -118,7 +118,7 @@ export function MissionsPage({ playable = false }: { playable?: boolean }) {
             <Link
               key={m.id}
               href={`/missions/${m.id}`}
-              className={`missions-v2-step ${m.id === 'bass-assembly' ? 'is-live' : ''}`}
+              className={`missions-v2-step ${playable || m.id === 'bass-assembly' ? 'is-live' : ''}`}
               role="listitem"
             >
               <span className="missions-v2-step-num">0{m.n}</span>
@@ -129,9 +129,14 @@ export function MissionsPage({ playable = false }: { playable?: boolean }) {
 
         <div className="missions-v2-actions">
           {playable ? (
-            <Link className="btn btn-primary" href="/missions/play">
-              Enter or Resume Campaign →
-            </Link>
+            <>
+              <Link className="btn btn-primary" href="/missions/play">
+                Play Campaign (Missions 01–05) →
+              </Link>
+              <Link className="btn mc-btn-secondary" href={BAY_TOUR} prefetch={false}>
+                3D BASS-II Bay Tour →
+              </Link>
+            </>
           ) : (
             <Link className="btn btn-primary" href={BAY_TOUR} prefetch={false}>
               Launch 3D BASS-II Bay Tour →
@@ -162,11 +167,13 @@ export function MissionsPage({ playable = false }: { playable?: boolean }) {
               >
                 <div className="mission-card-v2-top">
                   <span className="mission-card-v2-num">0{m.n}</span>
-                  <span className={`mission-card-v2-pill ${isBayLive ? 'is-coral' : ''}`}>
-                    {isBayLive
-                      ? '3D Bay Tour Open'
-                      : playable
-                        ? 'Mission Brief'
+                  <span className={`mission-card-v2-pill ${playable || isBayLive ? 'is-coral' : ''}`}>
+                    {playable
+                      ? isBayLive
+                        ? 'Playable · 3D Bay Tour'
+                        : 'Playable Now'
+                      : isBayLive
+                        ? '3D Bay Tour Open'
                         : featureLabels[m.feature.state]}
                   </span>
                 </div>
