@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="AstraFlame — Microgravity Fire Safety Observatory">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051921" />
+      <stop offset="55%" stop-color="#092e38" />
+      <stop offset="100%" stop-color="#0f525e" />
+    </linearGradient>
+    <radialGradient id="flameCore" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="35%" stop-color="#38bdf8" />
+      <stop offset="72%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#c2410c" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="50%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="20" fill="url(#bg)" />
+  <rect x="2" y="2" width="1196" height="296" rx="18" fill="none" stroke="#14b8a6" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Subtle Grid -->
+  <g stroke="#2dd4bf" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60" />
+    <line x1="0" y1="120" x2="1200" y2="120" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+    <line x1="200" y1="0" x2="200" y2="300" />
+    <line x1="400" y1="0" x2="400" y2="300" />
+    <line x1="600" y1="0" x2="600" y2="300" />
+    <line x1="800" y1="0" x2="800" y2="300" />
+    <line x1="1000" y1="0" x2="1000" y2="300" />
+  </g>
+
+  <!-- Animated Ambient Stars -->
+  <g fill="#ccfbf1">
+    <circle cx="80" cy="48" r="1.8" opacity="0.6">
+      <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="310" cy="36" r="1.5" opacity="0.5">
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.1s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="720" cy="42" r="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1115" cy="65" r="1.8" opacity="0.6">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.6s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Left Animated Orbital Microgravity Flame Emblem -->
+  <g transform="translate(150, 150)">
+    <circle cx="0" cy="0" r="112" fill="url(#glowAura)">
+      <animate attributeName="r" values="104;118;104" dur="4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Rotating Outer Orbit Ring -->
+    <g>
+      <ellipse cx="0" cy="0" rx="92" ry="38" transform="rotate(-24)" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.7" stroke-dasharray="10 6">
+        <animate attributeName="stroke-dashoffset" from="0" to="64" dur="4s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="78" ry="30" transform="rotate(28)" fill="none" stroke="#f97316" stroke-width="1.6" stroke-opacity="0.55" />
+    </g>
+
+    <!-- Orbiting Satellite Dot -->
+    <g transform="rotate(-24)">
+      <circle cx="92" cy="0" r="5.5" fill="#fbbf24" stroke="#fffaf3" stroke-width="1.5">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="7s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Pulsing Microgravity Spherical Flame -->
+    <circle cx="0" cy="0" r="46" fill="url(#flameCore)">
+      <animate attributeName="r" values="43;49;43" dur="2.6s" repeatCount="indefinite" />
+    </circle>
+    <path d="M0 -34 C18 -14 26 2 26 16 A26 26 0 0 1 -26 16 C-26 2 -18 -14 0 -34 Z" fill="#f97316" fill-opacity="0.88">
+      <animate attributeName="opacity" values="0.82;1;0.82" dur="2.1s" repeatCount="indefinite" />
+    </path>
+    <circle cx="0" cy="14" r="13" fill="#38bdf8" fill-opacity="0.9">
+      <animate attributeName="r" values="11;14;11" dur="2.1s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="14" r="5.5" fill="#fffaf3" />
+  </g>
+
+  <!-- Title & Tagline -->
+  <g transform="translate(295, 86)">
+    <rect x="0" y="-26" width="292" height="24" rx="12" fill="#14b8a6" fill-opacity="0.18" stroke="#2dd4bf" stroke-opacity="0.55" />
+    <circle cx="14" cy="-14" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" />
+    </circle>
+    <text x="26" y="-10" fill="#99f6e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">
+      NASA SPACE APPS 2026 · TEAM OCEAN
+    </text>
+
+    <text x="0" y="42" fill="#fffaf3" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">
+      AstraFlame
+    </text>
+    <text x="2" y="76" fill="#ccfbf1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="21" font-weight="600">
+      Evidence-Bounded Microgravity Fire Safety Observatory &amp; 3D Lab
+    </text>
+
+    <!-- Animated Accent Rule -->
+    <rect x="0" y="96" width="640" height="3" rx="1.5" fill="url(#accentLine)" />
+
+    <!-- Stat Pills -->
+    <g transform="translate(0, 118)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">
+      <rect x="0" y="0" width="164" height="30" rx="8" fill="#051921" stroke="#2dd4bf" stroke-opacity="0.55" />
+      <text x="14" y="19" fill="#5eead4">78 NASA Flight Tests</text>
+
+      <rect x="176" y="0" width="186" height="30" rx="8" fill="#051921" stroke="#f97316" stroke-opacity="0.65" />
+      <text x="190" y="19" fill="#fed7aa">55 Quarantined Rows</text>
+
+      <rect x="374" y="0" width="174" height="30" rx="8" fill="#051921" stroke="#38bdf8" stroke-opacity="0.65" />
+      <text x="388" y="19" fill="#bae6fd">3D WebGL2 + CAD Kit</text>
+
+      <rect x="560" y="0" width="162" height="30" rx="8" fill="#051921" stroke="#34d399" stroke-opacity="0.65" />
+      <text x="574" y="19" fill="#a7f3d0">5 3D STEM Missions</text>
+    </g>
+  </g>
+
+  <!-- Animated Telemetry Wave on Right -->
+  <g transform="translate(960, 48)">
+    <text x="0" y="12" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">
+      LIVE TELEMETRY TRACE
+    </text>
+    <polyline points="0,54 22,50 40,26 58,44 76,18 96,38 118,32 140,48 164,22 186,40 206,36"
+      fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="280">
+      <animate attributeName="stroke-dashoffset" values="280;0" dur="3.2s" repeatCount="indefinite" />
+    </polyline>
+    <polyline points="0,78 26,74 52,66 78,72 104,58 130,68 156,62 182,70 206,64"
+      fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" stroke-dasharray="240">
+      <animate attributeName="stroke-dashoffset" values="240;0" dur="4s" repeatCount="indefinite" />
+    </polyline>
+  </g>
+</svg>

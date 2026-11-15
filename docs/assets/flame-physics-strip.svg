@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="Four Microgravity &amp; Exploration Combustion Regimes">
+  <rect width="1200" height="170" rx="16" fill="#092e38" />
+
+  <!-- Card 1: ISS Microgravity -->
+  <g transform="translate(18, 16)">
+    <rect width="276" height="138" rx="12" fill="#051921" stroke="#38bdf8" stroke-width="1.8" />
+    <circle cx="48" cy="68" r="22" fill="#38bdf8" fill-opacity="0.28">
+      <animate attributeName="r" values="20;25;20" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="48" cy="68" r="11" fill="#38bdf8" />
+    <text x="86" y="46" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">ISS ORBITAL (≈0 g)</text>
+    <text x="86" y="70" fill="#fffaf3" font-family="system-ui, sans-serif" font-size="16" font-weight="800">BASS-II Flow Duct</text>
+    <text x="86" y="94" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="12.5">56 calibrated bench tests</text>
+    <text x="86" y="114" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">17.4% O₂ · 0–53 cm/s</text>
+  </g>
+
+  <!-- Card 2: Cygnus Saffire -->
+  <g transform="translate(314, 16)">
+    <rect width="276" height="138" rx="12" fill="#051921" stroke="#f97316" stroke-width="1.8" />
+    <rect x="24" y="48" width="48" height="38" rx="6" fill="none" stroke="#f97316" stroke-width="2" />
+    <rect x="30" y="65" width="36" height="5" rx="2" fill="#fbbf24">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite" />
+    </rect>
+    <text x="86" y="46" fill="#fdba74" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">CYGNUS CARGO (≈0 g)</text>
+    <text x="86" y="70" fill="#fffaf3" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Saffire IV–VI</text>
+    <text x="86" y="94" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="12.5">20 large-scale burns</text>
+    <text x="86" y="114" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Reduced-pressure PMMA</text>
+  </g>
+
+  <!-- Card 3: Lunar 0.17g -->
+  <g transform="translate(610, 16)">
+    <rect width="276" height="138" rx="12" fill="#051921" stroke="#34d399" stroke-width="1.8" />
+    <path d="M24 84 A24 24 0 0 1 72 84 Z" fill="#14b8a6" fill-opacity="0.25" stroke="#34d399" stroke-width="2" />
+    <circle cx="48" cy="74" r="6" fill="#34d399">
+      <animate attributeName="cy" values="75;71;75" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="86" y="46" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">LUNAR (0.17 g · LUCI)</text>
+    <text x="86" y="70" fill="#fffaf3" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Artemis EA-A Gate</text>
+    <text x="86" y="94" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="12.5">2 suborbital + Safety Gate</text>
+    <text x="86" y="114" fill="#fda4af" font-family="ui-monospace, monospace" font-size="11">34% O₂ @ 56.5 kPa → Abstain</text>
+  </g>
+
+  <!-- Card 4: Earth 1g -->
+  <g transform="translate(906, 16)">
+    <rect width="276" height="138" rx="12" fill="#051921" stroke="#fbbf24" stroke-width="1.8" />
+    <path d="M48 40 C58 56 62 66 62 76 A14 14 0 0 1 34 76 C34 66 38 56 48 40 Z" fill="#f97316">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="1.3s" repeatCount="indefinite" />
+    </path>
+    <text x="86" y="46" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">EARTH BASELINE (1 g)</text>
+    <text x="86" y="70" fill="#fffaf3" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Buoyant Plume</text>
+    <text x="86" y="94" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="12.5">Convection-driven baseline</text>
+    <text x="86" y="114" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">21% O₂ · 101.3 kPa</text>
+  </g>
+</svg>
