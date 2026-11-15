@@ -79,7 +79,11 @@ export function FlameLab({ snap }: { snap: Snapshot }) {
   // restore once from storage (only readable after mount), then persist every change
   useEffect(() => {
     const s = load();
-    /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from storage */
+    const rawPreset = new URLSearchParams(window.location.search).get("preset");
+    const presetId = rawPreset === "lunar" ? "moon" : rawPreset;
+    const matched = presetId ? PRESETS.find((p) => p.id === presetId) : undefined;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from storage/query */
+    if (matched) setCfg(matched.cfg);
     if (s.runs) setRuns(s.runs); if (s.pins) setPins(s.pins); if (s.mode) setMode(s.mode); if (s.fast != null) setFast(s.fast); if (s.solved) setSolved(s.solved);
     /* eslint-enable react-hooks/set-state-in-effect */
     ready.current = true;

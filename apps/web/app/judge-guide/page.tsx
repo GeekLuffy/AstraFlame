@@ -30,7 +30,7 @@ const STEPS: readonly JudgeStep[] = [
       'Adjust gravity (0 g to 1 g), airflow (1–15 cm/s), and oxygen (15–34%) inside a real-time 3D BASS-II glovebox chamber.',
     href: '/lab',
     action: 'Launch 3D Flame Lab',
-    lookFor: 'Toggle IR Thermal view, check radial SVG gauges, and export CSV notebook telemetry.',
+    lookFor: 'Toggle IR Thermal view, watch live Thermocouple/Radiometer/O₂ traces, and export CSV notebook telemetry.',
   },
   {
     number: '03',
