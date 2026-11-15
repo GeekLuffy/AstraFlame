@@ -4278,10 +4278,88 @@ html, body { overflow-x: clip; }
   background: linear-gradient(145deg, #062129 0%, #0b3c49 62%, #105563 100%);
   color: #fffaf3;
   border-bottom: 2.5px solid #092e38;
+  padding-block: clamp(24px, 3.2vw, 40px);
 }
+.page-hero.compact .crumbs { color: #9ddad6; margin-bottom: 10px; }
+.page-hero.compact .crumbs a { color: #fffaf3; text-decoration: underline; text-underline-offset: 3px; }
 .page-hero.compact .eyebrow { color: #7ee8df; }
 .page-hero.compact h1 { color: #fffaf3; }
 .page-hero.compact .lede { color: #dff2f1; }
+.page-hero.compact .status-line,
+.page-hero.compact .status-text,
+.page-hero.compact .status-text p { color: #cbe8e6; }
+.page-hero.compact .badge {
+  background: rgba(20, 184, 166, 0.2);
+  color: #9ff6ea;
+  border-color: #14b8a6;
+}
+
+/* Workstation & Ask AURA Block Redesign */
+.ws {
+  grid-template-columns: minmax(310px, 370px) minmax(0, 1fr);
+  gap: 24px;
+}
+.ws-composer {
+  background: #fffaf3;
+  border: 2px solid #092e38;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #092e38;
+}
+.answer-placeholder {
+  background: #fffaf3;
+  border: 2px solid #092e38;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #092e38;
+}
+.answer-placeholder .loom-steps {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 820px) {
+  .answer-placeholder .loom-steps { grid-template-columns: minmax(0, 1fr); }
+}
+.answer-placeholder .loom-steps li {
+  padding: 14px;
+  border-radius: 14px;
+  background: #eef7f7;
+  border: 1.5px solid #c5dede;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #24434d;
+}
+.answer-placeholder .loom-steps li b {
+  display: block;
+  margin-bottom: 4px;
+  color: #092e38;
+  font-family: var(--display);
+}
+
+.pix-panel {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #062129 0%, #0d4452 100%);
+  color: #fffaf3;
+  border: 2px solid #092e38;
+  box-shadow: 0 4px 0 #092e38;
+  margin-bottom: 16px;
+}
+.pix-panel strong { color: #fffaf3; font-family: var(--display); font-size: 1.05rem; }
+.pix-panel p { color: #cbe8e6; margin: 2px 0 0; font-size: 0.86rem; }
+.pix-panel .pix-status { color: #7ee8df; font-weight: 700; margin-top: 4px; }
+.suggest button {
+  border: 1.5px solid #092e38;
+  background: #fffaf3;
+  color: #092e38;
+  box-shadow: 0 2px 0 #092e38;
+}
+.suggest button:hover {
+  background: #eef7f7;
+  transform: translateY(-1px);
+}
 
 .ev-hub-bar {
   display: grid;
