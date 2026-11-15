@@ -20,9 +20,9 @@ export default function ProofPage() {
     <>
       <PageHero
         compact
-        eyebrow="Judge Proof Mode · about 60 seconds"
+        eyebrow="60s Proof Mode · Live Engine Walkthrough"
         title="From one NASA observation to an honest refusal."
-        lede="Six steps, computed by the same engine as the Workstation and the missions. The Moon scenario is fictional; the refusal is real."
+        lede="Step through six live engine checks showing why AstraFlame cites BASS-II B20 accurately and refuses to certify a hypothetical lunar habitat."
       />
       <Sheet>
         <ProofPlayer total={6}>

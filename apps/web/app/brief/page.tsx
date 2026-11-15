@@ -20,9 +20,9 @@ export default function Page() {
     <>
       <PageHero
         compact
-        eyebrow="AstraFlame Observatory · Team Ocean · Mission Evidence Brief"
-        title="AstraFlame Observatory · Team Ocean · Mission Evidence Brief"
-        lede="Consolidated NASA microgravity combustion evidence summary for NASA Space Apps Challenge 2026 (Flame in Freefall). Prepared for mission planners, safety reviewers, and hackathon judges."
+        eyebrow="Team Ocean · Printable Executive Summary"
+        title="Mission Evidence Brief"
+        lede="Consolidated NASA microgravity combustion summary across 78 flight tests (BASS-II, Saffire, LUCI) for mission planners, safety reviewers, and NASA Space Apps judges."
       />
       <Sheet>
         <div className="stack" style={{ gap: 24 }}>

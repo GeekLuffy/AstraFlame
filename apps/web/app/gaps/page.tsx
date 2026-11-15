@@ -17,8 +17,13 @@ export default function Page() {
   const observedCells = grid.flat().filter((c) => c.zone === 'observed').length;
   const sparseCells = grid.flat().filter((c) => c.zone === 'sparse').length;
   return <>
-    <PageHero compact eyebrow="Research Frontier" title="Coverage in this catalog" status={{ feature: feature('/gaps')!, built: true }}
-      lede={`Check which of your conditions the ${cov.validatedExperiments} admitted record${cov.validatedExperiments === 1 ? '' : 's'} document${cov.validatedExperiments === 1 ? 's' : ''}. Absence here is not absence everywhere, and a blank is not proof of safety.`} />
+    <PageHero
+      compact
+      eyebrow="Research Frontier · Flight Coverage & Gaps"
+      title="Where NASA flight data exists — and where it stops."
+      status={{ feature: feature('/gaps')!, built: true }}
+      lede={`Map your target conditions against ${experiments.length} flight tests and ${cov.validatedExperiments} primary-cited catalog record${cov.validatedExperiments === 1 ? '' : 's'}. Blank cells are unmeasured gaps — never proof of safety.`}
+    />
     <Sheet>
       <TransferabilityAnalyzer sourceTitles={Object.fromEntries(catalog.sources.map((s) => [s.id, s.title]))} />
       <h2 className="frontier-sub">Exploration Atmospheres Matrix (EA-A &amp; EA-Alt vs. Flight Data)</h2>
