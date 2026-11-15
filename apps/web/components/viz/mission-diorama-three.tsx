@@ -238,6 +238,13 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       noz.position.y = -0.38;
       rig.add(noz);
 
+      const cvGeo = track(new THREE.BoxGeometry(0.95, 0.95, 0.95));
+      const cvEdges = track(new THREE.EdgesGeometry(cvGeo));
+      const cvMat = track(new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.55 }));
+      const cvFrame = new THREE.LineSegments(cvEdges, cvMat);
+      cvFrame.position.y = 0.14;
+      rig.add(cvFrame);
+
       const fGeo = track(new THREE.SphereGeometry(0.46, 52, 38));
       const outerMat = track(createFlameShaderMaterial(1.5));
       const outer = new THREE.Mesh(fGeo, outerMat);
@@ -253,7 +260,7 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
 
       flameMats.push(outerMat, innerMat);
     } else if (missionId === 'claim-trial') {
-      const prismGeo = track(new THREE.OctahedronGeometry(0.46, 0));
+      const prismGeo = track(new THREE.OctahedronGeometry(0.42, 0));
       const prismMat = track(
         new THREE.MeshStandardMaterial({
           color: 0x14b8a6,
@@ -268,13 +275,34 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
       rig.add(prism);
       orbiter = prism;
 
-      const rGeo = track(new THREE.TorusGeometry(0.76, 0.018, 12, 44));
-      const rMat = track(new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.82 }));
-      const r1 = new THREE.Mesh(rGeo, rMat);
+      const cageGeo = track(new THREE.OctahedronGeometry(0.56, 0));
+      const cageEdges = track(new THREE.EdgesGeometry(cageGeo));
+      const cageMat = track(new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.45 }));
+      const cage = new THREE.LineSegments(cageEdges, cageMat);
+      cage.position.y = 0.12;
+      rig.add(cage);
+
+      const rGeo = track(new THREE.TorusGeometry(0.78, 0.018, 12, 48));
+      const r1Mat = track(new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 }));
+      const r1 = new THREE.Mesh(rGeo, r1Mat);
       r1.position.y = 0.12;
       r1.rotation.x = 0.85;
       rig.add(r1);
+
+      const r2Mat = track(new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.65 }));
+      const r2 = new THREE.Mesh(rGeo, r2Mat);
+      r2.position.y = 0.12;
+      r2.rotation.x = -0.85;
+      r2.rotation.y = 0.6;
+      rig.add(r2);
     } else {
+      const regolithGeo = track(new THREE.TorusGeometry(0.74, 0.055, 10, 36));
+      const regolithMat = track(new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85, metalness: 0.1 }));
+      const regolith = new THREE.Mesh(regolithGeo, regolithMat);
+      regolith.rotation.x = Math.PI / 2;
+      regolith.position.y = -0.5;
+      rig.add(regolith);
+
       const domeGeo = track(
         new THREE.SphereGeometry(0.68, 36, 22, 0, Math.PI * 2, 0, Math.PI / 2),
       );
@@ -282,15 +310,22 @@ export function MissionDioramaThree({ missionId, compact = true, label }: Props)
         new THREE.MeshPhysicalMaterial({
           color: 0x2dd4bf,
           transparent: true,
-          opacity: 0.3,
+          opacity: 0.28,
           roughness: 0.12,
           metalness: 0.1,
           side: THREE.DoubleSide,
+          depthWrite: false,
         }),
       );
       const dome = new THREE.Mesh(domeGeo, domeMat);
       dome.position.y = -0.52;
       rig.add(dome);
+
+      const ribGeo = track(new THREE.SphereGeometry(0.69, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2));
+      const ribMat = track(new THREE.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.28 }));
+      const ribs = new THREE.Mesh(ribGeo, ribMat);
+      ribs.position.y = -0.52;
+      rig.add(ribs);
 
       const fGeo = track(new THREE.SphereGeometry(0.28, 40, 30));
       const outerMat = track(createFlameShaderMaterial(4.2));
