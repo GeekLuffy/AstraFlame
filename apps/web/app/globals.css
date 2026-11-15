@@ -3516,3 +3516,177 @@ html, body { overflow-x: clip; }
   border-color: #092e38;
   box-shadow: 0 2px 0 #092e38;
 }
+
+
+/* ── /compare 3D Dual-Flame Chamber & Restructured Audit Layout ──────────── */
+.compare3d-wrap {
+  position: relative;
+  margin: 0.9rem 0 1.15rem;
+  border-radius: 18px;
+  border: 2px solid #092e38;
+  background: radial-gradient(circle at 50% 35%, #114e5c 0%, #092e38 72%, #051c22 100%);
+  box-shadow: 0 5px 0 #092e38;
+  overflow: hidden;
+}
+
+.compare3d-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem 0.25rem;
+}
+
+.compare3d-bay-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #fffaf3;
+  border: 1.5px solid rgba(94, 234, 212, 0.35);
+  background: rgba(5, 28, 34, 0.55);
+}
+
+.compare3d-bay-tag.is-a span {
+  color: #5eead4;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.compare3d-bay-tag.is-b {
+  border-color: rgba(251, 146, 60, 0.5);
+}
+
+.compare3d-bay-tag.is-b span {
+  color: #fdba74;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.compare3d-verdict {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.compare3d-verdict.is-controlled {
+  background: #14b8a6;
+  color: #051c22;
+}
+
+.compare3d-verdict.is-confounded {
+  background: #f97316;
+  color: #fffaf3;
+}
+
+.compare3d-verdict.is-identical {
+  background: rgba(255, 250, 243, 0.16);
+  color: #d9f7f4;
+}
+
+.compare3d-canvas {
+  width: 100%;
+  height: 296px;
+  cursor: grab;
+}
+
+.compare3d-canvas:active {
+  cursor: grabbing;
+}
+
+.compare3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cs-col-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cs-bay-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 2px solid #092e38;
+}
+
+.cs-bay-dot.is-a {
+  background: #14b8a6;
+}
+
+.cs-bay-dot.is-b {
+  background: #f97316;
+}
+
+.cs-col.is-a {
+  border-top: 4px solid #14b8a6;
+}
+
+.cs-col.is-b {
+  border-top: 4px solid #f97316;
+}
+
+.ladder3d-wrap .af-o2-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.cs-audit-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed rgba(9, 46, 56, 0.22);
+}
+
+.cs-audit-head {
+  margin-bottom: 1rem;
+}
+
+.cs-audit-head h2 {
+  margin: 0.35rem 0 0.35rem;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  color: #092e38;
+}
+
+.cs-audit-head p {
+  margin: 0;
+  max-width: 68ch;
+  color: #35525c;
+}
+
+.cs-audit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.cs-abstention-card h3 {
+  margin: 0.35rem 0 0.5rem;
+  color: #092e38;
+}
+
+.cs-abstention-card p {
+  margin: 0 0 0.85rem;
+  color: #35525c;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .cs-audit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ladder3d-wrap .af-o2-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

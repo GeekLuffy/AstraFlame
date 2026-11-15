@@ -7,8 +7,9 @@ import {
   computeFlameEnvelope,
   type GravityRegimeId,
 } from './viz/flame-physics';
-import { FlameMorphologySvg } from './viz/flame-morphology-svg';
-import { GravityMorphologyStrip } from './viz/telemetry-gauges';
+import { CompareDualThree } from './viz/compare-dual-three';
+import { GravityLadderThree } from './viz/gravity-ladder-three';
+import { OxygenLadderThree } from './viz/oxygen-ladder-three';
 import { GravitySweepChart } from './viz/gravity-sweep-chart';
 
 type ScenarioSettings = {
@@ -29,7 +30,6 @@ const DIFF_LABEL: Record<DiffKey, string> = {
 };
 
 const PRESSURES: (number | null)[] = [null, 56.5, 66.2, 99.3, 101.3];
-const O2_LADDER = [15, 17.4, 21, 28.5, 34] as const;
 
 const PRESETS: ReadonlyArray<{
   id: string;
@@ -97,13 +97,17 @@ function ScenarioColumn({
   const env = computeFlameEnvelope({ g, o2: s.o2, flow: s.flow, pressureKpa: s.pressureKpa });
 
   return (
-    <section className="cs-col" aria-label={`Scenario ${name}`}>
+    <section
+      className={`cs-col ${name === 'A' ? 'is-a' : 'is-b'}`}
+      aria-label={`Scenario ${name}`}
+    >
       <div className="cs-col-head">
-        <h3>Scenario {name}</h3>
+        <div className="cs-col-title-row">
+          <span className={`cs-bay-dot ${name === 'A' ? 'is-a' : 'is-b'}`} aria-hidden="true" />
+          <h3>Scenario {name}</h3>
+        </div>
         <span className="mc-pill is-active">{reg.label}</span>
       </div>
-
-      <FlameMorphologySvg g={g} o2={s.o2} flow={s.flow} pressureKpa={s.pressureKpa} />
 
       <div className="cs-inputs">
         <label>
@@ -272,6 +276,19 @@ export function CompareStudio() {
         )}
       </div>
 
+      <CompareDualThree
+        a={a}
+        b={b}
+        diffCount={diffs.length}
+        diffSummary={
+          diffs.length === 0
+            ? 'Identical Conditions'
+            : diffs.length === 1
+              ? `Fair Test · Only ${DIFF_LABEL[diffs[0]!]} Differs`
+              : `Confounded · ${diffs.length} Variables Differ`
+        }
+      />
+
       <div className="cs-pair">
         <ScenarioColumn name="A" s={a} onChange={updateSide('A')} />
         <ScenarioColumn name="B" s={b} onChange={updateSide('B')} />
@@ -329,8 +346,8 @@ export function CompareStudio() {
 
       <div className="cs-ladders">
         <div className="hw-card">
-          <h3>2 · Gravity Ladder &amp; Sweep (Scenario A: {a.o2.toFixed(1)}% O₂)</h3>
-          <GravityMorphologyStrip
+          <h3>2 · 3D Gravity Ladder &amp; Sweep (Scenario A: {a.o2.toFixed(1)}% O₂)</h3>
+          <GravityLadderThree
             activeGravity={a.gravity}
             o2={a.o2}
             flow={a.flow}
@@ -346,30 +363,14 @@ export function CompareStudio() {
         </div>
 
         <div className="hw-card">
-          <h3>3 · Oxygen Ladder ({GRAVITY_REGIMES[a.gravity].short} · 15% to 34% EA-A)</h3>
-          <div className="cs-o2-strip">
-            {O2_LADDER.map((oVal) => (
-              <button
-                key={oVal}
-                type="button"
-                className={`af-gravity-cell ${Math.abs(a.o2 - oVal) < 1 ? 'is-active' : ''}`}
-                onClick={() => updateSide('A')({ ...a, o2: oVal })}
-              >
-                <FlameMorphologySvg
-                  g={GRAVITY_REGIMES[a.gravity].g}
-                  o2={oVal}
-                  flow={a.flow}
-                  pressureKpa={a.pressureKpa}
-                  label={`${oVal}%`}
-                  compact
-                  active={Math.abs(a.o2 - oVal) < 1}
-                />
-                <span className="af-gravity-env">
-                  {oVal === 17.4 ? 'B20' : oVal === 21 ? 'ISS' : oVal === 28.5 ? 'EA-Alt' : oVal === 34 ? 'EA-A' : 'Low'}
-                </span>
-              </button>
-            ))}
-          </div>
+          <h3>3 · 3D Oxygen Ladder ({GRAVITY_REGIMES[a.gravity].short} · 15% to 34% EA-A)</h3>
+          <OxygenLadderThree
+            gravity={a.gravity}
+            activeO2={a.o2}
+            flow={a.flow}
+            pressureKpa={a.pressureKpa}
+            onSelect={(oVal) => updateSide('A')({ ...a, o2: oVal })}
+          />
           <p className="cs-why" style={{ marginTop: 10 }}>
             Click any rung to step Scenario A from hypoxic 15% O₂ through B20 (17.4%), ISS (21%), EA-Alt
             (28.5%), and Artemis EA-A (34% O₂).
