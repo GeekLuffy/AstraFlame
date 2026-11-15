@@ -187,8 +187,11 @@ export function CompareDualThree({ a, b, diffCount, diffSummary }: Props) {
       color: 0x5eead4,
       transparent: true,
       opacity: 0.55,
+      depthWrite: false,
     });
     const flowMesh = new THREE.InstancedMesh(flowGeo, flowMat, flowCount);
+    flowMesh.frustumCulled = false;
+    flowMesh.renderOrder = 2;
     rig.add(flowMesh);
 
     const dummy = new THREE.Object3D();

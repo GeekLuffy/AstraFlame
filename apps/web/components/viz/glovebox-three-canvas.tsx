@@ -102,6 +102,7 @@ export function GloveboxThreeCanvas({
         transparent: true,
         opacity: 0.14,
         roughness: 0.2,
+        depthWrite: false,
       })
     );
     rig.add(ductGlass);
@@ -161,8 +162,15 @@ export function GloveboxThreeCanvas({
     // 5. Airflow Particle Streamers (InstancedMesh spheres)
     const particleCount = 18;
     const pGeo = new THREE.SphereGeometry(0.038, 10, 10);
-    const pMat = new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.85 });
+    const pMat = new THREE.MeshBasicMaterial({
+      color: 0x5eead4,
+      transparent: true,
+      opacity: 0.88,
+      depthWrite: false,
+    });
     const particles = new THREE.InstancedMesh(pGeo, pMat, particleCount);
+    particles.frustumCulled = false;
+    particles.renderOrder = 2;
     const dummy = new THREE.Object3D();
     const offsets = Array.from({ length: particleCount }, (_, i) => ({
       phase: (i / particleCount) * Math.PI * 2,

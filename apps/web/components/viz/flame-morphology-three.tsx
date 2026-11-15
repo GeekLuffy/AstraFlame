@@ -226,8 +226,11 @@ export function FlameMorphologyThree({ g, o2, flow, pressureKpa }: Props) {
       color: 0x5eead4,
       transparent: true,
       opacity: 0.65,
+      depthWrite: false,
     });
     const flowMesh = new THREE.InstancedMesh(flowGeo, flowMat, flowCount);
+    flowMesh.frustumCulled = false;
+    flowMesh.renderOrder = 2;
     rig.add(flowMesh);
 
     const flowSeeds = Array.from({ length: flowCount }, (_, idx) => ({
