@@ -13,6 +13,7 @@ import { BassTraining } from './bass-training';
 import type { PartSpec } from '../contract';
 import { createPublicController, type PublicController } from './public-controller';
 import { createPublicTransport } from './public-transport';
+import { createLocalPublicController } from './local-controller';
 import { MissionGuide } from './mission-guide';
 import { MISSIONS, currentMission, needsStart, sceneSnapshot, recordedActions } from './view-adapter';
 import '../missions/missions.css';
@@ -20,8 +21,11 @@ import './campaign.css';
 
 const time = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
-export function CampaignPlay({ claim, sourceTitle, evidence, recorded, parts, controller: injected }: { claim: Claim; sourceTitle: string; evidence: EvidenceOption[]; recorded: RecordedCondition[]; parts?: PartSpec[] | undefined; controller?: PublicController }) {
-  const controller = useMemo(() => injected ?? createPublicController(createPublicTransport()), [injected]);
+export function CampaignPlay({ claim, sourceTitle, evidence, recorded, parts, controller: injected, localMode = false }: { claim: Claim; sourceTitle: string; evidence: EvidenceOption[]; recorded: RecordedCondition[]; parts?: PartSpec[] | undefined; controller?: PublicController; localMode?: boolean }) {
+  const controller = useMemo(
+    () => injected ?? (localMode ? createLocalPublicController() : createPublicController(createPublicTransport())),
+    [injected, localMode]
+  );
   const s = useSyncExternalStore(controller.subscribe, controller.get, controller.get);
   const [confirmRestart, setConfirmRestart] = useState(false), [waitS, setWaitS] = useState(0);
   useEffect(() => { void controller.boot(); }, [controller]);
@@ -51,7 +55,8 @@ export function CampaignPlay({ claim, sourceTitle, evidence, recorded, parts, co
         return <li key={m.id} data-state={done ? 'done' : here ? 'current' : 'upcoming'} aria-current={here ? 'step' : undefined}>
           <span className="mf-rail-n" aria-hidden="true">{done ? '✓' : m.n}</span>{m.title}<span className="sr-only">{done ? ' (complete)' : here ? ' (current)' : ''}</span></li>;
       })}</ol>}
-      {view && s.expiresAt && <p className="mf-fine mf-case">Case saved on the AstraFlame server until {time(s.expiresAt)}. There is no account: clearing cookies or waiting past that time ends this case for good.</p>}
+      {view && !localMode && s.expiresAt && <p className="mf-fine mf-case">Case saved on the AstraFlame server until {time(s.expiresAt)}. There is no account: clearing cookies or waiting past that time ends this case for good.</p>}
+      {view && localMode && <p className="mf-fine mf-case">Interactive campaign active — progress, Passport artifacts, and decisions are saved locally in this browser.</p>}
     </header>
 
     <div className="mf-status" role="status" aria-live="polite">
@@ -82,7 +87,7 @@ export function CampaignPlay({ claim, sourceTitle, evidence, recorded, parts, co
           {mission === 'claim-trial' && <ClaimTrial snapshot={snap} statements={view.trialStatements} evidence={evidence} sourceTitle={sourceTitle} feedback={feedback} refusal={refusal} onIntent={act} />}
           {mission === 'lunar-habitat' && <LunarHabitat snapshot={snap} claim={claim} recorded={recorded} sourceTitle={sourceTitle} feedback={feedback} refusal={refusal} onIntent={act} />}
         </>}
-      <p className="mf-fine">Your inspections, prediction, feedback, decisions and mission progress are saved on the server and restored when you reload this case.</p>
+      <p className="mf-fine">{localMode ? 'Your inspections, prediction, feedback, decisions and mission progress are saved locally in this browser and restored when you reload.' : 'Your inspections, prediction, feedback, decisions and mission progress are saved on the server and restored when you reload this case.'}</p>
     </section>}
 
     {view && !mission && <section className="mf-done" aria-label="Campaign complete"><h2>All five missions complete</h2>
