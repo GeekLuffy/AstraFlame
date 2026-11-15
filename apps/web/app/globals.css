@@ -3090,3 +3090,47 @@ html, body { overflow-x: clip; }
     padding-block: 16px 168px;
   }
 }
+
+/* ============================================================================
+ * Ocean-Teal & Mission-Coral Palette Override (Zero MicroFire Blue)
+ * ========================================================================== */
+:root {
+  --ultra: #0f525e;
+  --ultra-deep: #092e38;
+  --ultra-soft: #d9f3f0;
+  --sun: #f97316;
+  --sun-soft: #ffedd5;
+  --sun-ink: #9a3412;
+  --coral: #e11d48;
+  --coral-ink: #9f1239;
+  --mint: #14b8a6;
+  --mint-soft: #ccfbf1;
+  --mint-ink: #0f766e;
+  --lav: #bae6fd;
+  --violet-ink: #0e7490;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #475569;
+  --cloud: #fffaf3;
+  --paper: #ffffff;
+}
+
+.site-header {
+  background: #092e38;
+  border-bottom: 3px solid var(--ink);
+}
+.site-header .nav-link[aria-current="page"] {
+  background: #fffaf3;
+  color: var(--ink);
+}
+.mc-hero,
+.mc-hero.c-hero {
+  background: linear-gradient(180deg, #092e38 0%, #0f4c5c 62%, #115e59 100%);
+  border-bottom: 3px solid var(--ink);
+}
+.c-subtitle {
+  color: #ccfbf1;
+}
+.site-footer {
+  background: #092e38;
+}

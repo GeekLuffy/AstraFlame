@@ -15,20 +15,20 @@ export function OrbitalSkyBackdrop() {
       >
         <defs>
           <linearGradient id="osky-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1b1c9e" />
-            <stop offset="65%" stopColor="#2a2bd6" />
-            <stop offset="100%" stopColor="#1e40af" />
+            <stop offset="0%" stopColor="#092e38" />
+            <stop offset="62%" stopColor="#0f4c5c" />
+            <stop offset="100%" stopColor="#115e59" />
           </linearGradient>
           <radialGradient id="osky-atmo" cx="50%" cy="100%" r="62%">
-            <stop offset="62%" stopColor="#34d399" stopOpacity="0" />
-            <stop offset="86%" stopColor="#34d399" stopOpacity="0.34" />
-            <stop offset="96%" stopColor="#38bdf8" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
+            <stop offset="62%" stopColor="#2dd4bf" stopOpacity="0" />
+            <stop offset="86%" stopColor="#2dd4bf" stopOpacity="0.34" />
+            <stop offset="96%" stopColor="#f97316" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="osky-earth" x1="0" y1="0" x2="1" y2="0.4">
-            <stop offset="0%" stopColor="#0369a1" />
-            <stop offset="50%" stopColor="#0ea5e9" />
-            <stop offset="100%" stopColor="#0284c7" />
+            <stop offset="0%" stopColor="#0e7490" />
+            <stop offset="50%" stopColor="#0284c7" />
+            <stop offset="100%" stopColor="#0f766e" />
           </linearGradient>
         </defs>
 
@@ -58,7 +58,7 @@ export function OrbitalSkyBackdrop() {
           strokeWidth="2.5"
           strokeDasharray="10 10"
         />
-        <rect x="674" y="526" width="92" height="24" rx="12" fill="#13216b" stroke="#bae6fd" strokeWidth="1.5" />
+        <rect x="674" y="526" width="92" height="24" rx="12" fill="#092e38" stroke="#5eead4" strokeWidth="1.5" />
         <text
           x="720"
           y="542"
