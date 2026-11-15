@@ -4162,3 +4162,49 @@ html, body { overflow-x: clip; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ── Smooth Spring Transitions & Glassmorphic HUD Micro-Interactions ────── */
+.hw-card,
+.cs-col,
+.mission-card-v2,
+.missions-v2-step,
+.mc-pill,
+.hw-media-link,
+.hw-media-play,
+.ladder3d-wrap .af-gravity-cell {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 220ms;
+}
+
+.hw-card:hover,
+.cs-col:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #092e38;
+}
+
+.flame3d-hud,
+.compare3d-hud {
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(5, 28, 34, 0.62) 0%, rgba(5, 28, 34, 0) 100%);
+}
+
+.mission-card-v2:hover .mission-art-tag {
+  background: rgba(249, 115, 22, 0.9);
+  color: #fffaf3;
+  border-color: #fffaf3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-card,
+  .cs-col,
+  .mission-card-v2,
+  .missions-v2-step,
+  .mc-pill,
+  .hw-media-link,
+  .hw-media-play,
+  .ladder3d-wrap .af-gravity-cell {
+    transition: none !important;
+    transform: none !important;
+  }
+}
