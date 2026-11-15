@@ -4417,6 +4417,75 @@ html, body { overflow-x: clip; }
   margin-top: 18px;
 }
 
+/* Flame Vision optical telemetry contrast & Team Ocean Teal overrides */
+.vs-panel-label {
+  color: #0f525e !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.vs-timeline {
+  background: #f2f8f8 !important;
+  border: 1.5px solid #092e38 !important;
+  color: #092e38 !important;
+}
+
+.vs-timeline-head {
+  color: #092e38 !important;
+  font-weight: 700;
+}
+
+.vs-kpi {
+  background: #fffaf3 !important;
+  border: 1.5px solid #092e38 !important;
+  color: #092e38 !important;
+}
+
+.vs-kpi-label {
+  color: #0f525e !important;
+  font-weight: 700;
+}
+
+.vs-kpi-value {
+  color: #092e38 !important;
+}
+
+.vs-kpi-sub {
+  color: #3f5860 !important;
+}
+
+.vs-split-box,
+.vs-flags-box {
+  background: #eef7f7 !important;
+  border: 1.5px solid #092e38 !important;
+  color: #092e38 !important;
+}
+
+.vs-split-head {
+  color: #092e38 !important;
+  font-weight: 700;
+}
+
+.vs-split-counts {
+  color: #1c3a43 !important;
+  font-weight: 600;
+}
+
+.vs-split-bar {
+  background: #d5e6e8 !important;
+  border: 1px solid #092e38 !important;
+}
+
+.vs-note {
+  background: #fff4e5 !important;
+  border: 1.5px solid #c2410c !important;
+  color: #431407 !important;
+}
+
+.vs-note strong {
+  color: #9a3412 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hw-card,
   .cs-col,
