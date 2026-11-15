@@ -7,6 +7,7 @@ import {
   computeFlameEnvelope,
   type GravityRegimeId,
 } from './viz/flame-physics';
+import { CanvasErrorBoundary } from './viz/canvas-error-boundary';
 import { CompareDualThree } from './viz/compare-dual-three';
 import { GravityLadderThree } from './viz/gravity-ladder-three';
 import { OxygenLadderThree } from './viz/oxygen-ladder-three';
@@ -276,18 +277,20 @@ export function CompareStudio() {
         )}
       </div>
 
-      <CompareDualThree
-        a={a}
-        b={b}
-        diffCount={diffs.length}
-        diffSummary={
-          diffs.length === 0
-            ? 'Identical Conditions'
-            : diffs.length === 1
-              ? `Fair Test · Only ${DIFF_LABEL[diffs[0]!]} Differs`
-              : `Confounded · ${diffs.length} Variables Differ`
-        }
-      />
+      <CanvasErrorBoundary fallbackTitle="3D Dual-Flame Chamber Suspended">
+        <CompareDualThree
+          a={a}
+          b={b}
+          diffCount={diffs.length}
+          diffSummary={
+            diffs.length === 0
+              ? 'Identical Conditions'
+              : diffs.length === 1
+                ? `Fair Test · Only ${DIFF_LABEL[diffs[0]!]} Differs`
+                : `Confounded · ${diffs.length} Variables Differ`
+          }
+        />
+      </CanvasErrorBoundary>
 
       <div className="cs-pair">
         <ScenarioColumn name="A" s={a} onChange={updateSide('A')} />
@@ -347,13 +350,15 @@ export function CompareStudio() {
       <div className="cs-ladders">
         <div className="hw-card">
           <h3>2 · 3D Gravity Ladder &amp; Sweep (Scenario A: {a.o2.toFixed(1)}% O₂)</h3>
-          <GravityLadderThree
-            activeGravity={a.gravity}
-            o2={a.o2}
-            flow={a.flow}
-            pressureKpa={a.pressureKpa}
-            onSelect={(g) => updateSide('A')({ ...a, gravity: g })}
-          />
+          <CanvasErrorBoundary fallbackTitle="3D Gravity Ladder Suspended">
+            <GravityLadderThree
+              activeGravity={a.gravity}
+              o2={a.o2}
+              flow={a.flow}
+              pressureKpa={a.pressureKpa}
+              onSelect={(g) => updateSide('A')({ ...a, gravity: g })}
+            />
+          </CanvasErrorBoundary>
           <GravitySweepChart
             g={GRAVITY_REGIMES[a.gravity].g}
             o2={a.o2}
@@ -364,13 +369,15 @@ export function CompareStudio() {
 
         <div className="hw-card">
           <h3>3 · 3D Oxygen Ladder ({GRAVITY_REGIMES[a.gravity].short} · 15% to 34% EA-A)</h3>
-          <OxygenLadderThree
-            gravity={a.gravity}
-            activeO2={a.o2}
-            flow={a.flow}
-            pressureKpa={a.pressureKpa}
-            onSelect={(oVal) => updateSide('A')({ ...a, o2: oVal })}
-          />
+          <CanvasErrorBoundary fallbackTitle="3D Oxygen Ladder Suspended">
+            <OxygenLadderThree
+              gravity={a.gravity}
+              activeO2={a.o2}
+              flow={a.flow}
+              pressureKpa={a.pressureKpa}
+              onSelect={(oVal) => updateSide('A')({ ...a, o2: oVal })}
+            />
+          </CanvasErrorBoundary>
           <p className="cs-why" style={{ marginTop: 10 }}>
             Click any rung to step Scenario A from hypoxic 15% O₂ through B20 (17.4%), ISS (21%), EA-Alt
             (28.5%), and Artemis EA-A (34% O₂).
