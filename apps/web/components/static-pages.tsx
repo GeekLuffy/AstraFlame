@@ -81,8 +81,16 @@ const briefs: Record<string, { scene: string; action: string; carries: string; g
   'claim-trial': { scene: 'A forensic evidence chamber.', action: 'Classify statements by evidence level, find missing controls and reject an unjustified claim.', carries: 'A reasoned evidence-level classification.', glyph: <g stroke="var(--ultra)" strokeWidth="3"><path d="M-18-10h36M-18 0h36M-18 10h36" /></g> },
   'lunar-habitat': { scene: 'A fictional lunar research setting with incomplete direct evidence.', action: 'Weigh what is documented, extrapolated and unknown, then write a provisional recommendation. Never a safety verdict.', carries: 'A Passport case report with its limitations.', glyph: <path d="M-12-14a18 18 0 1 0 24 24 14 14 0 1 1-24-24z" fill="none" stroke="var(--ultra)" strokeWidth="3" /> }
 };
+const MISSION_STAGE_LABELS: Record<string, string> = {
+  'station-arrival': 'Orbital Cupola',
+  'bass-assembly': 'BASS-II Duct',
+  'flame-detective': '0 g Calibration',
+  'claim-trial': '4-Rung Gyro',
+  'lunar-habitat': 'Artemis 0.17 g',
+};
+
 function MissionArt({ id, compact = true }: { id: string; glyph?: React.ReactNode; compact?: boolean }) {
-  return <MissionDioramaThree missionId={id} compact={compact} />;
+  return <MissionDioramaThree missionId={id} compact={compact} label={MISSION_STAGE_LABELS[id]} />;
 }
 
 export function MissionsPage({ playable = false }: { playable?: boolean }) {
