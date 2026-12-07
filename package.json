@@ -24,7 +24,7 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run validate:data && npm run eval:science && npm run security && npm run build"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.64.0",
     "@types/node": "26.6.6",
